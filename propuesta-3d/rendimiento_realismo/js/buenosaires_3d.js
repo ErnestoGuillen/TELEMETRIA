@@ -4169,12 +4169,12 @@
     if (!document.getElementById('mvChartProStyle')) {
       const chartStyle = document.createElement('style');
       chartStyle.id = 'mvChartProStyle';
-      chartStyle.textContent = '#presentationPanel .mv-dh-tooltip{background:rgba(20,30,38,.95)!important;border-radius:7px!important;padding:5px 10px 6px!important;box-shadow:0 6px 18px rgba(10,20,30,.25)!important;text-align:center!important;transform:translate(-50%,calc(-100% - 12px))!important}#presentationPanel .mv-dh-tooltip b{display:block;font-size:12.5px;font-weight:650;letter-spacing:.01em;font-variant-numeric:tabular-nums}#presentationPanel .mv-dh-tooltip span{display:block;margin-top:1px;font-size:10px;font-weight:500;color:rgba(255,255,255,.72)}#presentationPanel .mv-dh-flow .mv-dh-symbol{background:#00897b!important}#presentationPanel .mv-dh-plot svg text{font-family:"Segoe UI",Arial,sans-serif}';
+      chartStyle.textContent = '#presentationPanel .mv-dh-tooltip{background:#263a48!important;border-radius:3px!important;padding:4px 9px 5px!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important;text-align:center!important;transform:translate(-50%,calc(-100% - 12px))!important}#presentationPanel .mv-dh-tooltip b{display:block;font-size:12.5px;font-weight:650;letter-spacing:.01em;font-variant-numeric:tabular-nums}#presentationPanel .mv-dh-tooltip span{display:block;margin-top:1px;font-size:10px;font-weight:500;color:rgba(255,255,255,.72)}#presentationPanel .mv-dh-flow .mv-dh-symbol{background:#4a5560!important}#presentationPanel .mv-dh-card:not(.mv-dh-flow) .mv-dh-symbol{background:#1d4f91!important}#presentationPanel .mv-dh-plot svg text{font-family:"Segoe UI",Arial,sans-serif}';
       document.head.appendChild(chartStyle);
     }
     const isFlow = hue === 'flow';
     const fmt = v => unit === 'm' ? v.toFixed(2) : mvHistoryNumber.format(v);
-    const color = isFlow ? '#00897b' : '#0058b7';
+    const color = isFlow ? '#4a5560' : '#1d4f91';
     const values = recent.map(point => point[1]);
     const minValue = Math.min(...values), maxValue = Math.max(...values);
     const spread = Math.max(unit === 'm' ? .06 : 3, (maxValue - minValue) * .18);
@@ -4199,10 +4199,8 @@
     const yAt = v => T + (high - v) / (high - low) * ph;
     const coords = recent.map(point => [xAt(point[0]), yAt(point[1])]);
     const n2 = v => v.toFixed(2);
-    mvHistoryChart.serial = (mvHistoryChart.serial || 0) + 1;
-    const gradientId = 'mvdhg' + mvHistoryChart.serial;
     const axisFont = 'font-size="10" fill="#5f6f7a" style="font-variant-numeric:tabular-nums"';
-    let grid = `<defs><linearGradient id="${gradientId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".2"/><stop offset=".7" stop-color="${color}" stop-opacity=".06"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>`;
+    let grid = '';
     for (const v of ticks) {
       const y = yAt(v);
       grid += `<line x1="${n2(L)}" x2="${n2(L + pw)}" y1="${n2(y)}" y2="${n2(y)}" stroke="${Math.abs(y - base) < .5 ? '#c5d0d8' : '#edf1f4'}" stroke-width="1"/>`;
@@ -4251,7 +4249,7 @@
       if (!segment.length) return;
       if (segment.length > 1) {
         const path = smoothPath(segment);
-        areas += `<path d="${path} L${n2(segment[segment.length - 1][0])},${n2(base)} L${n2(segment[0][0])},${n2(base)} Z" fill="url(#${gradientId})"/>`;
+        areas += `<path d="${path} L${n2(segment[segment.length - 1][0])},${n2(base)} L${n2(segment[0][0])},${n2(base)} Z" fill="${color}" fill-opacity=".08"/>`;
         strokes += `<path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
       } else {
         strokes += `<circle cx="${n2(segment[0][0])}" cy="${n2(segment[0][1])}" r="3" fill="${color}"/>`;
@@ -4265,8 +4263,8 @@
     flush();
     const last = coords[coords.length - 1];
     const tagX = L + pw + 8, tagY = Math.min(base - 9, Math.max(T + 9, last[1]));
-    const lastDot = `<line x1="${n2(last[0] + 6)}" x2="${n2(tagX)}" y1="${n2(last[1])}" y2="${n2(tagY)}" stroke="${color}" stroke-opacity=".45" stroke-width="1"/><circle cx="${n2(last[0])}" cy="${n2(last[1])}" r="9" fill="${color}" fill-opacity=".14"/><circle cx="${n2(last[0])}" cy="${n2(last[1])}" r="4.5" fill="${color}" stroke="#ffffff" stroke-width="2"/><path d="M${n2(tagX)},${n2(tagY)} l5,-4 v-1 a4,4 0 0 1 4,-4 h${tagW - 4} a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-${tagW - 4} a4,4 0 0 1 -4,-4 v-1 z" fill="${color}"/><text x="${n2(tagX + 7 + tagW / 2)}" y="${n2(tagY + 4)}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" style="font-variant-numeric:tabular-nums">${tagText}</text>`;
-    plot.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="presentation">${grid}${areas}${strokes}${lastDot}<g class="mv-dh-cursor" visibility="hidden"><line x1="0" x2="0" y1="${T}" y2="${base}" stroke="#8795a1" stroke-width="1"/><circle cx="0" cy="0" r="5" fill="${color}" stroke="#ffffff" stroke-width="2"/></g></svg><div class="mv-dh-tooltip" hidden><b></b><span></span></div>`;
+    const lastDot = `<line x1="${n2(last[0] + 6)}" x2="${n2(tagX)}" y1="${n2(last[1])}" y2="${n2(tagY)}" stroke="${color}" stroke-width="1" stroke-dasharray="3 2"/><circle cx="${n2(last[0])}" cy="${n2(last[1])}" r="4" fill="${color}" stroke="#ffffff" stroke-width="1.5"/><path d="M${n2(tagX)},${n2(tagY)} l6,-8 h${tagW + 3} v16 h-${tagW + 3} z" fill="${color}"/><text x="${n2(tagX + 7 + tagW / 2)}" y="${n2(tagY + 4)}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600" style="font-variant-numeric:tabular-nums">${tagText}</text>`;
+    plot.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="presentation">${grid}${areas}${strokes}${lastDot}<g class="mv-dh-cursor" visibility="hidden"><line x1="0" x2="0" y1="${T}" y2="${base}" stroke="#8795a1" stroke-width="1"/><circle cx="0" cy="0" r="4" fill="#ffffff" stroke="${color}" stroke-width="2"/></g></svg><div class="mv-dh-tooltip" hidden><b></b><span></span></div>`;
     plot.dataset.mvChartSize = W + 'x' + H;
     const svg = plot.querySelector('svg');
     const cursor = svg.querySelector('.mv-dh-cursor');
