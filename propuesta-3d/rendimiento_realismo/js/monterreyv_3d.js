@@ -2306,43 +2306,96 @@
     const startTime = endTime - MV_HISTORY_WINDOW_MS;
     const recent = samples.filter(item => Array.isArray(item) && Number.isFinite(item[0]) && Number.isFinite(item[1]) && item[0] >= startTime && item[0] <= endTime + 6e4).sort((a, b) => a[0] - b[0]);
     if (!recent.length) return null;
+    if (!document.getElementById('mvChartProStyle')) {
+      const chartStyle = document.createElement('style');
+      chartStyle.id = 'mvChartProStyle';
+      chartStyle.textContent = '#presentationPanel .mv-dh-tooltip{background:rgba(20,30,38,.95)!important;border-radius:7px!important;padding:5px 10px 6px!important;box-shadow:0 6px 18px rgba(10,20,30,.25)!important;text-align:center!important;transform:translate(-50%,calc(-100% - 12px))!important}#presentationPanel .mv-dh-tooltip b{display:block;font-size:12.5px;font-weight:650;letter-spacing:.01em;font-variant-numeric:tabular-nums}#presentationPanel .mv-dh-tooltip span{display:block;margin-top:1px;font-size:10px;font-weight:500;color:rgba(255,255,255,.72)}#presentationPanel .mv-dh-flow .mv-dh-symbol{background:#00897b!important}#presentationPanel .mv-dh-plot svg text{font-family:"Segoe UI",Arial,sans-serif}';
+      document.head.appendChild(chartStyle);
+    }
     const isFlow = hue === 'flow';
     const fmt = v => unit === 'm' ? v.toFixed(2) : mvHistoryNumber.format(v);
+    const color = isFlow ? '#00897b' : '#0058b7';
     const values = recent.map(point => point[1]);
     const minValue = Math.min(...values), maxValue = Math.max(...values);
-    const spread = Math.max(unit === 'm' ? .11 : 2, (maxValue - minValue) * .2);
-    const low = Math.max(0, minValue - spread), high = Math.max(maxValue + spread, low + (unit === 'm' ? .2 : 3));
-    const W = Math.max(200, Math.round(plot.clientWidth || 380)), H = Math.max(128, Math.round(plot.clientHeight || 145)), L = 42, R = 48, T = 10, B = 22;
+    const spread = Math.max(unit === 'm' ? .06 : 3, (maxValue - minValue) * .18);
+    const rawLow = Math.max(0, minValue - spread), rawHigh = maxValue + spread;
+    const niceStep = span => {
+      const raw = span / 4, magnitude = Math.pow(10, Math.floor(Math.log10(raw)));
+      const n = raw / magnitude;
+      return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * magnitude;
+    };
+    const step = niceStep(Math.max(rawHigh - rawLow, unit === 'm' ? .04 : 4));
+    const low = Math.max(0, Math.floor(rawLow / step + 1e-9) * step), high = Math.max(low + step, Math.ceil(rawHigh / step - 1e-9) * step);
+    const decimals = unit === 'm' ? Math.max(1, Math.min(3, (String(+step.toPrecision(4)).split('.')[1] || '').length)) : 0;
+    const tickText = v => unit === 'm' ? v.toFixed(decimals) : mvHistoryNumber.format(Math.round(v));
+    const ticks = [];
+    for (let v = low; v <= high + step * .001; v += step) ticks.push(v);
+    const tagText = fmt(recent[recent.length - 1][1]);
+    const tagW = Math.round(tagText.length * 6.6 + 14);
+    const W = Math.max(200, Math.round(plot.clientWidth || 380)), H = Math.max(128, Math.round(plot.clientHeight || 145));
+    const L = Math.max(30, Math.max(...ticks.map(v => tickText(v).length)) * 5.9 + 10), R = tagW + 20, T = 12, B = 21;
     const pw = W - L - R, ph = H - T - B, base = T + ph;
     const xAt = t => L + (t - startTime) / (endTime - startTime) * pw;
     const yAt = v => T + (high - v) / (high - low) * ph;
     const coords = recent.map(point => [xAt(point[0]), yAt(point[1])]);
-    const color = isFlow ? '#4f5b66' : '#0058b7';
-    const font = 'font-family="Segoe UI,Arial" font-size="10" style="font-variant-numeric:tabular-nums"';
-    let grid = `<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="#ffffff" stroke="#c3ccd4" stroke-width="1"/>`;
-    for (let i = 0; i <= 4; i++) {
-      const y = T + ph * i / 4;
-      const value = high - (high - low) * i / 4;
-      if (i > 0 && i < 4) grid += `<line x1="${L}" x2="${L + pw}" y1="${y.toFixed(2)}" y2="${y.toFixed(2)}" stroke="#e9eef2" stroke-width="1"/>`;
-      grid += `<line x1="${L - 4}" x2="${L}" y1="${y.toFixed(2)}" y2="${y.toFixed(2)}" stroke="#8a98a5" stroke-width="1"/>`;
-      grid += `<text x="${L - 7}" y="${(y + 3.5).toFixed(2)}" text-anchor="end" fill="#3d4852" ${font}>${unit === 'm' ? value.toFixed(2) : mvHistoryNumber.format(Math.round(value))}</text>`;
+    const n2 = v => v.toFixed(2);
+    mvHistoryChart.serial = (mvHistoryChart.serial || 0) + 1;
+    const gradientId = 'mvdhg' + mvHistoryChart.serial;
+    const axisFont = 'font-size="10" fill="#5f6f7a" style="font-variant-numeric:tabular-nums"';
+    let grid = `<defs><linearGradient id="${gradientId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".2"/><stop offset=".7" stop-color="${color}" stop-opacity=".06"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>`;
+    for (const v of ticks) {
+      const y = yAt(v);
+      grid += `<line x1="${n2(L)}" x2="${n2(L + pw)}" y1="${n2(y)}" y2="${n2(y)}" stroke="${Math.abs(y - base) < .5 ? '#c5d0d8' : '#edf1f4'}" stroke-width="1"/>`;
+      grid += `<text x="${n2(L - 8)}" y="${n2(y + 3.5)}" text-anchor="end" ${axisFont}>${tickText(v)}</text>`;
     }
-    for (let i = 0; i <= 6; i++) {
-      const x = L + pw * i / 6;
-      const when = startTime + (endTime - startTime) * i / 6;
-      if (i > 0 && i < 6) grid += `<line x1="${x.toFixed(2)}" x2="${x.toFixed(2)}" y1="${T}" y2="${base}" stroke="#f0f3f6" stroke-width="1"/>`;
-      grid += `<line x1="${x.toFixed(2)}" x2="${x.toFixed(2)}" y1="${base}" y2="${base + 4}" stroke="#8a98a5" stroke-width="1"/>`;
-      if (i % 2 === 0) grid += `<text x="${x.toFixed(2)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === 6 ? 'end' : 'middle'}" fill="#3d4852" ${font}>${mvHistoryFormatTime(when)}</text>`;
+    const minuteOptions = [5, 10, 15, 20, 30, 60, 120];
+    const maxLabels = Math.max(2, Math.floor(pw / 64));
+    const spanMinutes = (endTime - startTime) / 6e4;
+    const stepMinutes = minuteOptions.find(m => spanMinutes / m <= maxLabels) || 120;
+    const stepMs = stepMinutes * 6e4;
+    for (let t = Math.ceil(startTime / stepMs) * stepMs; t <= endTime; t += stepMs) {
+      const x = xAt(t);
+      if (x < L + 12 || x > L + pw - 12) continue;
+      grid += `<line x1="${n2(x)}" x2="${n2(x)}" y1="${n2(base)}" y2="${n2(base + 4)}" stroke="#c5d0d8" stroke-width="1"/>`;
+      grid += `<text x="${n2(x)}" y="${H - 5}" text-anchor="middle" ${axisFont}>${mvHistoryFormatTime(t)}</text>`;
     }
-    let strokes = '', dots = '', segment = [];
+    const smoothPath = pts => {
+      if (pts.length < 3) return pts.map((p, i) => (i ? 'L' : 'M') + n2(p[0]) + ',' + n2(p[1])).join(' ');
+      const count = pts.length, slopes = [], tangents = [];
+      for (let i = 0; i < count - 1; i++) slopes.push((pts[i + 1][1] - pts[i][1]) / Math.max(.001, pts[i + 1][0] - pts[i][0]));
+      tangents[0] = slopes[0];
+      tangents[count - 1] = slopes[count - 2];
+      for (let i = 1; i < count - 1; i++) tangents[i] = slopes[i - 1] * slopes[i] <= 0 ? 0 : (slopes[i - 1] + slopes[i]) / 2;
+      for (let i = 0; i < count - 1; i++) {
+        if (slopes[i] === 0) {
+          tangents[i] = 0;
+          tangents[i + 1] = 0;
+          continue;
+        }
+        const a = tangents[i] / slopes[i], b = tangents[i + 1] / slopes[i], s = a * a + b * b;
+        if (s > 9) {
+          const k = 3 / Math.sqrt(s);
+          tangents[i] = k * a * slopes[i];
+          tangents[i + 1] = k * b * slopes[i];
+        }
+      }
+      let d = 'M' + n2(pts[0][0]) + ',' + n2(pts[0][1]);
+      for (let i = 0; i < count - 1; i++) {
+        const h = pts[i + 1][0] - pts[i][0];
+        d += ' C' + n2(pts[i][0] + h / 3) + ',' + n2(pts[i][1] + tangents[i] * h / 3) + ' ' + n2(pts[i + 1][0] - h / 3) + ',' + n2(pts[i + 1][1] - tangents[i + 1] * h / 3) + ' ' + n2(pts[i + 1][0]) + ',' + n2(pts[i + 1][1]);
+      }
+      return d;
+    };
+    let areas = '', strokes = '', segment = [];
     const flush = () => {
       if (!segment.length) return;
-      const path = segment.map((pt, index) => (index ? 'L' : 'M') + pt[0].toFixed(2) + ',' + pt[1].toFixed(2)).join(' ');
       if (segment.length > 1) {
-        strokes += `<path d="${path} L${segment[segment.length - 1][0].toFixed(2)},${base} L${segment[0][0].toFixed(2)},${base} Z" fill="${color}" fill-opacity=".07"/>`;
-        strokes += `<path d="${path}" fill="none" stroke="${color}" stroke-width="1.7" stroke-linejoin="miter"/>`;
+        const path = smoothPath(segment);
+        areas += `<path d="${path} L${n2(segment[segment.length - 1][0])},${n2(base)} L${n2(segment[0][0])},${n2(base)} Z" fill="url(#${gradientId})"/>`;
+        strokes += `<path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      } else {
+        strokes += `<circle cx="${n2(segment[0][0])}" cy="${n2(segment[0][1])}" r="3" fill="${color}"/>`;
       }
-      for (const pt of segment) dots += `<rect x="${(pt[0] - 2).toFixed(2)}" y="${(pt[1] - 2).toFixed(2)}" width="4" height="4" fill="#ffffff" stroke="${color}" stroke-width="1.2"/>`;
       segment = [];
     };
     for (let i = 0; i < coords.length; i++) {
@@ -2351,17 +2404,17 @@
     }
     flush();
     const last = coords[coords.length - 1];
-    const tagText = fmt(recent[recent.length - 1][1]);
-    const tagW = Math.max(R - 4, tagText.length * 6.2 + 10);
-    const tagY = Math.min(base - 8, Math.max(T + 8, last[1]));
-    const lastDot = `<line x1="${last[0].toFixed(2)}" x2="${(L + pw).toFixed(2)}" y1="${last[1].toFixed(2)}" y2="${last[1].toFixed(2)}" stroke="${color}" stroke-width="1" stroke-dasharray="3 2"/>\n      <path d="M${(L + pw).toFixed(2)},${tagY.toFixed(2)} l5,-8 h${tagW.toFixed(2)} v16 h-${tagW.toFixed(2)} z" fill="${color}"/>\n      <text x="${(L + pw + 5 + tagW / 2).toFixed(2)}" y="${(tagY + 3.6).toFixed(2)}" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,Arial" font-size="10" font-weight="700" style="font-variant-numeric:tabular-nums">${tagText}</text>\n      <rect x="${(last[0] - 3).toFixed(2)}" y="${(last[1] - 3).toFixed(2)}" width="6" height="6" fill="${color}"/>`;
-    plot.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="presentation">${grid}${strokes}${dots}${lastDot}<g class="mv-dh-cursor" visibility="hidden"><line x1="0" x2="0" y1="${T}" y2="${base}" stroke="#1f2a33" stroke-width="1" stroke-dasharray="2 2"/><circle cx="0" cy="0" r="4" fill="white" stroke="${color}" stroke-width="2"/></g></svg><div class="mv-dh-tooltip" hidden></div>`;
+    const tagX = L + pw + 8, tagY = Math.min(base - 9, Math.max(T + 9, last[1]));
+    const lastDot = `<line x1="${n2(last[0] + 6)}" x2="${n2(tagX)}" y1="${n2(last[1])}" y2="${n2(tagY)}" stroke="${color}" stroke-opacity=".45" stroke-width="1"/><circle cx="${n2(last[0])}" cy="${n2(last[1])}" r="9" fill="${color}" fill-opacity=".14"/><circle cx="${n2(last[0])}" cy="${n2(last[1])}" r="4.5" fill="${color}" stroke="#ffffff" stroke-width="2"/><path d="M${n2(tagX)},${n2(tagY)} l5,-4 v-1 a4,4 0 0 1 4,-4 h${tagW - 4} a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-${tagW - 4} a4,4 0 0 1 -4,-4 v-1 z" fill="${color}"/><text x="${n2(tagX + 7 + tagW / 2)}" y="${n2(tagY + 4)}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" style="font-variant-numeric:tabular-nums">${tagText}</text>`;
+    plot.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="presentation">${grid}${areas}${strokes}${lastDot}<g class="mv-dh-cursor" visibility="hidden"><line x1="0" x2="0" y1="${T}" y2="${base}" stroke="#8795a1" stroke-width="1"/><circle cx="0" cy="0" r="5" fill="${color}" stroke="#ffffff" stroke-width="2"/></g></svg><div class="mv-dh-tooltip" hidden><b></b><span></span></div>`;
     plot.dataset.mvChartSize = W + 'x' + H;
     const svg = plot.querySelector('svg');
     const cursor = svg.querySelector('.mv-dh-cursor');
     const guide = cursor.querySelector('line');
     const circle = cursor.querySelector('circle');
     const tooltip = plot.querySelector('.mv-dh-tooltip');
+    const tooltipValue = tooltip.querySelector('b');
+    const tooltipTime = tooltip.querySelector('span');
     const hide = () => {
       cursor.setAttribute('visibility', 'hidden');
       tooltip.hidden = true;
@@ -2369,7 +2422,7 @@
     svg.addEventListener('pointermove', event => {
       const bounds = svg.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / Math.max(1, bounds.width) * W;
-      if (x < L || x > W - R) return hide();
+      if (x < L - 6 || x > L + pw + 6) return hide();
       const selectedTime = startTime + (x - L) / pw * (endTime - startTime);
       let left = 0, right = recent.length - 1;
       while (left < right) {
@@ -2381,14 +2434,15 @@
       if (Math.abs(recent[index][0] - selectedTime) > 20 * 6e4) return hide();
       const point = coords[index];
       cursor.setAttribute('visibility', 'visible');
-      guide.setAttribute('x1', point[0].toFixed(2));
-      guide.setAttribute('x2', point[0].toFixed(2));
-      circle.setAttribute('cx', point[0].toFixed(2));
-      circle.setAttribute('cy', point[1].toFixed(2));
-      tooltip.textContent = mvHistoryFormatTime(recent[index][0]) + ' · ' + fmt(recent[index][1]) + ' ' + unit;
+      guide.setAttribute('x1', n2(point[0]));
+      guide.setAttribute('x2', n2(point[0]));
+      circle.setAttribute('cx', n2(point[0]));
+      circle.setAttribute('cy', n2(point[1]));
+      tooltipValue.textContent = fmt(recent[index][1]) + ' ' + unit;
+      tooltipTime.textContent = mvHistoryFormatTime(recent[index][0]);
       const px = point[0] / W * bounds.width;
-      tooltip.style.left = Math.min(bounds.width - 40, Math.max(40, px)) + 'px';
-      tooltip.style.top = Math.max(28, point[1] / H * bounds.height) + 'px';
+      tooltip.style.left = Math.min(bounds.width - 44, Math.max(44, px)) + 'px';
+      tooltip.style.top = Math.max(36, point[1] / H * bounds.height) + 'px';
       tooltip.hidden = false;
     });
     svg.addEventListener('pointerleave', hide);
