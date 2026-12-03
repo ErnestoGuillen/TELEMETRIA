@@ -4010,6 +4010,47 @@
     }
     eye[1] = Math.max(eye[1], safeHeight);
   }
+  const mvCam = { e: null, t: null, ve: [0, 0, 0], vt: [0, 0, 0], at: 0, hold: 0 };
+  let mvDragAt = -1e9;
+  for (const type of ['pointermove', 'touchmove', 'wheel']) window.addEventListener(type, event => {
+    if (type === 'pointermove' && !event.buttons) return;
+    const el = event.target;
+    if (el && el.closest && el.closest('button, #controlsPanel, #presentationPanel, #mvAlerts, .mv-dh-plot')) return;
+    mvDragAt = performance.now();
+  }, { passive: true, capture: true });
+  function mvCamSmooth(eye, look, now) {
+    const dt = Math.min(.1, Math.max(0, (now - mvCam.at) / 1e3));
+    mvCam.at = now;
+    if (mvSceneBusy()) mvCam.hold = now + 1600;
+    if (!mvCam.e || !dt || now >= mvCam.hold || now - mvDragAt < 350) {
+      mvCam.e = [...eye];
+      mvCam.t = [...look];
+      mvCam.ve = [0, 0, 0];
+      mvCam.vt = [0, 0, 0];
+      return look;
+    }
+    const w = 3.4, steps = Math.max(1, Math.ceil(dt * 240)), h = dt / steps, rawY = eye[1];
+    for (let s = 0; s < steps; s++) {
+      for (const [p, v, goal] of [[mvCam.e, mvCam.ve, eye], [mvCam.t, mvCam.vt, look]]) {
+        const a = [0, 1, 2].map(i => w * w * (goal[i] - p[i]) - 2 * w * v[i]);
+        const size = Math.hypot(a[0], a[1], a[2]);
+        if (size > 110 && a[0] * v[0] + a[1] * v[1] + a[2] * v[2] >= 0) for (let i = 0; i < 3; i++) a[i] *= 110 / size;
+        for (let i = 0; i < 3; i++) v[i] += a[i] * h;
+        const speed = Math.hypot(v[0], v[1], v[2]);
+        if (speed > 48) for (let i = 0; i < 3; i++) v[i] *= 48 / speed;
+        for (let i = 0; i < 3; i++) p[i] += v[i] * h;
+      }
+    }
+    const floor = Math.min(rawY, terrainHeight(mvCam.e[0], mvCam.e[2]) + 1.4);
+    if (mvCam.e[1] < floor) {
+      mvCam.e[1] = floor;
+      mvCam.ve[1] = Math.max(0, mvCam.ve[1]);
+    }
+    eye[0] = mvCam.e[0];
+    eye[1] = mvCam.e[1];
+    eye[2] = mvCam.e[2];
+    return [...mvCam.t];
+  }
   function render(now) {
     const dt = Math.min(.06, Math.max(.001, (now - lastFrame) / 1e3));
     lastFrame = now;
@@ -4056,6 +4097,7 @@
       mvFrameDistance = 0;
       if (!mvFree && !state.auto) eye[1] = Math.max(eye[1], terrainHeight(eye[0], eye[2]) + 2.4); else keepCameraAboveTerrain(eye, state.target, true);
     }
+    cameraTarget = mvCamSmooth(eye, cameraTarget, now);
     mvLastEye = [...eye];
     mvLastTarget = [...cameraTarget];
     const mat = mul(proj(Math.PI / 3.45, canvas.width / Math.max(canvas.height, 1), .12, Math.max(4e3, Math.hypot(...minus(eye, cameraTarget)) + 600)), view(eye, cameraTarget));
@@ -5054,6 +5096,55 @@
     mvPl.dirty = false;
   }
   const MV_SILLA_SPOTS = [[-62, -12], [-66, -2], [-72, -14], [-60, 22], [-78, 6], [-84, -8], [-74, 28], [-56, -18]];
+  const mvPlateState = new Map;
+  let mvPlateHide = new Set;
+  const mvPlatePanel = { at: -1e9, rect: null };
+  function mvPlateDeclutter(eye, look, camR, camU, mat) {
+    mvPlateHide = new Set;
+    if (!state.levels || state.auto !== 'presentation' && state.auto !== 'spin') {
+      mvPlateState.clear();
+      return;
+    }
+    const now = performance.now(), items = [];
+    for (const t of mvPl.tiles) {
+      if (t.kind !== 'level') continue;
+      const fx = eye[0] - t.x, fz = eye[2] - t.z, fl = Math.hypot(fx, fz) || 1;
+      const cx = t.x + fx / fl * t.r * 1.04, cz = t.z + fz / fl * t.r * 1.04, H = t.H, W = H * t.w / (MV_TH - 16);
+      const ps = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => {
+        const x = cx + camR[0] * a * W / 2 + camU[0] * b * H / 2, y = t.y + camU[1] * b * H / 2, z = cz + camR[2] * a * W / 2 + camU[2] * b * H / 2;
+        const q = mat[3] * x + mat[7] * y + mat[11] * z + mat[15];
+        return q > .05 ? [((mat[0] * x + mat[4] * y + mat[8] * z + mat[12]) / q * .5 + .5) * vw, (-(mat[1] * x + mat[5] * y + mat[9] * z + mat[13]) / q * .5 + .5) * vh] : null;
+      }).filter(Boolean);
+      if (ps.length === 4 && (Math.max(...ps.map(p => p[0])) < 0 || Math.min(...ps.map(p => p[0])) > vw || Math.max(...ps.map(p => p[1])) < 0 || Math.min(...ps.map(p => p[1])) > vh)) continue;
+      if (ps.length < 4) continue;
+      const r = { x0: Math.min(...ps.map(p => p[0])) - 5, x1: Math.max(...ps.map(p => p[0])) + 5, y0: Math.min(...ps.map(p => p[1])) - 5, y1: Math.max(...ps.map(p => p[1])) + 5 };
+      items.push({ id: t.id, r, main: t.id === state.selected, d: Math.hypot(t.x - look[0], t.z - look[2]) });
+    }
+    items.sort((a, b) => (b.main - a.main) || a.d - b.d);
+    const placed = [];
+    if (now - mvPlatePanel.at > 300) {
+      const panel = document.getElementById('presentationPanel');
+      const b = panel && !panel.hidden && panel.offsetParent ? panel.getBoundingClientRect() : null;
+      const c = canvas.getBoundingClientRect();
+      mvPlatePanel.rect = b && b.width ? { x0: b.left - c.left, x1: b.right - c.left, y0: b.top - c.top, y1: b.bottom - c.top } : null;
+      mvPlatePanel.at = now;
+    }
+    const blocked = mvPlatePanel.rect ? [mvPlatePanel.rect] : [];
+    for (const item of items) {
+      const r = item.r;
+      const want = !item.main && (r.y1 - r.y0 > vh * .13 || placed.concat(blocked).some(p => r.x0 < p.x1 && r.x1 > p.x0 && r.y0 < p.y1 && r.y1 > p.y0));
+      let s = mvPlateState.get(item.id);
+      if (!s) {
+        s = { hidden: want, at: now };
+        mvPlateState.set(item.id, s);
+      }
+      if (want === s.hidden) s.at = now; else if (now - s.at > (want ? 250 : 700)) {
+        s.hidden = want;
+        s.at = now;
+      }
+      if (s.hidden) mvPlateHide.add(item.id); else placed.push(r);
+    }
+  }
   function mvPlatesDraw(mat, eye, look = state.target) {
     if (mvPl.dirty) mvBuildPlates();
     const v = [], rects = [], pres = state.auto === 'presentation';
@@ -5081,6 +5172,7 @@
       camR = camR.map(q => q / l);
     }
     const camU = [camR[1] * cf[2] - camR[2] * cf[1], camR[2] * cf[0] - camR[0] * cf[2], camR[0] * cf[1] - camR[1] * cf[0]];
+    mvPlateDeclutter(eye, look, camR, camU, mat);
     for (const t of mvPl.tiles) {
       if (t.kind === 'name' && (!state.names || pres && state.selected !== t.id)) continue;
       if (t.kind === 'silla') {
@@ -5095,6 +5187,7 @@
         continue;
       }
       if (t.kind === 'level' && !state.levels) continue;
+      if ((t.kind === 'level' || t.kind === 'name' && state.auto === 'spin') && mvPlateHide.has(t.id)) continue;
       let fx = eye[0] - t.x, fz = eye[2] - t.z;
       const fl = Math.hypot(fx, fz) || 1;
       fx /= fl;

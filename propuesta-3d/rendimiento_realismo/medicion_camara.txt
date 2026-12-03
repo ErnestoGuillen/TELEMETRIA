@@ -1,0 +1,21 @@
+mt spin base: tirones=4 acel.max=548 giro.max=49 °/s acel.giro=586 54-54 58-58 137-137 141-141 || cam: tirones=0 acel.max=10 giro.max=46 °/s acel.giro=43 
+mt around base: tirones=0 acel.max=12 giro.max=5 °/s acel.giro=2 || cam: tirones=0 acel.max=11 giro.max=8 °/s acel.giro=11 
+mt presentation base: tirones=7 acel.max=839 giro.max=467 °/s acel.giro=2964 2-2 28-28 37-37 94-95 || cam: tirones=0 acel.max=110 giro.max=176 °/s acel.giro=439 
+an spin base: tirones=9 acel.max=1538 giro.max=65 °/s acel.giro=2250 36-36 102-102 105-106 107-107 || cam: tirones=0 acel.max=40 giro.max=33 °/s acel.giro=56 
+an around base: tirones=0 acel.max=14 giro.max=5 °/s acel.giro=2 || cam: tirones=0 acel.max=10 giro.max=5 °/s acel.giro=3 
+an presentation base: tirones=25 acel.max=501 giro.max=243 °/s acel.giro=1243 2-2 10-10 19-19 19-19 || cam: tirones=0 acel.max=108 giro.max=91 °/s acel.giro=185 
+ln spin base: tirones=18 acel.max=9243 giro.max=311 °/s acel.giro=18421 52-52 66-66 82-82 87-87 || cam: tirones=0 acel.max=51 giro.max=26 °/s acel.giro=47 
+ln around base: tirones=16 acel.max=7679 giro.max=60 °/s acel.giro=3341 13-13 14-14 17-17 19-20 || cam: tirones=0 acel.max=91 giro.max=8 °/s acel.giro=25 
+ln presentation base: tirones=17 acel.max=151750 giro.max=574 °/s acel.giro=34403 36-37 57-58 66-66 71-71 || cam: tirones=0 acel.max=110 giro.max=33 °/s acel.giro=74 
+cu spin base: tirones=22 acel.max=37685 giro.max=280 °/s acel.giro=16497 15-15 29-29 34-34 37-37 || cam: tirones=0 acel.max=87 giro.max=32 °/s acel.giro=40 
+cu around base: tirones=20 acel.max=1545 giro.max=10 °/s acel.giro=316 11-11 12-12 15-15 16-16 || cam: tirones=0 acel.max=45 giro.max=9 °/s acel.giro=9 
+cu presentation base: tirones=24 acel.max=182934 giro.max=127 °/s acel.giro=7526 22-22 24-24 29-29 34-34 || cam: tirones=0 acel.max=185 giro.max=30 °/s acel.giro=68 
+sa spin base: tirones=20 acel.max=509890 giro.max=3998°/s acel.giro=239902 14-15 36-36 39-39 44-44 || cam: tirones=1 acel.max=527 giro.max=45 °/s acel.giro=734 85-85
+sa around base: tirones=30 acel.max=40500 giro.max=247 °/s acel.giro=14540 17-17 23-23 28-28 32-32 || cam: tirones=0 acel.max=110 giro.max=8 °/s acel.giro=17 
+sa presentation base: tirones=23 acel.max=416059 giro.max=3966°/s acel.giro=237985 21-21 22-23 36-36 54-54 || cam: tirones=1 acel.max=675 giro.max=46 °/s acel.giro=614 85-85
+ba spin base: tirones=18 acel.max=40538 giro.max=606 °/s acel.giro=35481 2-2 22-22 24-24 25-25 || cam: tirones=0 acel.max=80 giro.max=95 °/s acel.giro=107 
+ba around base: tirones=23 acel.max=10978 giro.max=55 °/s acel.giro=3040 8-8 8-8 10-10 11-13 || cam: tirones=0 acel.max=35 giro.max=6 °/s acel.giro=4 
+ba presentation base: tirones=5 acel.max=23204 giro.max=1170°/s acel.giro=70220 22-22 31-31 44-44 48-49 || cam: tirones=0 acel.max=110 giro.max=34 °/s acel.giro=206 
+ch spin base: tirones=33 acel.max=1145 giro.max=35 °/s acel.giro=1696 14-14 50-50 55-55 56-56 || cam: tirones=0 acel.max=66 giro.max=49 °/s acel.giro=88 
+ch around base: tirones=24 acel.max=18579 giro.max=99 °/s acel.giro=5844 2-2 5-5 11-12 37-37 || cam: tirones=0 acel.max=77 giro.max=14 °/s acel.giro=26 
+ch presentation base: tirones=36 acel.max=1144 giro.max=34 °/s acel.giro=1689 36-36 41-41 42-42 47-47 || cam: tirones=0 acel.max=66 giro.max=49 °/s acel.giro=88 

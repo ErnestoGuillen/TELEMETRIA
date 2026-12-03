@@ -4791,6 +4791,47 @@
     }
     eye[1] = Math.max(eye[1], requiredHeight);
   }
+  const mvCam = { e: null, t: null, ve: [0, 0, 0], vt: [0, 0, 0], at: 0, hold: 0 };
+  let mvDragAt = -1e9;
+  for (const type of ['pointermove', 'touchmove', 'wheel']) window.addEventListener(type, event => {
+    if (type === 'pointermove' && !event.buttons) return;
+    const el = event.target;
+    if (el && el.closest && el.closest('button, #controlsPanel, #presentationPanel, #mvAlerts, .mv-dh-plot')) return;
+    mvDragAt = performance.now();
+  }, { passive: true, capture: true });
+  function mvCamSmooth(eye, look, now) {
+    const dt = Math.min(.1, Math.max(0, (now - mvCam.at) / 1e3));
+    mvCam.at = now;
+    if (mvSceneBusy()) mvCam.hold = now + 1600;
+    if (!mvCam.e || !dt || now >= mvCam.hold || now - mvDragAt < 350) {
+      mvCam.e = [...eye];
+      mvCam.t = [...look];
+      mvCam.ve = [0, 0, 0];
+      mvCam.vt = [0, 0, 0];
+      return look;
+    }
+    const w = 3.4, steps = Math.max(1, Math.ceil(dt * 240)), h = dt / steps, rawY = eye[1];
+    for (let s = 0; s < steps; s++) {
+      for (const [p, v, goal] of [[mvCam.e, mvCam.ve, eye], [mvCam.t, mvCam.vt, look]]) {
+        const a = [0, 1, 2].map(i => w * w * (goal[i] - p[i]) - 2 * w * v[i]);
+        const size = Math.hypot(a[0], a[1], a[2]);
+        if (size > 110 && a[0] * v[0] + a[1] * v[1] + a[2] * v[2] >= 0) for (let i = 0; i < 3; i++) a[i] *= 110 / size;
+        for (let i = 0; i < 3; i++) v[i] += a[i] * h;
+        const speed = Math.hypot(v[0], v[1], v[2]);
+        if (speed > 48) for (let i = 0; i < 3; i++) v[i] *= 48 / speed;
+        for (let i = 0; i < 3; i++) p[i] += v[i] * h;
+      }
+    }
+    const floor = Math.min(rawY, terrainHeight(mvCam.e[0], mvCam.e[2]) + 1.4);
+    if (mvCam.e[1] < floor) {
+      mvCam.e[1] = floor;
+      mvCam.ve[1] = Math.max(0, mvCam.ve[1]);
+    }
+    eye[0] = mvCam.e[0];
+    eye[1] = mvCam.e[1];
+    eye[2] = mvCam.e[2];
+    return [...mvCam.t];
+  }
   function render(now) {
     if (now >= nextDisplayResolutionCheck) {
       nextDisplayResolutionCheck = now + 1200;
@@ -4843,6 +4884,7 @@
       camera = [...guidedTour.eye];
       viewTarget = [...guidedTour.look];
     }
+    viewTarget = mvCamSmooth(camera, viewTarget, now);
     vp.set(matMul(perspective(44 * Math.PI / 180, vw / vh, .15, 4e3), lookAt(camera, viewTarget, [0, 1, 0])));
     mvRenderShadowMap(now, () => {
       const pumpMesh = isTopViewMode() ? superiorPumpBuffers[0] : livePumpBuffers[0];
