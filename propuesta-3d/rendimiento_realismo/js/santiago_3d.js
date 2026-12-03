@@ -5005,6 +5005,11 @@
     svg.setAttribute('aria-hidden', 'true');
     svg.innerHTML = icons[id];
   }
+  const panel = document.getElementById('controlsPanel');
+  if (panel) for (const ids of ['reset', 'top', 'zoomIn', 'zoomOut', 'full', 'spin', 'spinSpeed', 'around', 'free', 'presentationToggle', 'hideInfo', 'water', 'flowSpeed', 'flowLabelsToggle', 'levelsToggle', 'labelsToggle', 'alertsToggle', 'modeToggle', 'dateToggle', 'mvRegresarAnillo']) {
+    const button = document.getElementById(ids);
+    if (button && button.parentElement === panel) panel.appendChild(button);
+  }
   const around = document.getElementById('around');
   if (around) {
     around.hidden = false;
