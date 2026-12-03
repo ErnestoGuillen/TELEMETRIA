@@ -9,7 +9,7 @@ header('Pragma: no-cache');
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Red de Sistemas 3D | Telemetría</title>
-  <link rel="stylesheet" href="/Telemetria/css/sistemas_red_3d.css?v=20261203-red1">
+  <link rel="stylesheet" href="/Telemetria/css/sistemas_red_3d.css?v=20261203-red2">
 </head>
 
 <body>
@@ -33,9 +33,30 @@ header('Pragma: no-cache');
     <button type="button" id="summaryToggle" class="rd-sum-head">
       <span>SISTEMAS</span><small>Clic para ir a la zona</small><b aria-hidden="true">⌃</b>
     </button>
-    <div id="summaryList"></div>
-    <div class="rd-sum-total"><span>Aportación de fuentes</span><strong id="summaryTotal">…</strong></div>
+    <div class="rd-sum-body">
+      <div id="summaryList"></div>
+      <div class="rd-sum-total"><span>Extracción total</span><strong id="summaryTotal">…</strong></div>
+      <div class="rd-sum-tanks">
+        <div class="rd-kv"><span>Tanques principales · % llenado</span><b id="tankAnillo">…</b></div>
+        <div class="rd-kv"><span>Tanques MTY V · % llenado</span><b id="tankMtyv">…</b></div>
+      </div>
+      <details class="rd-wells">
+        <summary><span>Sistema Pozos Mina</span><b id="wellsMinaTotal">…</b></summary>
+        <div class="rd-well-list" id="wellsMinaList"></div>
+      </details>
+      <details class="rd-wells">
+        <summary><span>Sistema Pozos Buenos Aires</span><b id="wellsBaTotal">…</b></summary>
+        <div class="rd-well-list" id="wellsBaList"></div>
+      </details>
+    </div>
   </aside>
+
+  <div id="legend" aria-label="Acotaciones">
+    <span class="rd-leg-title">Acotaciones</span>
+    <i class="rd-lv">Nivel (m)</i>
+    <i class="rd-fl">Flujo (lps)</i>
+    <span class="rd-leg-arrow">Sentido flujo<svg viewBox="0 0 34 10"><path d="M1 5h28M24 1l6 4-6 4" /></svg></span>
+  </div>
 
   <div class="controls-dock" id="controlsDock">
     <div class="ui controls" id="controlsPanel" role="toolbar" aria-label="Controles de cámara" hidden>
@@ -67,7 +88,7 @@ header('Pragma: no-cache');
     <span class="mv-panorama-divider" aria-hidden="true"></span>
     <div class="mv-panorama-info">
       <strong class="mv-panorama-title">RED DE SISTEMAS</strong>
-      <span class="mv-panorama-subtitle" id="headingSub">6 SISTEMAS · MAPA ÚNICO</span>
+      <span class="mv-panorama-subtitle" id="headingSub">7 SISTEMAS · MAPA ÚNICO</span>
       <div class="mv-panorama-date-line"><span class="mv-panorama-live">TIEMPO REAL</span><span class="mv-panorama-clock" id="clockText">--:--:--</span></div>
     </div>
     <span class="mv-panel-indicator" aria-hidden="true">^</span>
@@ -76,7 +97,7 @@ header('Pragma: no-cache');
 
   <section id="presentationPanel" hidden role="region" aria-label="Información del sistema">
     <header class="presentation-head">
-      <span class="presentation-kicker" id="presentationStep">SISTEMA 1 DE 6</span>
+      <span class="presentation-kicker" id="presentationStep">SISTEMA 1 DE 7</span>
       <h2 class="presentation-tank-title" id="presentationName">—</h2>
     </header>
     <div class="presentation-progress-track">
@@ -113,7 +134,7 @@ header('Pragma: no-cache');
     </div>
   </section>
 
-  <script src="/Telemetria/js/sistemas_red_3d.js?v=20261203-red1" defer></script>
+  <script src="/Telemetria/js/sistemas_red_3d.js?v=20261203-red2" defer></script>
 </body>
 
 </html>

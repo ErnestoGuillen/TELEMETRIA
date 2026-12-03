@@ -67,144 +67,106 @@ body {
   display: none !important;
 }
 
-.rd-zone {
-  pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  padding: 6px 14px 7px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--zc);
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(255, 255, 255, .28);
-  white-space: nowrap;
-  transition: opacity .25s, padding .25s;
-}
-
-.rd-zone::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -7px;
-  margin-left: -7px;
-  border: 7px solid transparent;
-  border-bottom: 0;
-  border-top-color: var(--zc);
-}
-
-.rd-zone-light {
-  color: #2a2100;
-}
-
-.rd-zone-name {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .5px;
-}
-
-.rd-zone-value {
-  font-size: 12px;
-  font-weight: 600;
-  opacity: .95;
-}
-
-.rd-zone-alert {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  box-sizing: border-box;
-  border-radius: 10px;
-  background: #fff;
-  color: #c62828;
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 20px;
-  text-align: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
-}
-
-.rd-zone-alert[hidden] {
-  display: none;
-}
-
-.rd-zone-near {
-  opacity: .9;
-  padding: 4px 11px 5px;
-}
-
-.rd-zone-near .rd-zone-name {
-  font-size: 12px;
-}
-
-.rd-zone-active {
-  box-shadow: 0 0 0 3px #fff, 0 6px 18px rgba(0, 0, 0, .3);
-}
-
 .rd-tag {
   pointer-events: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 3px 8px 4px;
-  border: 1px solid rgba(160, 176, 186, .9);
-  border-left: 3px solid #22a45a;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, .94);
-  color: #1d2a33;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #111a20;
   font: inherit;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, .18);
-}
-
-.rd-tag[data-status="sin_comunicacion"] {
-  border-left-color: #d32f2f;
-}
-
-.rd-tag[data-status="sin_datos"] {
-  border-left-color: #94a3b8;
 }
 
 .rd-tag-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .1px;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px rgba(255, 255, 255, .9);
+}
+
+.rd-tag-vals {
+  display: flex;
+  gap: 3px;
+}
+
+.rd-tag-vals i,
+#legend i {
+  font-style: normal;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: .2px;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 9px;
+  color: #10181d;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
 }
 
-.rd-tag-value {
-  font-size: 11px;
-  font-weight: 600;
-  color: #0f4c81;
-}
-
-.rd-tag-value[hidden] {
+.rd-tag-vals i[hidden] {
   display: none;
 }
 
-.rd-tag[data-status="sin_comunicacion"] .rd-tag-value {
+.rd-lv {
+  background: #f4f6f7;
+  border: 1px solid #9aa7ae;
+}
+
+.rd-fl {
+  background: #f7e41c;
+  border: 1px solid #8a7d00;
+}
+
+.rd-tag[data-status="sin_comunicacion"] .rd-tag-vals i {
+  border-color: #d32f2f;
+  box-shadow: 0 0 0 1px #d32f2f;
+}
+
+.rd-tag[data-status="sin_comunicacion"] .rd-tag-name {
   color: #b71c1c;
 }
 
-.rd-tag-far {
-  transform-origin: 50% 100%;
-  opacity: .86;
+.rd-tag-small .rd-tag-name {
+  font-size: 10px;
 }
 
-.rd-tag-far .rd-tag-value {
-  display: none;
+.rd-tag-small .rd-tag-vals i {
+  font-size: 9.5px;
+  padding: 2px 5px;
 }
 
-.rd-tag-sel {
-  z-index: 3;
-  background: #fff;
-  box-shadow: 0 0 0 2px #1f2d36, 0 5px 14px rgba(0, 0, 0, .3);
+.rd-t-well .rd-tag-name,
+.rd-t-skid .rd-tag-name {
+  font-size: 10px;
+}
+
+.rd-tag-sel .rd-tag-name {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #1f2d36;
+  color: #fff;
+  text-shadow: none;
+}
+
+.rd-mount {
+  color: #3a2a14;
+  font-size: 12px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: .4px;
+  text-shadow: 0 0 3px rgba(255, 236, 200, .95), 0 0 7px rgba(255, 236, 200, .8);
+  white-space: nowrap;
+}
+
+.rd-misc {
+  color: #1d2830;
+  font-size: 10px;
+  font-weight: 700;
+  text-shadow: 0 0 2px #fff, 0 0 5px rgba(255, 255, 255, .9);
+  white-space: nowrap;
 }
 
 .rd-lake {
@@ -225,15 +187,6 @@ body {
 .rd-lake span {
   font-size: 11px;
   font-weight: 600;
-}
-
-.rd-metro {
-  color: rgba(35, 45, 55, .82);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2.4px;
-  text-shadow: 0 0 4px rgba(255, 255, 255, .95), 0 0 10px rgba(255, 255, 255, .8);
-  white-space: nowrap;
 }
 
 #alertBar {
@@ -400,8 +353,7 @@ body {
   transition: transform .2s;
 }
 
-.rd-summary-closed #summaryList,
-.rd-summary-closed .rd-sum-total {
+.rd-summary-closed .rd-sum-body {
   display: none;
 }
 
@@ -497,6 +449,162 @@ body {
 .rd-sum-total strong {
   font-size: 17px;
   color: #152a35;
+}
+
+.rd-sum-body {
+  max-height: calc(100dvh - 150px);
+  overflow-y: auto;
+}
+
+.rd-sum-tanks {
+  padding: 6px 12px 8px;
+  border-top: 1px solid #e2e9ee;
+}
+
+.rd-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 11px;
+  color: #4d5d67;
+  font-weight: 600;
+}
+
+.rd-kv b {
+  font-size: 13px;
+  color: #152a35;
+}
+
+.rd-wells {
+  border-top: 1px solid #e2e9ee;
+}
+
+.rd-wells summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #26333b;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rd-wells summary::-webkit-details-marker {
+  display: none;
+}
+
+.rd-wells summary::before {
+  content: "▸";
+  margin-right: 4px;
+  color: #7a8a94;
+}
+
+.rd-wells[open] summary::before {
+  content: "▾";
+}
+
+.rd-wells summary span {
+  flex: 1;
+}
+
+.rd-wells summary b {
+  font-size: 13px;
+  color: #152a35;
+}
+
+.rd-well-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+  padding: 0 10px 8px;
+}
+
+.rd-well {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: #f4f6f8;
+  font: inherit;
+  font-size: 11px;
+  color: #42525c;
+  cursor: pointer;
+}
+
+.rd-well b {
+  min-width: 34px;
+  padding: 0 5px;
+  border-radius: 7px;
+  background: #e5e9ec;
+  color: #5a6a74;
+  text-align: center;
+}
+
+.rd-well.on b {
+  background: #f7e41c;
+  color: #10181d;
+}
+
+.rd-well:hover {
+  background: #e8eef3;
+}
+
+#legend {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid #d2dce2;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .16);
+  font-size: 11px;
+  color: #3d4c55;
+}
+
+.rd-leg-title {
+  font-weight: 700;
+  color: #26333b;
+}
+
+.rd-leg-arrow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.rd-leg-arrow svg {
+  width: 30px;
+  height: 10px;
+  fill: none;
+  stroke: #10181d;
+  stroke-width: 2;
+}
+
+.rd-night #legend {
+  background: rgba(30, 38, 50, .9);
+  border-color: #3b4a5a;
+  color: #d9e2ea;
+}
+
+.rd-night .rd-leg-title {
+  color: #eef3f7;
+}
+
+.rd-night .rd-leg-arrow svg {
+  stroke: #e6edf3;
 }
 
 #mvPanoramaHeading {
@@ -927,11 +1035,6 @@ body {
   text-shadow: 0 0 4px rgba(0, 0, 0, .9);
 }
 
-.rd-night .rd-metro {
-  color: rgba(230, 236, 245, .85);
-  text-shadow: 0 0 6px rgba(0, 0, 0, .9);
-}
-
 @media (max-width: 900px) {
   #summaryPanel {
     width: 240px;
@@ -970,27 +1073,24 @@ body {
     max-width: 150px;
   }
 
-  .rd-zone {
-    padding: 4px 9px 5px;
-  }
-
-  .rd-zone-name {
+  .rd-tag-name {
     font-size: 10px;
   }
 
-  .rd-zone-value {
-    font-size: 10px;
+  .rd-tag-vals i {
+    font-size: 9.5px;
+    padding: 2px 5px;
   }
 
-  .rd-tag-name,
-  .rd-tag-value {
-    font-size: 10px;
+  #legend {
+    display: none;
   }
 
-  .rd-metro {
-    display: none !important;
+  .rd-sum-body {
+    max-height: 38dvh;
   }
 }
+
   </style>
 </head>
 
@@ -1015,9 +1115,30 @@ body {
     <button type="button" id="summaryToggle" class="rd-sum-head">
       <span>SISTEMAS</span><small>Clic para ir a la zona</small><b aria-hidden="true">⌃</b>
     </button>
-    <div id="summaryList"></div>
-    <div class="rd-sum-total"><span>Aportación de fuentes</span><strong id="summaryTotal">…</strong></div>
+    <div class="rd-sum-body">
+      <div id="summaryList"></div>
+      <div class="rd-sum-total"><span>Extracción total</span><strong id="summaryTotal">…</strong></div>
+      <div class="rd-sum-tanks">
+        <div class="rd-kv"><span>Tanques principales · % llenado</span><b id="tankAnillo">…</b></div>
+        <div class="rd-kv"><span>Tanques MTY V · % llenado</span><b id="tankMtyv">…</b></div>
+      </div>
+      <details class="rd-wells">
+        <summary><span>Sistema Pozos Mina</span><b id="wellsMinaTotal">…</b></summary>
+        <div class="rd-well-list" id="wellsMinaList"></div>
+      </details>
+      <details class="rd-wells">
+        <summary><span>Sistema Pozos Buenos Aires</span><b id="wellsBaTotal">…</b></summary>
+        <div class="rd-well-list" id="wellsBaList"></div>
+      </details>
+    </div>
   </aside>
+
+  <div id="legend" aria-label="Acotaciones">
+    <span class="rd-leg-title">Acotaciones</span>
+    <i class="rd-lv">Nivel (m)</i>
+    <i class="rd-fl">Flujo (lps)</i>
+    <span class="rd-leg-arrow">Sentido flujo<svg viewBox="0 0 34 10"><path d="M1 5h28M24 1l6 4-6 4" /></svg></span>
+  </div>
 
   <div class="controls-dock" id="controlsDock">
     <div class="ui controls" id="controlsPanel" role="toolbar" aria-label="Controles de cámara" hidden>
@@ -1049,7 +1170,7 @@ body {
     <span class="mv-panorama-divider" aria-hidden="true"></span>
     <div class="mv-panorama-info">
       <strong class="mv-panorama-title">RED DE SISTEMAS</strong>
-      <span class="mv-panorama-subtitle" id="headingSub">6 SISTEMAS · MAPA ÚNICO</span>
+      <span class="mv-panorama-subtitle" id="headingSub">7 SISTEMAS · MAPA ÚNICO</span>
       <div class="mv-panorama-date-line"><span class="mv-panorama-live">TIEMPO REAL</span><span class="mv-panorama-clock" id="clockText">--:--:--</span></div>
     </div>
     <span class="mv-panel-indicator" aria-hidden="true">^</span>
@@ -1058,7 +1179,7 @@ body {
 
   <section id="presentationPanel" hidden role="region" aria-label="Información del sistema">
     <header class="presentation-head">
-      <span class="presentation-kicker" id="presentationStep">SISTEMA 1 DE 6</span>
+      <span class="presentation-kicker" id="presentationStep">SISTEMA 1 DE 7</span>
       <h2 class="presentation-tank-title" id="presentationName">—</h2>
     </header>
     <div class="presentation-progress-track">
@@ -1099,36 +1220,210 @@ body {
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const GEO = {"linares":{"nodes":[["li00","Presa Cerro Prieto","reservoir",34,14,"PRESACP"],["li01","PB1 Linares","pump",22,12.6,"LINPB001"],["li02","PB2 Linares","pump",10,10.6,"LINPB002"],["li02a","PB2A Linares","pump",-1.5,8.2,"LINPB02A"],["li03","PB3 Linares","pump",-13,4.4,"LINPB003"],["li04a","Garrapatas","tank",-22,-1.6,"TGRP0001"],["li05","Rompedor de carga","facility",-30,-0.8,"ROMPE001"],["li04","PB4 Linares","pump",-38.5,2.4,"LINPB004"]],"lines":[["li00","li01"],["li01","li02"],["li02","li02a"],["li02a","li03"],["li03","li04a"],["li04a","li05"],["li05","li04"]],"roads":[]},"cuchillo":{"nodes":[["cu00","Presa El Cuchillo","reservoir",57.8,14,"PRESACU"],["a0","PB0 China","pump",40,-10,"CHIPB000"],["a1","PB1 China","pump",24,-10,"CHIPB001"],["a2","PB2 China","pump",8,-10,"CHIPB002"],["a3","PB3 China","pump",-8,-10,"CHIPB003"],["a4","PB4 China","pump",-24,-10,"CHIPB004"],["sr","P.P. San Roque","facility",-52,2,"PBSRQ005"],["b4","PB4 China 2","pump",-36,13,"CHIPB204"],["t4","TS4 China 2","tank",-26.5,18.45,"TSACII04"],["b3","PB3 China 2","pump",-17,13,"CHIPB203"],["t3","TS3 China 2","tank",-7.5,18.45,"TSACII03"],["b2","PB2 China 2","pump",2,13,"CHIPB202"],["t2","TS2 China 2","tank",11.5,18.45,"TSACII02"],["b1","PB1 China 2","pump",21,13,"CHIPB201"],["t1","TS1 China 2","tank",30.5,18.45,"TSACII01"],["b0","PB0 China 2","pump",40,13,"CHIPB200"],["t0","TS0 China 2","tank",49.5,18.45,null]],"lines":[["cu00","a0"],["a0","a1"],["a1","a2"],["a2","a3"],["a3","a4"],["a4","sr"],["cu00","t0"],["t0","b0"],["b0","t1"],["t1","b1"],["b1","t2"],["t2","b2"],["b2","t3"],["t3","b3"],["b3","t4"],["t4","b4"],["b4","sr"]],"roads":[]},"santiago":{"nodes":[["sa00","Presa La Boca","reservoir",57.8,14,"PRESALB"],["pp","P.P. La Boca","facility",36,12,"PPLBOCA"],["a2","Acueducto Santiago II","meter",16,4,"ACSII002"],["te","Tercera Estación","tank",16,-8,"EST30001"],["l2","Llegada Santiago 2 (Contry)","meter",16,-22,"ACSII001"],["l1","Llegada Santiago 1 (Satélite)","meter",2,-22,"ACSI0002"],["a1","Acueducto Santiago I","meter",2,-8,"ACSI0001"],["pe","Manantial La Estanzuela","facility",-16,-2,"PEST0001"],["ts","Túnel San Francisco","facility",-42.6,6,"TSFCO001"],["c2","Túnel Cola de Caballo II","facility",-41.6,16,"TCDC0002"],["c1","Túnel Cola de Caballo I","facility",-42.6,26,"TCDC0001"]],"lines":[["sa00","pp"],["pp","a2"],["a2","te"],["te","l2"],["pp","a1"],["c1","a1"],["c2","a1"],["ts","a1"],["pe","a1"],["a1","l1"]],"roads":[]},"buenosaires":{"nodes":[["ba00","Cisterna Santa Catarina","facility",-13.5,-15,"BATOTAL"],["w0","Pozo 1","well",-28.3,-6.12,"BAPZ0001",[-30.65,-6.63]],["w1","Pozo 2","well",-34.1,-2.84,"BAPZ0002",[-31.79,-2.19]],["w2","Pozo 4","well",-33.46,3.15,"BAPZ0004",[-34.48,0.98]],["w3","Pozo 5","well",-39.65,0.77,"BAPZ0005",[-38.63,2.94]],["w4","Pozo 6","well",-43.79,2.74,"BAPZ0006",[-42.15,0.99]],["w5","Pozo 8","well",-42.71,-3.91,"BAPZ0008",[-44.78,-2.7]],["w6","Pozo 10","well",-48.56,-1.7,"BAPZ0010",[-48.56,-4.1]],["w7","Pozo 13","well",-53.99,-4.7,"BAPZ0013",[-52.73,-2.66]],["w8","Pozo 14","well",-55.23,1.72,"BAPZ0014",[-56.62,-0.24]],["w9","Pozo 17","well",-61.75,0.45,"BAPZ0017",[-60.36,2.4]],["w10","Pozo 18","well",-60.64,7.25,"BAPZ0018",[-62.79,6.17]],["w11","Pozo 19","well",-66.91,9.67,"BAPZ0019",[-64.61,10.36]],["w12","Pozo 19 BIS","well",-63.63,15.44,"BAPZ019B",[-65.92,14.75]],["w13","Pozo 25","well",-70.92,15.45,"BAPZ0025",[-69.56,17.44]],["w14","Pozo 28","well",-72.27,21.99,"BAPZ0028",[-73.43,19.89]],["w15","Pozo 30","well",-78.6,20.0,"BAPZ0030",[-77.44,22.1]],["w16","Pozo 33","well",-80.29,26.42,"BAPZ0033",[-81.45,24.32]],["w17","Pozo 39","well",-86.6,24.85,"BAPZ0039",[-85.26,26.84]],["w18","Pozo Galería 4","well",-87.74,31.38,"BAPZ0040",[-89.08,29.38]],["mo","Morteros","facility",9,-6,"BACEM001"],["vp","Valle Poniente","meter",24,-6,"VALLEP01"],["dt","Daltile","meter",38,-6,"MMDT001"],["ph","Parshall Huasteca","meter",9,-24,"PAHU0001"],["lq","Las Quintas","meter",24,-24,"MAFLSC02"],["ho","Horcones","meter",38,-24,"MMH001"]],"lines":[["ba00","mo"],["mo","vp"],["vp","dt"],["ba00","ph"],["ph","lq"],["lq","ho"]],"roads":[[[-29.5,-12],[-31,-5],[-32.4,0],[-39.6,3.4],[-43.2,0],[-45.6,-4.1],[-50.4,-4.1],[-56.4,-0.4],[-61.2,3],[-64.2,9],[-66,15],[-72,19.1],[-81.6,24.4],[-90.6,30.4]]]},"china":{"nodes":[["ba00","Acueducto Mina I","meter",-12,-6,"ACUEM001"],["w0","Pozo 1","well",-68.4,-55.11,"PMINA001",[-69.72,-59.09],0],["w1","Pozo 4","well",-71.02,-64.2,"PMINA004",[-71.02,-60],1],["w2","Pozo 5","well",-69.86,-55.2,"PMINA005",[-73.09,-57.89],0],["w3","Pozo 7","well",-77.74,-63.82,"PMINA007",[-76.04,-59.98],1],["w4","Pozo 8","well",-72.16,-52.45,"PMINA008",[-75.39,-55.14],0],["w5","Pozo 9","well",-82.33,-61.78,"PMINA009",[-80.63,-57.94],1],["w6","Pozo 10","well",-74.46,-49.69,"PMINA010",[-77.69,-52.38],0],["w7","Pozo 12","well",-86.92,-59.74,"PMINA012",[-85.22,-55.9],1],["w8","Pozo 14","well",-75.36,-47.5,"PMINA014",[-79.22,-49.15],0],["w9","Pozo 15","well",-91.51,-57.7,"PMINA015",[-89.8,-53.86],1],["w10","Pozo 16","well",-76.77,-44.2,"PMINA016",[-80.64,-45.85],0],["w11","Pozo 17","well",-96.42,-55.46,"PMINA017",[-94.38,-51.79],1],["w12","Pozo 18","well",-77.57,-41.4,"PMINA018",[-81.65,-42.41],0],["w13","Pozo 19","well",-100.81,-53.02,"PMINA019",[-98.77,-49.35],1],["w14","Pozo 20","well",-78.44,-37.91,"PMINA020",[-82.52,-38.93],0],["w15","Pozo 21","well",-105.87,-50.07,"PMINA021",[-103.14,-46.88],1],["w16","Pozo 23","well",-79.03,-34.89,"PMINA023",[-83.2,-35.41],0],["w17","Pozo 24","well",-109.68,-46.8,"PMINA024",[-106.95,-43.61],1],["w18","Pozo 27","well",-79.48,-31.33,"PMINA027",[-83.64,-31.85],0],["ec1","El Carmen Mina I","facility",12,-6,"SPECMN01"],["m2","Acueducto Mina II","meter",-12,8,"ACUEM002"],["ec2","El Carmen Mina II","facility",12,8,"SPECMN02"]],"lines":[["ba00","ec1"],["m2","ec2"]],"roads":[[[-29.5,0],[-32,-12],[-36,-25],[-44,-38],[-55,-49],[-67,-60],[-73,-58],[-78,-52],[-81,-45],[-83,-37],[-84,-29]],[[-29.5,0],[-32,-12],[-36,-25],[-44,-38],[-55,-49],[-67,-60],[-76,-60],[-85,-56],[-94,-52],[-103,-47],[-110,-41]]]}};
-  const MTYV_TANKS = [['FRAILE 5', 205, 334], ['FRAILE 4', 385, 335], ['FRAILE 3', 480, 426], ['FRAILE 1', 217, 508], ['FRAILE 2', 701, 414], ['GARCÍA 1', 976, 413], ['LA CRUZ', 1250, 310], ['GARCÍA 2', 1311, 439], ['ALIANZA REAL', 258, 724], ['NUEVA CASTILLA / AMP', 602, 743], ['NUEVA CASTILLA 1', 507, 849], ['RECTANGULAR', 943, 749], ['CIRCULAR', 1086, 692], ['SANTA ROSA 2', 1198, 845]];
-  const MTYV_PUMPS = [['FRAILE 1 → FRAILE 3', 311, 522, 4], ['BOMB. REAL DE MINAS', 354, 584, 1], ['FRAILE 2 → GARCÍA 1', 862, 430, 4], ['GARCÍA 1 → GARCÍA 2', 1120, 438, 4], ['ENTRADA ALIANZA REAL', 125, 724, 5], ['ALIANZA REAL → NUEVA CASTILLA AMP', 398, 740, 6], ['NUEVA CASTILLA AMP → RECTANGULAR', 738, 752, 6], ['RECTANGULAR → SANTA ROSA 2', 1076, 807, 6], ['BOMB. MITRAS PONIENTE', 166, 846, 2]];
-  const MTYV_PIPES = [[[204, 337], [385, 337]], [[385, 337], [383, 381], [480, 427]], [[76, 522], [215, 522], [350, 522], [480, 522], [639, 522], [690, 465], [701, 419]], [[480, 427], [480, 522]], [[215, 522], [266, 584], [378, 584]], [[701, 419], [976, 438], [1311, 438]], [[1250, 310], [1250, 361], [1275, 415], [1311, 438]], [[701, 419], [716, 479], [755, 479]], [[976, 438], [1014, 491], [1105, 491]], [[1311, 438], [1311, 486], [1365, 535], [1426, 535]], [[215, 522], [75, 522], [22, 677], [22, 704], [88, 722], [258, 727]], [[258, 727], [400, 739], [602, 752], [785, 752], [944, 752]], [[390, 737], [327, 797], [350, 824], [507, 855]], [[153, 846], [209, 846], [258, 785], [258, 727]], [[943, 752], [837, 666], [827, 645], [893, 580]], [[944, 752], [1036, 700], [1086, 685]], [[1086, 685], [1187, 628], [1257, 590]], [[944, 752], [1029, 790], [1110, 819], [1198, 850]], [[1198, 850], [1314, 770], [1411, 694]], [[1525, 850], [1198, 850]]];
-  const mx = p => [(p[0] - 768) / 25, (p[1] - 540) / 24.5];
+  const ACCENT = '#2b7bb9';
   const SYSTEMS = [
-    { id: 'mina', name: 'Sistema Mina', short: 'MINA', color: '#38bdf8', route: '/CHINA3D', url: '/Telemetria/php/china_3d_datos.php', geo: 'china', at: [-5, -96], scale: .9, main: { label: 'Acueductos Mina I + II', codes: ['ACUEM001', 'ACUEM002'] } },
-    { id: 'ba', name: 'Sistema Buenos Aires', short: 'BUENOS AIRES', color: '#1e3a8a', route: '/BUENOSAIRES3D', url: '/Telemetria/php/buenosaires_3d_datos.php', geo: 'buenosaires', at: [-128, 6], scale: .85, main: { label: 'Cisterna Santa Catarina', codes: ['BATOTAL'] } },
-    { id: 'santiago', name: 'Sistema Santiago I y II', short: 'SANTIAGO I Y II', color: '#16a34a', route: '/SANTIAGO3D', url: '/Telemetria/php/santiago_3d_datos.php', geo: 'santiago', at: [-40, 78], scale: 1, main: { label: 'Acueductos Santiago I + II', codes: ['ACSI0001', 'ACSII002'] } },
-    { id: 'linares', name: 'Sistema Linares', short: 'LINARES', color: '#eab308', route: '/LINARES3D', url: '/Telemetria/php/linares_3d_datos.php', geo: 'linares', at: [98, 84], scale: 1.5, main: { label: 'Salida PB1 Linares', codes: ['LINPB001'] } },
-    { id: 'cuchillo', name: 'Sistema Cuchillo I y II', short: 'CUCHILLO I Y II', color: '#dc2626', route: '/CUCHILLO3D', url: '/Telemetria/php/cuchillo_3d_datos.php', geo: 'cuchillo', at: [112, 14], scale: 1.15, main: { label: 'Salida PB0 China I + II', codes: ['CHIPB000', 'CHIPB200'] } },
-    { id: 'mtyv', name: 'Monterrey V', short: 'MONTERREY V', color: '#f97316', route: '/MTYV3D', url: '/Telemetria/php/monterreyv_3d_datos.php', geo: 'mtyv', at: [-108, -66], scale: 2, main: { label: 'Salida Monterrey V', codes: [] } }
+    { id: 'mina', name: 'Sistema Mina', short: 'MINA', route: '/CHINA3D', url: '/Telemetria/php/china_3d_datos.php', main: { label: 'Acueductos Mina I + II', codes: ['ACUEM001', 'ACUEM002'] } },
+    { id: 'ba', name: 'Sistema Buenos Aires', short: 'BUENOS AIRES', route: '/BUENOSAIRES3D', url: '/Telemetria/php/buenosaires_3d_datos.php', main: { label: 'Cisterna Santa Catarina', codes: ['BATOTAL'] } },
+    { id: 'santiago', name: 'Sistema Santiago I y II', short: 'SANTIAGO I Y II', route: '/SANTIAGO3D', url: '/Telemetria/php/santiago_3d_datos.php', main: { label: 'Acueductos Santiago I + II', codes: ['ACSI0001', 'ACSII002'] } },
+    { id: 'linares', name: 'Sistema Linares', short: 'LINARES', route: '/LINARES3D', url: '/Telemetria/php/linares_3d_datos.php', main: { label: 'Salida PB1 Linares', codes: ['LINPB001'] } },
+    { id: 'cuchillo', name: 'Sistema Cuchillo I y II', short: 'CUCHILLO I Y II', route: '/CUCHILLO3D', url: '/Telemetria/php/cuchillo_3d_datos.php', main: { label: 'Salida PB0 China I + II', codes: ['CHIPB000', 'CHIPB200'] } },
+    { id: 'mtyv', name: 'Monterrey V', short: 'MONTERREY V', route: '/MTYV3D', url: '/Telemetria/php/monterreyv_3d_datos.php', tanks: true, main: { label: 'Salida Monterrey V', codes: [] } },
+    { id: 'anillo', name: 'Anillo de Transferencia', short: 'ANILLO TV', route: '/ANILLOTV3D', url: '/Telemetria/php/anillo_tv_3d_datos.php', tanks: true, main: { label: 'Llenado promedio de tanques', codes: [] } }
   ];
-  const METRO = { x0: -52, x1: 30, z0: -44, z1: 30 };
+  const W = (px, py) => [(px - 760) * .5 * (1 + (400 - py) * .0004), (py - 400) * .62];
+  const BOUNDS = { x0: -400, x1: 400, z0: -262, z1: 262 };
+
+  const ST = [];
+  const S = (sys, name, type, px, py, code = null, o = {}) => {
+    const s = { sys, name, type, px, py, code, ...o };
+    ST.push(s);
+    return s;
+  };
+  const PIPES = [];
+  const P = (sys, r, pts, src = null, o = {}) => PIPES.push({ sys, r, pts, src, ...o });
+
+  const MINA_W = [['Pozo 1', 'PMINA001'], ['Pozo 4', 'PMINA004'], ['Pozo 5', 'PMINA005'], ['Pozo 7', 'PMINA007'], ['Pozo 8', 'PMINA008'], ['Pozo 9', 'PMINA009'], ['Pozo 10', 'PMINA010'], ['Pozo 12', 'PMINA012'], ['Pozo 14', 'PMINA014'], ['Pozo 15', 'PMINA015'], ['Pozo 16', 'PMINA016'], ['Pozo 17', 'PMINA017'], ['Pozo 18', 'PMINA018'], ['Pozo 19', 'PMINA019'], ['Pozo 20', 'PMINA020'], ['Pozo 21', 'PMINA021'], ['Pozo 23', 'PMINA023'], ['Pozo 24', 'PMINA024'], ['Pozo 27', 'PMINA027']];
+  const BA_W = [['Pozo 1', 'BAPZ0001'], ['Pozo 2', 'BAPZ0002'], ['Pozo 4', 'BAPZ0004'], ['Pozo 5', 'BAPZ0005'], ['Pozo 6', 'BAPZ0006'], ['Pozo 8', 'BAPZ0008'], ['Pozo 10', 'BAPZ0010'], ['Pozo 13', 'BAPZ0013'], ['Pozo 14', 'BAPZ0014'], ['Pozo 17', 'BAPZ0017'], ['Pozo 18', 'BAPZ0018'], ['Pozo 19', 'BAPZ0019'], ['Pozo 19 BIS', 'BAPZ019B'], ['Pozo 25', 'BAPZ0025'], ['Pozo 28', 'BAPZ0028'], ['Pozo 30', 'BAPZ0030'], ['Pozo 33', 'BAPZ0033'], ['Pozo 39', 'BAPZ0039'], ['Pozo Galería 4', 'BAPZ0040']];
+
+  const pxAt = (pts, t) => {
+    let L = 0;
+    const seg = [];
+    for (let i = 1; i < pts.length; i++) {
+      const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      seg.push(l);
+      L += l;
+    }
+    let d = t * L;
+    for (let i = 0; i < seg.length; i++) {
+      if (d <= seg[i] || i === seg.length - 1) {
+        const k = Math.min(1, d / seg[i]), a = pts[i], b = pts[i + 1];
+        return { p: [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], n: [-(b[1] - a[1]) / seg[i], (b[0] - a[0]) / seg[i]] };
+      }
+      d -= seg[i];
+    }
+    return { p: pts[pts.length - 1], n: [0, 1] };
+  };
+  const pxY = (pts, x) => {
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (x >= Math.min(a[0], b[0]) && x <= Math.max(a[0], b[0])) return a[1] + (b[1] - a[1]) * ((x - a[0]) / ((b[0] - a[0]) || 1));
+    }
+    return pts[0][1];
+  };
+
+  const MC1 = [[505, 93], [540, 93], [580, 95], [620, 94], [658, 99], [684, 124]];
+  const MC2 = [[505, 109], [545, 111], [590, 110], [630, 110], [656, 116], [672, 130]];
+  P('mina', .42, MC1, 'ACUEM001');
+  P('mina', .42, MC2, 'ACUEM002');
+  MINA_W.forEach(([name, code], i) => {
+    const up = i < 10, k = up ? i : i - 10;
+    const px = up ? 512 + k * 15 + ((k * 7) % 5) - 2 : 515 + k * 15 + ((k * 5) % 4) - 2, py = up ? 83 + ((k * 3) % 4) : 120 + ((k * 7) % 3);
+    S('mina', name, 'well', px, py, code);
+    const cy = pxY(up ? MC1 : MC2, px);
+    P('mina', .22, [[px, py], [px, cy]], code, { lat: true });
+  });
+  P('mina', .78, [[684, 124], [690, 150], [688, 200], [690, 250], [694, 300], [697, 340], [700, 400], [701, 440]], 'ACUEM001');
+  P('mina', .78, [[672, 130], [673, 170], [676, 210], [680, 260], [683, 300], [684, 330], [676, 360], [662, 381]], 'ACUEM002');
+  S('mina', 'El Carmen Mina I', 'facility', 702, 110, 'SPECMN01');
+  S('mina', 'El Carmen Mina II', 'facility', 646, 128, 'SPECMN02');
+  S('mina', 'Acueducto Mina I', 'meter', 699, 162, 'ACUEM001');
+  S('mina', 'Acueducto Mina II', 'meter', 664, 180, 'ACUEM002');
+
+  const BAP = [[168, 594], [186, 583], [201, 570], [213, 553], [226, 537], [240, 525], [256, 518], [270, 519], [280, 502], [277, 478], [285, 456], [294, 432], [306, 411], [322, 399], [345, 389], [372, 375], [394, 362], [405, 356]];
+  P('ba', .5, BAP, 'BATOTAL');
+  BA_W.forEach(([name, code], i) => {
+    const q = pxAt(BAP, .015 + i * .043), side = i % 2 ? 1 : -1;
+    const px = q.p[0] + q.n[0] * 9 * side, py = q.p[1] + q.n[1] * 9 * side;
+    S('ba', name, 'well', px, py, code);
+    P('ba', .22, [[px, py], q.p], code, { lat: true });
+  });
+  S('ba', 'Cisterna Santa Catarina', 'facility', 410, 347, 'BATOTAL');
+  S('ba', 'Morteros', 'facility', 482, 385, 'BACEM001');
+  S('ba', 'Parshall Huasteca', 'facility', 366, 432, 'PAHU0001');
+  S('ba', 'Daltile', 'meter', 452, 387, 'MMDT001');
+  S('ba', 'Horcones', 'meter', 520, 367, 'MMH001');
+  S('ba', 'Las Quintas', 'meter', 446, 441, 'MAFLSC02');
+  S('ba', 'Valle Poniente', 'meter', 520, 448, 'VALLEP01');
+  P('ba', .7, [[412, 357], [424, 372], [425, 400]], 'BATOTAL');
+  P('ba', .7, [[425, 400], [455, 396], [476, 389]], 'BACEM001');
+  P('ba', .7, [[488, 386], [520, 379], [567, 372]], 'BACEM001');
+  P('ba', .6, [[425, 400], [425, 420], [460, 428], [486, 440]], 'MAFLSC02');
+  P('ba', .55, [[460, 428], [505, 438], [527, 456]], 'VALLEP01');
+  P('ba', .55, [[505, 438], [530, 436], [551, 435]], 'VALLEP01');
+  P('ba', .5, [[374, 430], [400, 422], [425, 420]], 'PAHU0001');
+
+  S('santiago', 'P.P. La Boca', 'facility', 698, 582, 'PPLBOCA');
+  S('santiago', 'Presa La Boca', 'reservoir', 750, 576, 'PRESALB');
+  S('santiago', 'Acueducto Santiago I', 'meter', 629, 497, 'ACSI0001');
+  S('santiago', 'Acueducto Santiago II', 'meter', 645, 552, 'ACSII002');
+  S('santiago', 'Llegada Santiago 1 (Satélite)', 'meter', 640, 426, 'ACSI0002');
+  S('santiago', 'Llegada Santiago 2 (Contry)', 'meter', 668, 471, 'ACSII001');
+  S('santiago', 'Tercera Estación', 'tank', 656, 640, 'EST30001');
+  S('santiago', 'Manantial La Estanzuela', 'facility', 515, 562, 'PEST0001');
+  S('santiago', 'Túnel San Francisco', 'facility', 562, 622, 'TSFCO001');
+  S('santiago', 'Túnel Cola de Caballo II', 'facility', 496, 666, 'TCDC0002');
+  S('santiago', 'Túnel Cola de Caballo I', 'facility', 471, 691, 'TCDC0001');
+  P('santiago', .8, [[620, 718], [620, 640], [620, 590], [620, 565], [620, 497], [620, 420], [640, 418], [662, 414]], 'ACSI0001');
+  P('santiago', .8, [[636, 590], [636, 555], [636, 532], [636, 462], [668, 462], [712, 462]], 'ACSII002');
+  P('santiago', .8, [[690, 590], [636, 590]], 'PPLBOCA');
+  P('santiago', .8, [[636, 590], [620, 590]], 'PPLBOCA');
+  P('santiago', .8, [[748, 581], [712, 584]], 'PPLBOCA');
+  P('santiago', .5, [[532, 565], [620, 565]], 'PEST0001');
+  P('santiago', .5, [[572, 624], [600, 628], [620, 630]], 'TSFCO001');
+  P('santiago', .5, [[503, 668], [550, 668], [600, 690], [620, 700]], 'TCDC0002');
+  P('santiago', .5, [[480, 692], [550, 705], [600, 714], [620, 718]], 'TCDC0001');
+  P('santiago', .5, [[620, 640], [648, 640]], 'EST30001');
+
+  S('linares', 'Presa Cerro Prieto', 'reservoir', 1172, 690, 'PRESACP');
+  S('linares', 'PB1 Linares', 'pump', 1160, 634, 'LINPB001');
+  S('linares', 'PB2 Linares', 'pump', 1100, 628, 'LINPB002');
+  S('linares', 'PB2A Linares', 'pump', 1037, 621, 'LINPB02A');
+  S('linares', 'PB3 Linares', 'pump', 972, 616, 'LINPB003');
+  S('linares', 'T. Garrapatas', 'tank', 905, 603, 'TGRP0001');
+  S('linares', 'Rompedor de Cargas', 'facility', 872, 579, 'ROMPE001');
+  S('linares', 'PB4 Linares', 'pump', 818, 539, 'LINPB004');
+  P('linares', .8, [[1172, 686], [1166, 662], [1160, 646], [1100, 640], [1037, 633], [972, 628], [935, 618], [905, 612], [885, 596], [872, 580], [845, 560], [822, 547]], 'LINPB001');
+  P('linares', .8, [[822, 547], [838, 532], [845, 505], [850, 480], [858, 462]], 'LINPB004');
+  P('linares', .6, [[762, 562], [790, 556], [814, 549]], 'LINPB004');
+  P('linares', .6, [[816, 556], [790, 575], [764, 580]]);
+
+  S('cuchillo', 'Presa El Cuchillo', 'reservoir', 1268, 533, 'PRESACU');
+  const CH1 = [['PB0 China', 1252, 'CHIPB000'], ['PB1 China', 1175, 'CHIPB001'], ['PB2 China', 1090, 'CHIPB002'], ['PB3 China', 1007, 'CHIPB003'], ['PB4 China', 950, 'CHIPB004']];
+  for (const [n, x, c] of CH1) S('cuchillo', n, 'pump', x, 505, c);
+  const CH2 = [['PB0 China 2', 1220, 550, 'CHIPB200', 'TS0 China 2', null], ['PB1 China 2', 1135, 551, 'CHIPB201', 'TS1 China 2', 'TSACII01'], ['PB2 China 2', 1050, 551, 'CHIPB202', 'TS2 China 2', 'TSACII02'], ['PB3 China 2', 985, 546, 'CHIPB203', 'TS3 China 2', 'TSACII03'], ['PB4 China 2', 920, 539, 'CHIPB204', 'TS4 China 2', 'TSACII04']];
+  for (const [n, x, y, c, tn, tc] of CH2) {
+    S('cuchillo', n, 'pump', x, y, c);
+    S('cuchillo', tn, 'tank', x + 21, y - 4, tc, { small: true });
+  }
+  S('cuchillo', 'P.P. San Roque', 'facility', 862, 452, 'PBSRQ005');
+  P('cuchillo', .8, [[1272, 532], [1262, 516], [1252, 515], [1175, 516], [1090, 516], [1007, 516], [950, 514], [905, 507], [882, 493], [868, 470]], 'CHIPB000');
+  P('cuchillo', .8, [[1252, 568], [1234, 561], [1135, 561], [1050, 561], [985, 556], [920, 549], [886, 547], [872, 521], [864, 478]], 'CHIPB200');
+  P('cuchillo', .8, [[874, 455], [915, 452]], 'PBSRQ005');
+
+  S('mtyv', 'PB5', 'facility', 944, 446, null, { big: true });
+  P('mtyv', .95, [[932, 466], [932, 478], [1085, 478], [990, 302], [902, 268]]);
+  const MT = [['García II', 350, 177, 'GARCÍA 2'], ['García I', 390, 186, 'GARCÍA 1'], ['Fraile II', 432, 191, 'FRAILE 2'], ['Fraile I', 500, 191, 'FRAILE 1'], ['Alianza Real', 555, 191, 'ALIANZA REAL'], ['Nva. Castilla AMP', 645, 196, 'NUEVA CASTILLA / AMP'], ['Nva. Castilla II', 746, 189, 'CIRCULAR'], ['Nva. Castilla I', 715, 236, 'NUEVA CASTILLA 1', 'rect'], ['Nva. Castilla II Rect.', 836, 226, 'RECTANGULAR', 'rect'], ['Santa Rosa', 898, 264, 'SANTA ROSA 2'], ['Fraile III', 470, 180, 'FRAILE 3'], ['Fraile IV', 434, 171, 'FRAILE 4'], ['Fraile V', 398, 164, 'FRAILE 5'], ['La Cruz', 306, 167, 'LA CRUZ']];
+  for (const [n, x, y, c, sh] of MT) S('mtyv', n, 'mtank', x, y, c, { shape: sh || 'cyl' });
+  const SK = [['GARCÍA 1 → GARCÍA 2', 'Bombeo García I → García II', 371, 195, 4], ['FRAILE 2 → GARCÍA 1', 'Bombeo Fraile II → García I', 412, 206, 4], ['FRAILE 1 → FRAILE 3', 'Bombeo Fraile I → Fraile III', 470, 207, 4], ['BOMB. REAL DE MINAS', 'Bombeo Real de Minas', 520, 210, 1], ['ENTRADA ALIANZA REAL', 'Entrada Alianza Real', 540, 178, 5], ['ALIANZA REAL → NUEVA CASTILLA AMP', 'Bombeo Alianza Real → Nva. Castilla AMP', 588, 211, 6], ['BOMB. MITRAS PONIENTE', 'Bombeo Mitras Poniente', 465, 222, 2], ['NUEVA CASTILLA AMP → RECTANGULAR', 'Bombeo Nva. Castilla AMP → Rect.', 662, 212, 6], ['RECTANGULAR → SANTA ROSA 2', 'Bombeo Rect. → Santa Rosa', 870, 260, 6]];
+  for (const [c, n, x, y, k] of SK) S('mtyv', n, 'skid', x, y, c, { count: k });
+  P('mtyv', .8, [[898, 262], [872, 246], [844, 231]]);
+  P('mtyv', .8, [[834, 222], [805, 206], [770, 203], [700, 203], [645, 202], [600, 201], [555, 198], [500, 198], [432, 197], [392, 189], [352, 179]]);
+  P('mtyv', .6, [[826, 232], [790, 235], [724, 236]]);
+  P('mtyv', .5, [[748, 203], [747, 195]]);
+  P('mtyv', .5, [[500, 198], [486, 187], [471, 181]]);
+  P('mtyv', .5, [[470, 180], [434, 172], [399, 165]]);
+  P('mtyv', .5, [[352, 179], [330, 172], [307, 168]]);
+  P('mtyv', .5, [[850, 220], [870, 206], [893, 197]]);
+  P('mtyv', .5, [[866, 238], [894, 227], [918, 219]]);
+  P('mtyv', .5, [[906, 257], [934, 240], [952, 232]]);
+
+  const AN = [['Escobedo', 717, 261, 'ESCOBEDO'], ['Apodaca', 776, 261, 'APODACA'], ['Cañada', 652, 269, 'CAÑADA'], ['San Nicolás', 652, 292, 'SAN NICOLÁS'], ['Topo Chico', 652, 314, 'TOPO CHICO'], ['San Martín I', 575, 264, 'SAN MARTÍN 1'], ['San Bernabé R', 507, 290, 'SAN BERNABÉ RECTANGULAR'], ['San Bernabé C', 557, 289, 'SAN BERNABÉ CIRCULAR', 'cyl'], ['Penal', 602, 326, 'PENAL'], ['Obispado', 579, 369, 'OBISPADO'], ['Loma Larga', 641, 384, 'LOMA LARGA'], ['Sur', 670, 412, 'SUR', 'cyl'], ['La Silla I', 772, 420, 'LA SILLA 1'], ['Altamira II', 726, 462, 'ALTAMIRA 2'], ['Altamira I', 711, 437, null], ['La Silla I Amp.', 810, 394, null], ['La Silla II', 797, 452, null], ['Juárez', 960, 376, 'JUÁREZ'], ['Arboledas II', 971, 405, 'ARBOLEDAS 2'], ['Arboledas I', 886, 406, null], ['Miguel Alemán', 896, 309, 'MIGUEL ALEMÁN'], ['San Roque I', 877, 374, 'SAN ROQUE OTE'], ['Valle II', 557, 434, 'VALLE 2', 'cyl'], ['Valle IV', 533, 460, 'VALLE 4'], ['San Pedro I', 490, 442, null], ['Estanzuela I', 673, 532, null, 'cyl']];
+  for (const [n, x, y, c, sh] of AN) S('anillo', n, 'mtank', x, y, c, { shape: sh || 'rect' });
+  S('anillo', 'Pozos Metropolitanos', 'facility', 776, 340, null);
+  P('anillo', .7, [[935, 426], [931, 400], [929, 378], [884, 377]]);
+  P('anillo', .5, [[929, 378], [954, 377]]);
+  P('anillo', .5, [[931, 400], [964, 404]]);
+  P('anillo', .5, [[931, 400], [892, 405]]);
+  P('anillo', .6, [[575, 262], [575, 245], [588, 222], [604, 203]]);
+  P('anillo', .6, [[602, 321], [602, 300], [578, 300], [575, 270]]);
+  P('anillo', .6, [[596, 330], [557, 330], [557, 296]]);
+  P('anillo', .6, [[552, 292], [513, 292]]);
+  P('anillo', .6, [[652, 319], [650, 330], [608, 330]]);
+  P('anillo', .6, [[636, 386], [602, 386], [602, 333]]);
+  P('anillo', .5, [[602, 370], [585, 370]]);
+  P('anillo', .6, [[668, 409], [660, 395], [647, 388]]);
+  P('anillo', .5, [[678, 271], [658, 270]]);
+  P('anillo', .5, [[680, 292], [658, 292]]);
+  P('anillo', .5, [[683, 312], [658, 314]]);
+  P('anillo', .5, [[716, 241], [717, 256]]);
+  P('anillo', .6, [[770, 263], [723, 263]]);
+  P('anillo', .7, [[877, 371], [868, 340], [862, 300], [850, 280], [840, 270], [782, 265]]);
+  P('anillo', .5, [[866, 318], [890, 311]]);
+  P('anillo', .6, [[873, 378], [816, 393]]);
+  P('anillo', .6, [[805, 398], [778, 417]]);
+  P('anillo', .5, [[774, 425], [794, 447]]);
+  P('anillo', .6, [[767, 421], [734, 426], [702, 440]]);
+  P('anillo', .5, [[702, 440], [710, 438]]);
+  P('anillo', .6, [[701, 440], [686, 428], [675, 418]]);
+  P('anillo', .5, [[782, 346], [800, 366], [807, 389]]);
+  P('anillo', .5, [[636, 532], [666, 532]]);
+
+  const VALVES = [[412, 197], [529, 198], [604, 203], [580, 300], [677, 140], [690, 145], [424, 380], [530, 378], [440, 423], [480, 432], [620, 497], [636, 555], [595, 565], [590, 627], [525, 668], [520, 699], [640, 418], [660, 462], [730, 582], [790, 556], [790, 575], [846, 500], [870, 476], [992, 305], [931, 410], [1040, 478], [948, 515], [948, 549], [1212, 516], [1200, 561], [905, 377], [862, 318], [612, 330], [880, 245], [960, 627], [1060, 636]];
+  const MOUNTS = [
+    { name: 'Sierra Madre Oriental', H: 44, fall: 34, f: .15, center: [150, 560], base: .36, amp: .66, label: [340, 575], valley: BAP, poly: [[20, 205], [150, 237], [200, 245], [250, 264], [300, 272], [350, 285], [380, 300], [390, 334], [388, 355], [398, 378], [420, 410], [430, 426], [432, 475], [455, 505], [480, 525], [498, 548], [470, 575], [430, 596], [390, 625], [360, 650], [320, 676], [290, 705], [268, 770], [20, 800]] },
+    { name: 'Sierra El Fraile', H: 17, fall: 10, f: .55, dir: [1, .12], base: .72, amp: .3, label: [545, 150], poly: [[410, 141], [450, 136], [500, 133], [545, 127], [575, 122], [600, 123], [630, 135], [658, 151], [667, 167], [650, 178], [612, 182], [578, 180], [545, 172], [505, 166], [460, 160], [420, 155]] },
+    { name: 'Sierra de Las Mitras', H: 25, fall: 13, f: .5, dir: [.48, .88], base: .72, amp: .3, label: [473, 306], poly: [[432, 262], [455, 257], [478, 267], [497, 289], [512, 317], [515, 340], [505, 356], [481, 352], [458, 335], [441, 305], [430, 280]] },
+    { name: 'Cerro Topo Chico', H: 19, fall: 10, f: .55, dir: [.62, .78], base: .72, amp: .3, label: [612, 268], poly: [[575, 238], [598, 228], [618, 238], [634, 258], [646, 285], [644, 306], [630, 310], [606, 290], [586, 262]] },
+    { name: 'Cerro de La Silla', H: 27, fall: 10, f: .55, dir: [.36, .93], base: .72, amp: .3, label: [788, 478], poly: [[744, 455], [763, 434], [788, 456], [810, 493], [826, 522], [814, 532], [790, 518], [768, 494], [750, 474]] },
+    { name: '', H: 23, fall: 9, f: .55, dir: [.36, .93], base: .72, amp: .3, poly: [[818, 584], [836, 568], [852, 588], [859, 619], [849, 646], [832, 641], [821, 612]] }
+  ];
   const LAKES = [
-    { name: 'Presa La Boca', sys: 'santiago', code: 'PRESALB', off: [5, 15], r: [14, 9], rot: .5 },
-    { name: 'Presa El Cuchillo', sys: 'cuchillo', code: 'PRESACU', off: [20, 6], r: [22, 13], rot: -.25 },
-    { name: 'Presa Cerro Prieto', sys: 'linares', code: 'PRESACP', off: [17, 7], r: [18, 10], rot: .2 }
+    { name: 'Presa La Boca', code: 'PRESALB', label: [745, 566], poly: [[729, 537], [745, 531], [759, 544], [768, 567], [763, 592], [749, 603], [733, 597], [724, 576], [722, 554]] },
+    { name: 'Presa El Cuchillo', code: 'PRESACU', label: [1320, 595], poly: [[1262, 527], [1290, 534], [1325, 539], [1366, 547], [1408, 548], [1440, 575], [1452, 620], [1430, 672], [1395, 676], [1362, 660], [1340, 642], [1324, 619], [1300, 603], [1270, 597], [1240, 593], [1221, 585], [1238, 572], [1258, 566], [1268, 549]] },
+    { name: 'Presa Cerro Prieto', code: 'PRESACP', label: [1112, 712], poly: [[1020, 714], [1044, 696], [1080, 689], [1115, 692], [1150, 681], [1183, 685], [1206, 701], [1202, 724], [1172, 744], [1040, 746]] },
+    { name: '', poly: [[912, 619], [928, 615], [941, 623], [935, 634], [916, 635]] }
   ];
-  const RIDGES = [
-    { H: 36, W: 22, pts: [[-330, 92], [-225, 100], [-165, 150], [-70, 180], [40, 190], [150, 185], [330, 175]] },
-    { H: 32, W: 15, pts: [[-300, -175], [-200, -165], [-130, -155], [-60, -175]] },
-    { H: 22, W: 8, pts: [[-92, -32], [-68, -36]] },
-    { H: 28, W: 7, pts: [[4, 44], [15, 38]] },
-    { H: 32, W: 7, pts: [[20, 35], [27, 31]] },
-    { H: 16, W: 28, pts: [[110, -115], [200, -95], [280, -105]] },
-    { H: 22, W: 24, pts: [[265, -30], [295, 70]] },
-    { H: 14, W: 20, pts: [[-275, -50], [-255, 20]] }
-  ];
-  const BOUNDS = { x0: -330, x1: 330, z0: -250, z1: 260 };
+  const TAGS = [['Red a Zuazua', 893, 194], ['Red a Ciénega de Flores', 920, 215], ['Red a Pesquería', 955, 229], ['A MTY V', 1040, 395], ['Ac. Santiago I', 606, 470], ['Ac. Santiago II', 652, 510], ['Acueducto Mina I', 708, 128], ['Acueducto Mina II', 640, 150]];
 
   const canvas = $('scene');
   const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' }) || canvas.getContext('experimental-webgl');
@@ -1164,113 +1459,83 @@ body {
     for (let i = 1; i < pts.length; i++) d = Math.min(d, segDist(px, pz, pts[i - 1], pts[i]));
     return d;
   };
+  const mix3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
   const fmt = (v, d = 0) => v == null || !isFinite(v) ? 'N/D' : Number(v).toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d });
 
-  const zones = [];
-  const stations = [];
-  const pipes = [];
-  const trunks = [];
-  for (const sys of SYSTEMS) {
-    const z = { ...sys, nodes: [], paths: [], index: zones.length, data: null, ok: null, fetchedAt: 0 };
-    let nodes = [], paths = [];
-    if (sys.geo === 'mtyv') {
-      for (const [name, px, py] of MTYV_TANKS) nodes.push({ id: 'm_' + name, name, type: 'tank', p: mx([px, py]), code: name, mtyv: true });
-      for (const [name, px, py, n] of MTYV_PUMPS) nodes.push({ id: 'p_' + name, name, type: 'skid', p: mx([px, py]), code: name, count: n, mtyv: true });
-      for (const path of MTYV_PIPES) paths.push({ pts: path.map(mx) });
-    } else {
-      const g = GEO[sys.geo];
-      for (const n of g.nodes) nodes.push({ id: n[0], name: n[1], type: n[2], p: [n[3], n[4]], code: n[5], road: n[6] || null, branch: n[7] });
-      const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
-      for (const [a, b] of g.lines) if (byId[a] && byId[b]) paths.push({ pts: [byId[a].p, byId[b].p], a: byId[a], b: byId[b] });
-      if (sys.geo === 'buenosaires') {
-        const road = g.roads[0];
-        paths.push({ pts: [...road].reverse().concat([byId.ba00.p]), collector: true });
-        for (const n of nodes) if (n.road) paths.push({ pts: [n.p, n.road], a: n });
-      }
-      if (sys.geo === 'china') {
-        g.roads.forEach((road, i) => {
-          const end = i === 0 ? byId.ba00 : byId.m2;
-          paths.push({ pts: [...road].reverse().concat([[road[0][0] + 9, end.p[1]], end.p]), collector: true });
-        });
-        for (const n of nodes) if (n.road) paths.push({ pts: [n.p, n.road], a: n });
-      }
-    }
-    let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
-    for (const n of nodes) {
-      x0 = Math.min(x0, n.p[0]); x1 = Math.max(x1, n.p[0]); z0 = Math.min(z0, n.p[1]); z1 = Math.max(z1, n.p[1]);
-    }
-    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-    const T = p => [sys.at[0] + (p[0] - cx) * sys.scale, sys.at[1] + (p[1] - cz) * sys.scale];
-    z.half = [(x1 - x0) / 2 * sys.scale, (z1 - z0) / 2 * sys.scale];
-    for (const n of nodes) {
-      const st = { ...n, sys: z, x: T(n.p)[0], z: T(n.p)[1], y: 0, rot: 0, label: null, reading: null };
-      if (n.road) st.road = T(n.road);
-      stations.push(st);
-      z.nodes.push(st);
-    }
-    for (const p of paths) z.paths.push({ pts: p.pts.map(T), a: p.a ? z.nodes.find(s => s.id === p.a.id) : null, b: p.b ? z.nodes.find(s => s.id === p.b.id) : null, collector: !!p.collector, sys: z });
-    zones.push(z);
-  }
+  const zones = SYSTEMS.map((s, i) => ({ ...s, color: ACCENT, nodes: [], paths: [], index: i, data: null, ok: null, fetchedAt: 0 }));
   const Z = Object.fromEntries(zones.map(z => [z.id, z]));
-  const node = (zid, id) => Z[zid].nodes.find(n => n.id === id);
-  for (const lake of LAKES) {
-    const n = Z[lake.sys].nodes.find(s => s.code === lake.code);
-    lake.node = n;
-    lake.c = [n.x + lake.off[0], n.z + lake.off[1]];
-  }
-  const mtyvInlet = (() => {
-    const z = Z.mtyv, n = z.paths[z.paths.length - 1].pts[0];
-    return n;
-  })();
-  const sr = node('cuchillo', 'sr');
-  const trunkDefs = [
-    { name: 'Acueducto Mina I', sys: 'mina', pts: [[node('mina', 'ec1').x, node('mina', 'ec1').z], [node('mina', 'ec1').x + 8, node('mina', 'ec1').z + 22], [4, -44]] },
-    { name: 'Acueducto Mina II', sys: 'mina', pts: [[node('mina', 'ec2').x, node('mina', 'ec2').z], [node('mina', 'ec2').x + 3, node('mina', 'ec2').z + 16], [-6, -44]] },
-    { name: 'Distribución Buenos Aires', sys: 'ba', pts: [[node('ba', 'dt').x, node('ba', 'dt').z], [-52, -6]] },
-    { name: 'Distribución Buenos Aires', sys: 'ba', pts: [[node('ba', 'ho').x, node('ba', 'ho').z], [-60, 14], [-52, 14]] },
-    { name: 'Llegada Santiago I', sys: 'santiago', pts: [[node('santiago', 'l1').x, node('santiago', 'l1').z], [-44, 40], [-34, 30]] },
-    { name: 'Llegada Santiago II', sys: 'santiago', pts: [[node('santiago', 'l2').x, node('santiago', 'l2').z], [-28, 40], [-20, 30]] },
-    { name: 'Acueducto Linares', sys: 'linares', pts: [[node('linares', 'li04').x, node('linares', 'li04').z], [node('linares', 'li04').x - 4, 50], [sr.x + 6, sr.z + 16], [sr.x, sr.z]] },
-    { name: 'San Roque → Área Metropolitana', sys: 'cuchillo', pts: [[sr.x, sr.z], [30, 6]] },
-    { name: 'Acueducto a Monterrey V', sys: 'mtyv', pts: [[sr.x, sr.z], [36, -8], [-30, -52], [mtyvInlet[0] + 10, mtyvInlet[1] - 2], mtyvInlet] }
-  ];
-  for (const t of trunkDefs) trunks.push({ ...t, sys: Z[t.sys] });
-
-  const zoneEll = zones.map(z => ({ c: z.at, r: [z.half[0] + 16, z.half[1] + 16] }));
-  const corridors = trunks.map(t => t.pts);
-  const terrainH = (x, z) => {
-    let mask = 0;
-    for (const e of zoneEll) {
-      const q = Math.hypot((x - e.c[0]) / e.r[0], (z - e.c[1]) / e.r[1]);
-      mask = Math.max(mask, smooth(1.5, 1, q));
-    }
-    const mdx = Math.max(METRO.x0 - x, x - METRO.x1, 0), mdz = Math.max(METRO.z0 - z, z - METRO.z1, 0);
-    mask = Math.max(mask, smooth(26, 4, Math.hypot(mdx, mdz)));
-    for (const c of corridors) mask = Math.max(mask, smooth(16, 5, lineDist(x, z, c)));
-    let m = 0;
-    for (const r of RIDGES) {
-      const d = lineDist(x, z, r.pts);
-      if (d < r.W * 3) {
-        const rid = 1 - Math.abs(2 * vnoise(x * .06 + r.H, z * .06) - 1), rid2 = 1 - Math.abs(2 * vnoise(x * .14 + 5, z * .14 + r.W) - 1);
-        m += r.H * Math.exp(-(d * d) / (r.W * r.W)) * (.42 + .62 * rid * rid + .28 * rid2);
-      }
-    }
-    const ex = Math.max(0, Math.max(BOUNDS.x0 + 70 - x, x - BOUNDS.x1 + 70) / 70), ez = Math.max(0, Math.max(BOUNDS.z0 + 60 - z, z - BOUNDS.z1 + 60) / 60);
-    m += 46 * Math.pow(Math.min(1, Math.max(ex, ez)), 1.6) * (.7 + .5 * fbm(x * .03, z * .03));
-    const hills = 5.5 * (fbm(x * .018 + 9, z * .018 + 3) - .38);
-    const rough = 1.6 * (fbm(x * .11, z * .11) - .5);
-    let h = .9 + lerp((m + hills + rough) * 1, .35 * (fbm(x * .04, z * .04) - .5), mask);
-    for (const l of LAKES) {
-      const dx = x - l.c[0], dz = z - l.c[1], c = Math.cos(l.rot), s = Math.sin(l.rot);
-      const u = (dx * c - dz * s) / l.r[0], v = (dx * s + dz * c) / l.r[1];
-      const q = Math.hypot(u, v) * (1 + .22 * (vnoise(x * .12 + 7, z * .12) - .5));
-      if (q < 1.6) {
-        const k = smooth(.72, 1.12, q);
-        h = h * k + (-2.6 + .8 * q) * (1 - k);
-      }
-    }
-    return h;
+  const stations = ST.map(s => {
+    const w = W(s.px, s.py);
+    const st = { ...s, sys: Z[s.sys], x: w[0], z: w[1], y: 0, rot: 0, label: null, reading: null };
+    st.sys.nodes.push(st);
+    return st;
+  });
+  const byCode = {};
+  for (const st of stations) if (st.code && !byCode[st.code]) byCode[st.code] = st;
+  const pipes = PIPES.map(p => {
+    const q = { ...p, sys: Z[p.sys], pts: p.pts.map(a => W(a[0], a[1])) };
+    q.sys.paths.push(q);
+    return q;
+  });
+  const prepPoly = o => {
+    o.P = o.poly.map(p => W(p[0], p[1]));
+    const xs = o.P.map(p => p[0]), zs = o.P.map(p => p[1]);
+    o.bb = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
+    if (o.center) o.c = W(o.center[0], o.center[1]);
+    if (o.valley) o.V = o.valley.map(p => W(p[0], p[1]));
   };
+  MOUNTS.forEach(prepPoly);
+  LAKES.forEach(prepPoly);
+  const sdPoly = (x, z, o, lim) => {
+    const b = o.bb;
+    if (x < b[0] - lim || x > b[1] + lim || z < b[2] - lim || z > b[3] + lim) return -lim;
+    const Pp = o.P;
+    let d = 1e9, inside = false;
+    for (let i = 0, j = Pp.length - 1; i < Pp.length; j = i++) {
+      const a = Pp[j], c = Pp[i];
+      d = Math.min(d, segDist(x, z, a, c));
+      if ((c[1] > z) !== (a[1] > z) && x < (a[0] - c[0]) * (z - c[1]) / (a[1] - c[1]) + c[0]) inside = !inside;
+    }
+    return inside ? d : -d;
+  };
+  const FLAT_R = { pump: 10, facility: 11, tank: 6, mtank: 7, meter: 4, well: 3, skid: 5, reservoir: 6 };
+  const flats = stations.map(s => [s.x, s.z, (FLAT_R[s.type] || 5) * (s.big ? 1.4 : 1)]);
+  const groundBase = (x, z) => .55 + 1.5 * (fbm(x * .017 + 9, z * .017 + 3) - .45) + .35 * (fbm(x * .09, z * .09) - .5);
+  const outer = (x, z) => {
+    const ex = Math.max(0, Math.abs(x) - 360) / 260, ez = Math.max(0, Math.max(-z - 235, z - 250)) / 220;
+    const e = Math.min(1, Math.max(ex, ez));
+    return e * e * 40 * (.45 + .8 * fbm(x * .012, z * .012));
+  };
+  const terrainParts = (x, z) => {
+    let m = 0;
+    for (const M of MOUNTS) {
+      const d = sdPoly(x, z, M, 4);
+      if (d <= -4) continue;
+      const prof = Math.pow(smooth(-4, M.fall, d), .85);
+      const warp = fbm(x * .017 + M.H, z * .017) * (M.c ? 6 : 3.4) + (M.c ? 1.6 * vnoise(x * .06, z * .06) : 0);
+      const s = (M.c ? Math.hypot(x - M.c[0], z - M.c[1]) : x * M.dir[0] + z * M.dir[1]) * M.f + warp;
+      const sn = Math.sin(s), r = 1.2 - Math.sqrt(sn * sn + .06) * 1.15;
+      const r2 = 1 - Math.abs(2 * vnoise(x * .11 + 3, z * .11 + M.H) - 1);
+      let h = M.H * prof * (M.base + M.amp * r * Math.abs(r) + .16 * r2) * (.78 + .44 * fbm(x * .013 + 5, z * .013 + M.H));
+      if (M.V) h *= .1 + .9 * smooth(4, 19, lineDist(x, z, M.V));
+      m = Math.max(m, h);
+    }
+    if (m > 0) for (const f of flats) {
+      const dd = Math.hypot(x - f[0], z - f[1]);
+      if (dd < f[2] + 9) m *= 1 - smooth(f[2] + 9, f[2] + 1, dd);
+    }
+    let h = groundBase(x, z) + outer(x, z) + m;
+    let lake = 0;
+    for (const l of LAKES) {
+      const d = sdPoly(x, z, l, 7);
+      if (d <= -7) continue;
+      const k = smooth(-7, 2.5, d);
+      lake = Math.max(lake, k);
+      h = lerp(h, -2.6 - .8 * smooth(2, 14, d), k);
+    }
+    return { h, m, lake };
+  };
+  const terrainH = (x, z) => terrainParts(x, z).h;
 
   class Mesh {
     constructor() {
@@ -1291,9 +1556,9 @@ body {
     }
     box(cx, y0, cz, sx, sy, sz, rot, col, top = null, k = 0) {
       const c = Math.cos(rot), s = Math.sin(rot);
-      const P = (x, y, z) => [cx + x * c - z * s, y, cz + x * s + z * c];
+      const Q = (x, y, z) => [cx + x * c - z * s, y, cz + x * s + z * c];
       const hx = sx / 2, hz = sz / 2, y1 = y0 + sy;
-      const p = [P(-hx, y0, -hz), P(hx, y0, -hz), P(hx, y0, hz), P(-hx, y0, hz), P(-hx, y1, -hz), P(hx, y1, -hz), P(hx, y1, hz), P(-hx, y1, hz)];
+      const p = [Q(-hx, y0, -hz), Q(hx, y0, -hz), Q(hx, y0, hz), Q(-hx, y0, hz), Q(-hx, y1, -hz), Q(hx, y1, -hz), Q(hx, y1, hz), Q(-hx, y1, hz)];
       const shade = f => col.map(v => v * f);
       this.quad(p[4], p[7], p[6], p[5], top || col, k);
       this.quad(p[4], p[5], p[1], p[0], shade(.92), k);
@@ -1321,6 +1586,14 @@ body {
         this.tri(b0, tip, b1, col.map(v => v * f));
       }
     }
+    disc(cx, y, cz, r, seg, col, k) {
+      for (let i = 0; i < seg; i++) {
+        const a0 = i / seg * Math.PI * 2, a1 = (i + 1) / seg * Math.PI * 2;
+        this.v([cx, y, cz], [0, 1, 0], col, k, 0);
+        this.v([cx + Math.cos(a1) * r, y, cz + Math.sin(a1) * r], [0, 1, 0], col, k, 1);
+        this.v([cx + Math.cos(a0) * r, y, cz + Math.sin(a0) * r], [0, 1, 0], col, k, 1);
+      }
+    }
     tube(pts, r, seg, col, k, phase = 0) {
       let dist = phase;
       for (let i = 1; i < pts.length; i++) {
@@ -1339,6 +1612,15 @@ body {
       }
       return dist;
     }
+    gable(x, y, z, lx, lz, rh, r, col, endCol) {
+      const c = Math.cos(r), s = Math.sin(r);
+      const Q = (a, b, h) => [x + a * c - b * s, y + h, z + a * s + b * c];
+      const hx = lx / 2, hz = lz / 2;
+      this.quad(Q(-hx, -hz, 0), Q(-hx, 0, rh), Q(hx, 0, rh), Q(hx, -hz, 0), col.map(v => v * .9));
+      this.quad(Q(hx, hz, 0), Q(hx, 0, rh), Q(-hx, 0, rh), Q(-hx, hz, 0), col);
+      this.tri(Q(-hx, -hz, 0), Q(-hx, hz, 0), Q(-hx, 0, rh), endCol);
+      this.tri(Q(hx, hz, 0), Q(hx, -hz, 0), Q(hx, 0, rh), endCol);
+    }
   }
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -1348,7 +1630,6 @@ body {
     const l = Math.hypot(a[0], a[1], a[2]) || 1;
     return [a[0] / l, a[1] / l, a[2] / l];
   };
-  const hex = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
 
   const resample = (pts, step) => {
     const out = [pts[0]];
@@ -1374,263 +1655,418 @@ body {
     out.push(pts[pts.length - 1]);
     return out;
   };
-  const lift = (pts, dy) => pts.map(p => [p[0], Math.max(terrainH(p[0], p[1]), -.2) + dy, p[1]]);
+  const lift = (pts, dy) => {
+    const out = pts.map(p => [p[0], Math.max(terrainH(p[0], p[1]), -.35) + dy, p[1]]);
+    for (let i = 1; i < out.length - 1; i++) out[i][1] = Math.max(out[i][1], (out[i - 1][1] + out[i + 1][1]) / 2 - .05);
+    return out;
+  };
 
-  for (const st of stations) st.y = terrainH(st.x, st.z);
-  for (const z of zones) for (const p of z.paths) {
-    const a = p.pts[0], b = p.pts[p.pts.length - 1];
-    if (p.a && p.a.rot === 0) p.a.rot = Math.atan2(b[1] - a[1], b[0] - a[0]);
-    if (p.b && p.b.rot === 0) p.b.rot = Math.atan2(b[1] - a[1], b[0] - a[0]);
-  }
-  for (const st of stations) if (st.road && st.type === 'well') st.rot = Math.atan2(st.road[1] - st.z, st.road[0] - st.x);
-  for (const st of stations) if (st.mtyv && st.type === 'skid') st.rot = 0;
-
-  const occupied = [];
-  for (const st of stations) occupied.push([st.x, st.z, st.type === 'pump' ? 7 : st.type === 'facility' ? 8 : st.type === 'well' ? 2.2 : 4.5]);
-  const pipeLines = [];
-  for (const z of zones) for (const p of z.paths) pipeLines.push(p.pts);
-  for (const t of trunks) pipeLines.push(t.pts);
-  const roads = [];
-  for (const t of trunks) {
-    if (t.name.startsWith('Acueducto a Monterrey')) continue;
-    const pts = t.pts, off = [];
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
-      const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1;
-      off.push([pts[i][0] - dz / l * 4.5, pts[i][1] + dx / l * 4.5]);
-    }
-    roads.push(off);
-  }
-  roads.push([[-52, 52], [-20, 30]], [[30, 30], [70, 48], [88, 64]], [[30, -44], [70, -60], [112, -70]], [[-52, -44], [-80, -60]], [[-52, -10], [-90, -8]], [[30, -10], [70, 0]]);
-
-  const buildStatic = () => {
-    const m = new Mesh();
-    const N = 2.75, nx = Math.ceil((BOUNDS.x1 - BOUNDS.x0) / N), nz = Math.ceil((BOUNDS.z1 - BOUNDS.z0) / N);
-    const H = new Float32Array((nx + 1) * (nz + 1));
-    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) H[j * (nx + 1) + i] = terrainH(BOUNDS.x0 + i * N, BOUNDS.z0 + j * N);
-    const hAt = (i, j) => H[clamp(j, 0, nz) * (nx + 1) + clamp(i, 0, nx)];
-    const nAt = (i, j) => norm([hAt(i - 1, j) - hAt(i + 1, j), 2 * N, hAt(i, j - 1) - hAt(i, j + 1)]);
-    const colAt = (i, j) => {
-      const x = BOUNDS.x0 + i * N, z = BOUNDS.z0 + j * N, h = hAt(i, j), n = nAt(i, j);
-      const g = fbm(x * .05, z * .05), g2 = vnoise(x * .3, z * .3);
-      let c = [lerp(.27, .43, g) + g2 * .03, lerp(.47, .58, g) + g2 * .03, lerp(.19, .24, g)];
-      const dry = smooth(.55, .8, fbm(x * .013 + 40, z * .013));
-      c = [lerp(c[0], .55, dry * .55), lerp(c[1], .55, dry * .45), lerp(c[2], .3, dry * .4)];
-      const forest = Math.max(smooth(.5, .68, fbm(x * .02 + 90, z * .02 + 12)), smooth(6, 14, h) * .8) * smooth(3, 8, h);
-      c = [lerp(c[0], .2, forest * .65), lerp(c[1], .37, forest * .65), lerp(c[2], .17, forest * .65)];
-      const rock = Math.max(smooth(.78, .55, n[1]) * .75, smooth(26, 40, h) * .8) * (.75 + .25 * g2);
-      c = [lerp(c[0], .55, rock), lerp(c[1], .52, rock), lerp(c[2], .46, rock)];
-      const shore = smooth(.7, -.1, h);
-      c = [lerp(c[0], .7, shore), lerp(c[1], .64, shore), lerp(c[2], .47, shore)];
-      if (h < -.6) c = [.42, .4, .32];
-      for (const zz of zones) {
-        const b = zz.bbox;
-        if (!b || x < b[0] || x > b[1] || z < b[2] || z > b[3]) continue;
-        const r = zz.ring;
-        let inside = false;
-        for (let a = 0, q = r.length - 1; a < r.length; q = a++) if ((r[a][1] > z) !== (r[q][1] > z) && x < (r[q][0] - r[a][0]) * (z - r[a][1]) / (r[q][1] - r[a][1]) + r[a][0]) inside = !inside;
-        if (inside) {
-          const zc = hex(zz.color);
-          c = [lerp(c[0], zc[0], .12), lerp(c[1], zc[1], .12), lerp(c[2], zc[2], .12)];
+  for (const st of stations) st.y = Math.max(terrainH(st.x, st.z), .1);
+  for (const st of stations) {
+    if (st.type === 'well' || st.type === 'meter' || st.type === 'reservoir') {
+      let best = null, bd = 1e9;
+      for (const p of pipes) for (let i = 1; i < p.pts.length; i++) {
+        const d = segDist(st.x, st.z, p.pts[i - 1], p.pts[i]);
+        if (d < bd) {
+          bd = d;
+          best = [p.pts[i - 1], p.pts[i]];
         }
       }
+      if (best) st.rot = Math.atan2(best[1][1] - best[0][1], best[1][0] - best[0][0]);
+    }
+  }
+  for (const p of pipes) {
+    const sp = p.lat ? p.pts : roundPath(p.pts, p.r > .7 ? 6 : 3.5);
+    p.lifted = lift(resample(sp, p.lat ? 1.2 : 2.2), p.r + .35);
+  }
+  const occupied = stations.map(st => [st.x, st.z, (FLAT_R[st.type] || 5) * (st.big ? 1.4 : 1) + 1]);
+  const pipeLines = pipes.map(p => p.pts);
+
+  const CONC = [.66, .66, .63], WALL = [.9, .9, .89], ROOFB = [.2, .28, .4], ROOFG = [.54, .57, .6], STEEL = [.6, .64, .68], DARK = [.16, .18, .21], RED = [.8, .1, .08], BLUEB = [.16, .34, .66];
+  const nearestLifted = (x, z) => {
+    let best = null, bd = 1e9, bp = null, bi = 0;
+    for (const p of pipes) {
+      const L = p.lifted;
+      for (let i = 0; i < L.length; i++) {
+        const d = Math.hypot(L[i][0] - x, L[i][2] - z);
+        if (d < bd) {
+          bd = d;
+          best = L[i];
+          bp = p;
+          bi = i;
+        }
+      }
+    }
+    return { pt: best, pipe: bp, i: bi, d: bd };
+  };
+  const pipeDir = (L, i) => {
+    const a = L[Math.max(0, i - 1)], b = L[Math.min(L.length - 1, i + 1)];
+    return Math.atan2(b[2] - a[2], b[0] - a[0]);
+  };
+
+  const buildStatic = () => {
+    const m = new Mesh(), pools = new Mesh();
+    const N = 2.6, nx = Math.ceil((BOUNDS.x1 - BOUNDS.x0) / N), nz = Math.ceil((BOUNDS.z1 - BOUNDS.z0) / N);
+    const H = new Float32Array((nx + 1) * (nz + 1)), MM = new Float32Array((nx + 1) * (nz + 1)), LK = new Float32Array((nx + 1) * (nz + 1));
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
+      const q = terrainParts(BOUNDS.x0 + i * N, BOUNDS.z0 + j * N), k = j * (nx + 1) + i;
+      H[k] = q.h;
+      MM[k] = q.m;
+      LK[k] = q.lake;
+    }
+    const at = (A, i, j) => A[clamp(j, 0, nz) * (nx + 1) + clamp(i, 0, nx)];
+    const nAt = (i, j) => norm([at(H, i - 1, j) - at(H, i + 1, j), 2 * N, at(H, i, j - 1) - at(H, i, j + 1)]);
+    const colAt = (i, j, n) => {
+      const x = BOUNDS.x0 + i * N, z = BOUNDS.z0 + j * N, h = at(H, i, j), mm = at(MM, i, j), lk = at(LK, i, j);
+      const g = fbm(x * .05, z * .05), g2 = vnoise(x * .27, z * .27);
+      let c = [lerp(.35, .48, g) + g2 * .04, lerp(.5, .61, g) + g2 * .03, lerp(.15, .21, g)];
+      c = mix3(c, [.55, .56, .3], smooth(.56, .8, fbm(x * .012 + 40, z * .012)) * .35);
+      const mt = smooth(.6, 4.5, mm);
+      const sand = [lerp(.84, .93, g2), lerp(.68, .78, g2), lerp(.46, .55, g2)];
+      const rock = mix3(sand, [.74, .58, .4], smooth(.85, .45, n[1]) * .45);
+      c = mix3(c, rock, mt);
+      const shore = smooth(.05, .5, lk) * (1 - smooth(-.1, 1.1, h));
+      c = mix3(c, [.72, .66, .49], shore);
+      if (h < -.5) c = [.3, .34, .27];
       return c;
     };
-    const P = [], NR = [], C = [];
+    const Pt = [], NR = [], C = [];
     for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
-      P.push([BOUNDS.x0 + i * N, hAt(i, j), BOUNDS.z0 + j * N]);
-      NR.push(nAt(i, j));
-      C.push(colAt(i, j));
+      const n = nAt(i, j);
+      Pt.push([BOUNDS.x0 + i * N, at(H, i, j), BOUNDS.z0 + j * N]);
+      NR.push(n);
+      C.push(colAt(i, j, n));
     }
     const id = (i, j) => j * (nx + 1) + i;
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const a = id(i, j), b = id(i + 1, j), c = id(i + 1, j + 1), d = id(i, j + 1);
-      for (const k of [a, d, c, a, c, b]) m.v(P[k], NR[k], C[k], 0);
+      for (const k of [a, d, c, a, c, b]) m.v(Pt[k], NR[k], C[k], 8);
     }
-    const ribbon = (pts, w, col, k, dy = .09) => {
-      const p = resample(pts, 2);
-      let dist = 0;
-      for (let i = 1; i < p.length; i++) {
-        const a = p[i - 1], b = p[i], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1;
-        const ox = -dz / l * w / 2, oz = dx / l * w / 2;
-        const ya = terrainH(a[0], a[1]) + dy, yb = terrainH(b[0], b[1]) + dy;
-        const A = [a[0] + ox, Math.max(ya, .05), a[1] + oz], B = [a[0] - ox, Math.max(ya, .05), a[1] - oz], Cc = [b[0] - ox, Math.max(yb, .05), b[1] - oz], D = [b[0] + ox, Math.max(yb, .05), b[1] + oz];
-        m.v(A, [0, 1, 0], col, k, dist); m.v(Cc, [0, 1, 0], col, k, dist + l); m.v(B, [0, 1, 0], col, k, dist);
-        m.v(A, [0, 1, 0], col, k, dist); m.v(D, [0, 1, 0], col, k, dist + l); m.v(Cc, [0, 1, 0], col, k, dist + l);
-        dist += l;
-      }
-    };
-    for (const r of roads) ribbon(roundPath(r, 8), 2.6, [.3, .31, .33], 0);
-    for (let x = METRO.x0; x <= METRO.x1 + .1; x += 10) ribbon([[x, METRO.z0], [x, METRO.z1]], 1.5, [.33, .34, .36], 0, .07);
-    for (let z = METRO.z0; z <= METRO.z1 + .1; z += 10) ribbon([[METRO.x0, z], [METRO.x1, z]], 1.5, [.33, .34, .36], 0, .07);
-    for (let bx = METRO.x0; bx < METRO.x1 - 1; bx += 10) for (let bz = METRO.z0; bz < METRO.z1 - 1; bz += 10) {
-      const cx = bx + 5, cz = bz + 5;
-      if (pipeLines.some(l => lineDist(cx, cz, l) < 5.5)) continue;
-      const center = 1 - smooth(10, 45, Math.hypot(cx + 8, cz + 4));
-      const k = Math.floor(hash(cx, cz) * 3) + 2;
-      for (let q = 0; q < k; q++) {
-        const ox = (q % 2 ? 1.9 : -1.9) + (hash(cx + q, cz) - .5) * .8, oz = (q > 1 ? 1.9 : -1.9) + (hash(cx, cz + q) - .5) * .8;
-        const h = 1.2 + hash(cx * 3 + q, cz) * 3 + center * center * hash(cx, cz * 5 + q) * 15;
-        const w = 2.4 + hash(q, cx) * 1.4, d = 2.4 + hash(cz, q) * 1.4, y = terrainH(cx + ox, cz + oz) - .2;
-        const tint = .72 + hash(cx + q * 9, cz) * .18, warm = hash(cz + q, cx) * .08;
-        m.box(cx + ox, y, cz + oz, w, h, d, 0, [tint + warm, tint + warm * .5, tint - warm * .2], [tint * .82, tint * .82, tint * .84], h > 4 ? 7 : 0);
+    {
+      const N2 = 9, X0 = -1100, X1 = 1100, Z0 = -800, Z1 = 760;
+      const gx = Math.ceil((X1 - X0) / N2), gz = Math.ceil((Z1 - Z0) / N2);
+      const hh = (x, z) => terrainH(x, z) - .25;
+      const vtx = (x, z) => {
+        const h = hh(x, z), n = norm([hh(x - N2, z) - hh(x + N2, z), 2 * N2, hh(x, z - N2) - hh(x, z + N2)]);
+        const g = fbm(x * .05, z * .05), g2 = vnoise(x * .27, z * .27);
+        return [[x, h, z], n, mix3([lerp(.35, .48, g) + g2 * .04, lerp(.5, .61, g) + g2 * .03, lerp(.15, .21, g)], [.55, .56, .3], smooth(.56, .8, fbm(x * .012 + 40, z * .012)) * .35)];
+      };
+      for (let j = 0; j < gz; j++) for (let i = 0; i < gx; i++) {
+        const x = X0 + i * N2, z = Z0 + j * N2;
+        if (x >= BOUNDS.x0 + N2 && x + N2 <= BOUNDS.x1 - N2 && z >= BOUNDS.z0 + N2 && z + N2 <= BOUNDS.z1 - N2) continue;
+        const a = vtx(x, z), b = vtx(x + N2, z), c = vtx(x + N2, z + N2), d = vtx(x, z + N2);
+        for (const v of [a, d, c, a, c, b]) m.v(v[0], v[1], v[2], 8);
       }
     }
-    const treeOk = (x, z, h) => {
-      if (h < .4 || h > 38) return false;
-      if (x > METRO.x0 - 4 && x < METRO.x1 + 4 && z > METRO.z0 - 4 && z < METRO.z1 + 4) return false;
-      for (const o of occupied) if (Math.abs(x - o[0]) < o[2] + 3 && Math.abs(z - o[1]) < o[2] + 3) return false;
-      for (const l of pipeLines) if (lineDist(x, z, l) < 2.6) return false;
-      for (const r of roads) if (lineDist(x, z, r) < 3.2) return false;
-      return true;
-    };
-    for (let gx = BOUNDS.x0 + 2; gx < BOUNDS.x1 - 2; gx += 3.1) for (let gz = BOUNDS.z0 + 2; gz < BOUNDS.z1 - 2; gz += 3.1) {
-      const x = gx + (hash(gx, gz) - .5) * 2.6, z = gz + (hash(gz, gx) - .5) * 2.6;
-      const hh = terrainH(x, z);
-      const dens = Math.max(smooth(.36, .62, fbm(x * .02 + 90, z * .02 + 12)), smooth(5, 14, hh) * .75);
-      let inZone = 0;
-      for (const e of zoneEll) inZone = Math.max(inZone, smooth(1.2, .9, Math.hypot((x - e.c[0]) / e.r[0], (z - e.c[1]) / e.r[1])));
-      if (hash(x * 1.7, z * 2.3) > dens * (1 - inZone * .75) * .85 + .04) continue;
-      const h = hh;
-      if (!treeOk(x, z, h)) continue;
-      const s = .8 + hash(x, z * 3) * .7, kind = hash(z, x * 7);
-      const g = [.16 + hash(x * 5, z) * .08, .32 + hash(x, z * 5) * .12, .14 + hash(x * 2, z) * .05];
-      m.cyl(x, h - .1, z, .14 * s, 1 * s, 4, [.38, .27, .17], null, 0, false);
-      if (kind > .4) {
-        m.cone(x, h + .6 * s, z, 1.3 * s, 2.6 * s, 6, g);
-        m.cone(x, h + 1.7 * s, z, .95 * s, 2 * s, 6, g.map(v => v * 1.08));
-      } else m.cyl(x, h + .7 * s, z, 1.25 * s, 1.7 * s, 6, g.map(v => v * 1.12), g.map(v => v * 1.25), 0, true, .55 * s);
+    for (const p of pipes) {
+      if (p.lat) continue;
+      const L = p.lifted;
+      let acc = 0, accF = 4;
+      for (let i = 1; i < L.length; i++) {
+        const seg = Math.hypot(L[i][0] - L[i - 1][0], L[i][2] - L[i - 1][2]);
+        acc += seg;
+        accF += seg;
+        if (accF > 11 && i < L.length - 1) {
+          accF = 0;
+          const d = norm(sub(L[i + 1], L[i - 1]));
+          m.tube([sub(L[i], scale(d, .2)), add(L[i], scale(d, .2))], p.r * 1.2, 10, STEEL, 3);
+        }
+        if (acc > 9 && p.r >= .5 && i < L.length - 1) {
+          acc = 0;
+          const g = terrainH(L[i][0], L[i][2]), top = L[i][1] - p.r;
+          if (top - g > .05) m.box(L[i][0], g - .1, L[i][2], p.r * 2.2, top - g + .1, .7, pipeDir(L, i) + Math.PI / 2, CONC);
+        }
+      }
     }
-    return m;
+    for (const v of VALVES) {
+      const w = W(v[0], v[1]), q = nearestLifted(w[0], w[1]);
+      if (!q.pt || q.d > 8) continue;
+      const a = pipeDir(q.pipe.lifted, q.i), r = q.pipe.r;
+      const d = [Math.cos(a), 0, Math.sin(a)];
+      m.tube([sub(q.pt, scale(d, .55)), add(q.pt, scale(d, .55))], r * 1.35, 10, RED, 0);
+      m.cyl(q.pt[0], q.pt[1] + r, q.pt[2], .14, .9, 6, [.3, .3, .32]);
+      m.cyl(q.pt[0], q.pt[1] + r + .9, q.pt[2], .75, .16, 12, RED);
+    }
+    const lampAt = (x, z) => {
+      const y = terrainH(x, z);
+      m.cyl(x, y, z, .12, 5.2, 6, [.32, .34, .36]);
+      m.box(x, y + 5.1, z, .7, .28, .7, 0, [.85, .85, .8], null, 9);
+      pools.disc(x, y + .12, z, 7, 18, [1, .8, .5], 10);
+    };
+    for (const st of stations) {
+      if (st.type !== 'pump' && st.type !== 'facility') continue;
+      const w = st.big ? 11 : 9, d = st.big ? 8 : 6.5;
+      lampAt(st.x - w, st.z + d);
+      lampAt(st.x + w, st.z + d);
+    }
+    for (let gx = BOUNDS.x0 + 2; gx < BOUNDS.x1 - 2; gx += 3.3) for (let gz = BOUNDS.z0 + 2; gz < BOUNDS.z1 - 2; gz += 3.3) {
+      const x = gx + (hash(gx, gz) - .5) * 2.8, z = gz + (hash(gz, gx) - .5) * 2.8;
+      const cl = smooth(.56, .74, fbm(x * .021 + 90, z * .021 + 12));
+      const dens = cl * .5 + .025;
+      if (hash(x * 1.7, z * 2.3) > dens) continue;
+      const q = terrainParts(x, z);
+      if (q.lake > .02 || q.h < .25 || q.m > 9 || (q.m > 1.2 && hash(z, x) > .3)) continue;
+      let ok = true;
+      for (const o of occupied) if (Math.abs(x - o[0]) < o[2] + 2.5 && Math.abs(z - o[1]) < o[2] + 2.5) {
+        ok = false;
+        break;
+      }
+      if (!ok) continue;
+      for (const l of pipeLines) if (lineDist(x, z, l) < 2.8) {
+        ok = false;
+        break;
+      }
+      if (!ok) continue;
+      const h = q.h, s = .8 + hash(x, z * 3) * .75, kind = hash(z, x * 7);
+      const g = [.14 + hash(x * 5, z) * .08, .3 + hash(x, z * 5) * .12, .1 + hash(x * 2, z) * .05];
+      m.cyl(x, h - .1, z, .15 * s, 1.1 * s, 4, [.38, .27, .17], null, 0, false);
+      if (kind > .55) {
+        m.cone(x, h + .7 * s, z, 1.3 * s, 2.7 * s, 6, g);
+        m.cone(x, h + 1.8 * s, z, .95 * s, 2.1 * s, 6, g.map(v => v * 1.08));
+      } else m.cyl(x, h + .8 * s, z, 1.35 * s, 1.8 * s, 7, g.map(v => v * 1.12), g.map(v => v * 1.25), 0, true, .6 * s);
+    }
+    return { m, pools };
   };
 
-  const BLUE = [.16, .44, .86], STEEL = [.5, .56, .62], CONC = [.66, .66, .64], WALL = [.82, .83, .84], ROOF = [.5, .53, .57], DARK = [.24, .27, .31];
+  const TANK = st => st.type === 'mtank' ? (st.shape === 'rect' ? { rect: true, w: 8.4, d: 5.8, H: 4.8 } : { R: 3.3, H: 6.2 }) : st.small ? { R: 1.7, H: 3.6 } : { R: 2.9, H: 5.4 };
   const buildStations = () => {
     const m = new Mesh(), glass = new Mesh();
     for (const st of stations) {
-      const x = st.x, z = st.z, y = st.y, r = st.rot, c = Math.cos(r), s = Math.sin(r);
-      const L = (a, b) => [x + a * c - b * s, z + a * s + b * c];
+      const x = st.x, z = st.z, y = st.y;
+      const nm = st.name.toLowerCase();
       if (st.type === 'pump') {
-        m.box(x, y - .3, z, 9, .45, 6.4, r, CONC);
-        m.box(x, y, z, 7, 3.3, 4.2, r, WALL, ROOF);
-        m.box(x, y + 3.3, z, 7.2, .25, 4.4, r, [.6, .62, .65]);
-        for (const side of [-1, 1]) {
-          const p = L(0, side * 2.12);
-          m.box(p[0], y + 1.8, p[1], 5.6, .7, .06, r, [.3, .42, .52]);
-        }
-        const p = L(3.52, 0);
-        m.box(p[0], y, p[1], .06, 2.2, 1.4, r, [.36, .4, .45]);
-      } else if (st.type === 'tank') {
-        const R = st.mtyv ? 2.5 : 2.15, Ht = st.mtyv ? 5 : 4.6;
-        m.box(x, y - .3, z, R * 2.5, .5, R * 2.5, 0, [.22, .24, .27]);
-        m.cyl(x, y + .2, z, R + .12, .25, 20, [.55, .58, .62]);
-        m.cyl(x, y + Ht, z, R + .1, .18, 20, [.62, .65, .7], null, 0, false);
-        glass.cyl(x, y + .2, z, R, Ht, 24, [.75, .88, .97], [.8, .9, .98], 4, true);
-        for (let i = 0; i < 6; i++) {
-          const a = i / 6 * Math.PI * 2;
-          m.box(x + Math.cos(a) * R, y + .2, z + Math.sin(a) * R, .12, Ht, .12, a, [.62, .65, .7]);
+        m.box(x, y - .55, z, 15, .75, 11.5, 0, CONC);
+        m.box(x, y, z - 1, 11, 4.2, 6.4, 0, WALL, null, 7);
+        m.gable(x, y + 4.2, z - 1, 11.8, 7.2, 1.9, 0, ROOFB, WALL);
+        m.box(x - 3.4, y, z + 2.22, 1.7, 2.8, .12, 0, [.3, .36, .42]);
+        m.box(x, y + 1.35, z + 3.6, 10, .3, .3, 0, STEEL);
+        m.box(x, y + 3.2, z + 2.22, 11.04, .35, .1, 0, BLUEB);
+      } else if (st.type === 'tank' || st.type === 'mtank') {
+        const T = TANK(st);
+        if (T.rect) {
+          m.box(x, y - .5, z, T.w + 1.8, .75, T.d + 1.8, 0, CONC);
+          glass.box(x, y + .25, z, T.w, T.H, T.d, 0, [.75, .88, .97], null, 4);
+          for (const sx of [-1, 1]) for (const sz of [-1, 1]) m.box(x + sx * T.w / 2, y + .25, z + sz * T.d / 2, .22, T.H + .1, .22, 0, STEEL);
+          m.box(x, y + T.H + .25, z - T.d / 2, T.w + .2, .2, .2, 0, STEEL);
+          m.box(x, y + T.H + .25, z + T.d / 2, T.w + .2, .2, .2, 0, STEEL);
+          m.box(x - T.w / 2, y + T.H + .25, z, .2, .2, T.d + .2, 0, STEEL);
+          m.box(x + T.w / 2, y + T.H + .25, z, .2, .2, T.d + .2, 0, STEEL);
+          m.box(x, y + .25, z, T.w + .1, .35, T.d + .1, 0, [.6, .62, .64]);
+        } else {
+          m.cyl(x, y - .5, z, T.R + 1, .75, 24, CONC);
+          m.cyl(x, y + .25, z, T.R + .14, .3, 24, [.6, .62, .65]);
+          glass.cyl(x, y + .25, z, T.R, T.H, 28, [.75, .88, .97], [.8, .9, .98], 4, true);
+          m.cyl(x, y + T.H + .2, z, T.R + .12, .22, 24, STEEL, null, 0, false);
+          for (let i = 0; i < 8; i++) {
+            const a = i / 8 * Math.PI * 2;
+            m.box(x + Math.cos(a) * T.R, y + .25, z + Math.sin(a) * T.R, .16, T.H, .16, -a, STEEL);
+          }
+          m.box(x, y + .25, z + T.R + .25, .55, T.H + .6, .08, 0, [.42, .45, .48]);
         }
       } else if (st.type === 'facility') {
-        const nm = st.name.toLowerCase();
         if (nm.includes('túnel')) {
-          m.box(x, y - .3, z, 5, 3.4, 3, r, [.6, .58, .54], [.5, .52, .46]);
-          const p = L(0, 1.52);
-          m.box(p[0], y, p[1], 2.4, 2.2, .1, r, [.08, .09, .1]);
-        } else if (nm.includes('cisterna') || nm.includes('rompedor')) {
-          m.box(x, y - .3, z, 9, .5, 9, r, CONC);
-          m.cyl(x, y, z, 3.6, 2.4, 22, [.74, .76, .78], [.55, .58, .6]);
-          m.box(x, y, z + 5, 3, 2, 2.2, r, WALL, ROOF);
+          m.box(x, y - .4, z, 7, 4.4, 4.4, 0, [.62, .6, .56], [.5, .52, .46]);
+          m.box(x, y - .2, z + 2.21, 3.2, 3, .12, 0, DARK);
+          m.box(x, y + 2.9, z + 2.26, 3.8, .45, .12, 0, BLUEB);
+        } else if (nm.includes('cisterna')) {
+          m.box(x, y - .5, z, 16, .7, 12, 0, CONC);
+          m.cyl(x - 2.5, y, z, 4.8, 2.6, 28, [.78, .79, .8], [.6, .62, .64]);
+          m.cyl(x - 2.5, y + 2.6, z, 4.8, .9, 28, [.68, .7, .72], null, 0, true, 2);
+          m.box(x + 4.8, y, z + 1.5, 5, 3.4, 4.2, 0, WALL, null, 7);
+          m.gable(x + 4.8, y + 3.4, z + 1.5, 5.6, 4.8, 1.2, 0, ROOFB, WALL);
+        } else if (nm.includes('rompedor')) {
+          m.box(x, y - .5, z, 12, .7, 12, 0, CONC);
+          m.cyl(x, y, z, 4.4, 2.6, 26, [.74, .75, .76], [.6, .62, .64]);
+          m.box(x + 4.5, y, z + 3.6, 3, 2.6, 2.4, 0, WALL, ROOFG);
         } else if (nm.includes('manantial')) {
-          m.box(x, y - .3, z, 6, .5, 6, r, CONC);
-          m.box(x, y - .25, z, 4.6, .6, 4.6, r, [.6, .62, .6]);
+          m.box(x, y - .5, z, 18, .7, 7, 0, CONC);
+          m.box(x, y, z, 15, 3.2, 4.4, 0, WALL, ROOFG, 7);
+          m.box(x, y + 1.3, z + 2.22, 15.04, .5, .08, 0, [.7, .16, .14]);
+          m.box(x, y + 2.2, z + 2.22, 15.04, .4, .08, 0, BLUEB);
+        } else if (nm.includes('p.p. la boca')) {
+          m.box(x, y - .5, z, 21, .75, 14, 0, CONC);
+          m.box(x, y, z - 1, 17, 6, 10, 0, WALL, ROOFG, 7);
+          m.box(x, y + 6, z - 1, 17.4, .4, 10.4, 0, [.62, .64, .66]);
+          m.box(x, y + .4, z + 4.02, 17.04, .9, .1, 0, BLUEB);
+          for (let i = 0; i < 6; i++) m.box(x - 7 + i * 2.8, y, z + 5.1, .5, 1.4, .5, 0, STEEL);
+        } else if (nm.includes('san roque')) {
+          m.box(x, y - .5, z, 24, .7, 15, 0, CONC);
+          m.box(x - 6, y, z - 3, 9, 4, 6, 0, WALL, null, 7);
+          m.gable(x - 6, y + 4, z - 3, 9.6, 6.6, 1.6, 0, ROOFB, WALL);
+          for (const bx of [2.5, 8.5]) {
+            m.box(x + bx, y - .1, z + 1, 5.4, 1.4, 9, 0, [.72, .73, .72]);
+            m.box(x + bx, y + 1.25, z + 1, 4.6, .06, 8.2, 0, [.1, .45, .6], null, 1);
+          }
+          m.cyl(x - 6, y, z + 5, 2.2, 3.8, 18, [.82, .83, .84], [.62, .64, .66]);
+        } else if (st.big) {
+          m.box(x, y - .55, z, 22, .75, 16, 0, CONC);
+          m.box(x + 2, y, z - 1, 14, 5.4, 9, 0, WALL, null, 7);
+          m.gable(x + 2, y + 5.4, z - 1, 14.8, 9.8, 2.4, 0, ROOFB, WALL);
+          m.cyl(x - 8, y, z + 1, 3.2, 5.2, 22, [.84, .85, .86], [.66, .68, .7]);
+          m.box(x + 2, y + 4.1, z + 3.52, 14.04, .4, .1, 0, BLUEB);
+        } else if (nm.includes('pozos metropolitanos')) {
+          m.box(x, y - .5, z, 18, .7, 11, 0, CONC);
+          m.box(x - 3.5, y, z, 8, 3.6, 6, 0, WALL, ROOFG, 7);
+          m.box(x + 4.5, y, z + .5, 6, 2.8, 5, 0, [.84, .87, .92], [.24, .4, .7], 7);
         } else {
-          m.box(x, y - .3, z, 13, .45, 9, r, CONC);
-          const a = L(-3.2, -1.2), b = L(3.2, -1.2), q = L(0, 2.6);
-          m.box(a[0], y, a[1], 5, .8, 4, r, [.7, .72, .73]);
-          m.box(b[0], y, b[1], 5, .8, 4, r, [.7, .72, .73]);
-          m.box(q[0], y, q[1], 7, 2.8, 3, r, WALL, ROOF);
+          m.box(x, y - .5, z, 11, .7, 8.5, 0, CONC);
+          m.box(x, y, z - .6, 7.5, 3.6, 5, 0, WALL, null, 7);
+          m.gable(x, y + 3.6, z - .6, 8.1, 5.6, 1.4, 0, ROOFB, WALL);
         }
       } else if (st.type === 'meter') {
-        m.box(x, y - .3, z, 3.4, .45, 3.4, r, CONC);
-        m.box(x, y, z, 1.3, 1.7, .9, r, [.86, .87, .88], [.55, .6, .66]);
-        m.box(x, y + 1.15, z, 1.32, .18, .92, r, [.2, .45, .8]);
+        m.box(x, y - .4, z, 3.6, .6, 3.2, st.rot, CONC);
+        m.box(x, y, z, 2.2, 2, 1.5, st.rot, [.88, .89, .9], [.55, .6, .66]);
+        m.box(x, y + 1.6, z, 2.24, .3, 1.54, st.rot, [.18, .42, .78]);
       } else if (st.type === 'well') {
-        m.box(x, y - .25, z, 1.9, .4, 1.9, r, CONC);
-        m.cyl(x, y + .1, z, .38, 1.1, 8, [.2, .42, .7], [.3, .5, .8]);
-        m.cyl(x, y + 1.2, z, .2, .35, 6, [.25, .28, .32]);
+        m.box(x, y - .3, z, 2.4, .5, 2.4, 0, CONC);
+        m.cyl(x, y, z, .42, 1.1, 8, [.24, .44, .7], [.32, .52, .8]);
+        m.cyl(x, y, z + .9, .11, 3.7, 5, [.34, .36, .38]);
       } else if (st.type === 'reservoir') {
-        const lake = LAKES.find(l => l.node === st);
-        const ang = lake ? Math.atan2(lake.c[1] - z, lake.c[0] - x) : 0;
-        m.box(x, y - 1.2, z, 2.2, 4.4, 14, ang, [.7, .68, .63], [.62, .6, .56]);
-        m.cyl(x + Math.cos(ang) * 3.2, -1, z + Math.sin(ang) * 3.2, 1.1, 4.6, 10, [.78, .78, .76], [.5, .52, .55]);
+        m.cyl(x, -1.6, z, 1.9, Math.max(st.y, 0) + 6.6, 14, [.78, .78, .76], [.5, .52, .55]);
+        m.box(x, Math.max(st.y, 0) + 4.6, z, 2.6, 1.6, 2.6, 0, WALL, ROOFG);
       } else if (st.type === 'skid') {
-        m.box(x, y - .3, z, st.count * 1.3 + 2, .45, 3.2, 0, CONC);
-        m.box(x, y, z - 1.1, st.count * 1.3 + 1.4, 2.1, .9, 0, [.78, .8, .82], ROOF);
+        const w = st.count * 1.5 + 2;
+        m.box(x, y - .4, z, w, .6, 3.8, 0, CONC);
+        m.box(x, y + 2.3, z, w, .18, 3.4, 0, [.6, .63, .66]);
+        for (const sx of [-1, 1]) m.box(x + sx * (w / 2 - .2), y, z - 1.5, .16, 2.3, .16, 0, STEEL);
       }
     }
     return { m, glass };
   };
 
+  const pipeOn = p => {
+    const z = p.sys;
+    if (!z.data) return z.ok !== false;
+    if (p.src && byCode[p.src]) {
+      const r = byCode[p.src].reading;
+      if (r && r.flow != null) return r.flow > 0;
+    }
+    return zoneFlowOn(z);
+  };
+  const statusRGB = s => s === 1 ? [.14, .86, .3] : s === 0 ? [.92, .18, .14] : [.62, .65, .68];
   const buildDynamic = () => {
     const m = new Mesh(), lights = new Mesh();
-    const flowing = p => {
-      const r = [p.a, p.b].filter(Boolean).map(s => s.reading).filter(r => r && r.flow != null);
-      if (r.length) return r.some(q => q.flow > 0);
-      return zoneFlowOn(p.sys);
-    };
-    for (const z of zones) for (const p of z.paths) {
-      const pts = p.lifted || (p.lifted = lift(resample(roundPath(p.pts, 2.4), 1.6), p.collector ? .55 : .5));
-      const on = flowing(p);
-      m.tube(pts, p.collector ? .38 : .42, 7, on ? BLUE : STEEL, on ? 2 : 3);
+    for (const p of pipes) {
+      const on = pipeOn(p);
+      m.tube(p.lifted, p.r, p.lat ? 6 : p.r > .7 ? 12 : 9, on ? [.1, .4, .8] : [.56, .6, .64], on ? 2 : 3);
     }
-    for (const t of trunks) {
-      const pts = t.lifted || (t.lifted = lift(resample(roundPath(t.pts, 10), 2), .75));
-      const on = zoneFlowOn(t.sys);
-      m.tube(pts, .62, 8, on ? BLUE : STEEL, on ? 2 : 3);
-    }
-    const lamp = (x, y, z, st, size = .22) => {
-      const col = st === 1 ? [.2, 1, .35] : st === 0 ? [1, .25, .2] : [.6, .62, .65];
+    const lamp = (x, y, z, s, size = .3) => {
+      const col = statusRGB(s);
       lights.box(x, y, z, size, size, size, 0, col, col, 5);
     };
     for (const st of stations) {
-      const rd = st.reading || {}, x = st.x, z = st.z, y = st.y, c = Math.cos(st.rot), s = Math.sin(st.rot);
-      const L = (a, b) => [x + a * c - b * s, z + a * s + b * c];
-      const stCode = rd.status === 'operando' ? 1 : rd.status === 'sin_comunicacion' ? 0 : -1;
-      if (st.type === 'tank') {
-        const R = st.mtyv ? 2.5 : 2.15, Ht = st.mtyv ? 5 : 4.6;
+      const rd = st.reading || {}, x = st.x, z = st.z, y = st.y;
+      const sc = rd.status === 'operando' ? 1 : rd.status === 'sin_comunicacion' ? 0 : -1;
+      if (st.type === 'tank' || st.type === 'mtank') {
+        const T = TANK(st);
         const f = rd.frac == null ? 0 : clamp(rd.frac, .03, .98);
-        if (f > 0) m.cyl(x, y + .22, z, R - .1, (Ht - .1) * f, 20, [.16, .45, .86], [.32, .62, .95], 1);
-        lamp(x, y + Ht + .45, z, stCode, .3);
+        if (f > 0) {
+          if (T.rect) m.box(x, y + .3, z, T.w - .25, (T.H - .15) * f, T.d - .25, 0, [.1, .4, .8], null, 6);
+          else m.cyl(x, y + .3, z, T.R - .14, (T.H - .15) * f, 24, [.1, .4, .8], null, 6);
+        }
+        lamp(x, y + T.H + .7, z, sc, .45);
       } else if (st.type === 'pump') {
         const pumps = rd.pumps && rd.pumps.length ? rd.pumps : [null, null, null, null];
-        const n = pumps.length, w = Math.min(1.25, 7 / n);
+        const n = pumps.length, w = Math.min(2.2, 9.5 / n);
         pumps.forEach((on, i) => {
-          const p = L((i - (n - 1) / 2) * w, -3.15);
-          m.cyl(p[0], y, p[1], .34, .9, 8, [.22, .36, .52], [.3, .45, .6]);
-          lamp(p[0], y + 1.05, p[1], on === true ? 1 : on === false ? 0 : -1, .2);
+          const px = x + (i - (n - 1) / 2) * w;
+          m.box(px, y, z + 3.6, .9, .35, 1.3, 0, [.3, .32, .35]);
+          if (on === true) m.cyl(px, y + .3, z + 3.6, .48, 1.3, 10, [.035, .75, .15], [.06, .85, .22], 11);
+          else m.cyl(px, y + .3, z + 3.6, .48, 1.3, 10, on === false ? [.5, .52, .55] : [.62, .64, .67], null, 0);
         });
-        const q = L(0, 0);
-        lamp(q[0], y + 3.75, q[1], stCode, .35);
+        lamp(x, y + 6.4, z - 1, sc, .5);
       } else if (st.type === 'skid') {
         const pumps = rd.pumps && rd.pumps.length ? rd.pumps : Array(st.count).fill(null);
         pumps.forEach((on, i) => {
-          const px = x + (i - (pumps.length - 1) / 2) * 1.3;
-          m.cyl(px, y, z + .5, .4, 1, 8, [.22, .36, .52], [.3, .45, .6]);
-          lamp(px, y + 1.15, z + .5, on === true ? 1 : on === false ? 0 : -1, .22);
+          const px = x + (i - (pumps.length - 1) / 2) * 1.5;
+          if (on === true) m.cyl(px, y, z + .3, .45, 1.2, 9, [.035, .75, .15], [.06, .85, .22], 11);
+          else m.cyl(px, y, z + .3, .45, 1.2, 9, on === false ? [.5, .52, .55] : [.62, .64, .67]);
         });
       } else if (st.type === 'well') {
-        lamp(x, y + 1.8, z, stCode, .26);
+        const s = rd.flow != null ? (rd.flow > 0 ? 1 : 0) : rd.status === 'sin_comunicacion' ? 0 : -1;
+        const col = statusRGB(s), yy = y + 3.6;
+        lights.cyl(x, yy, z + .9, .3, 1.1, 10, col, col, 5, false, 1.6);
+        lights.cyl(x, yy + 1.1, z + .9, 1.6, 1.1, 10, col, col, 5, true, .3);
       } else if (st.type === 'meter') {
-        lamp(x, y + 2, z, stCode, .26);
+        lamp(x, y + 2.2, z, sc, .32);
       } else if (st.type === 'facility') {
-        lamp(x, y + 3.6, z, stCode, .32);
+        lamp(x, y + (st.big ? 8.4 : 6), z, sc, .5);
       }
     }
     return { m, lights };
   };
 
-  const buildZoneBorders = () => {
-    const ground = new Mesh(), wall = new Mesh();
+  const VS = `attribute vec3 aPos;attribute vec3 aNrm;attribute vec3 aCol;attribute vec2 aAux;uniform mat4 uVP;varying vec3 vPos;varying vec3 vNrm;varying vec3 vCol;varying vec2 vAux;void main(){vPos=aPos;vNrm=aNrm;vCol=aCol;vAux=aAux;gl_Position=uVP*vec4(aPos,1.0);}`;
+  const FS = `precision highp float;varying vec3 vPos;varying vec3 vNrm;varying vec3 vCol;varying vec2 vAux;uniform vec3 uCamera;uniform vec3 uFog;uniform float uTime;uniform float uFlowT;uniform float uEve;uniform vec2 uFogR;uniform float uWater;
+float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),f.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),f.x),f.y);}
+float wn(vec2 p){return 0.54*n2(p)+0.29*n2(p*2.04+vec2(11.1,-7.2))+0.17*n2(p*4.15+vec2(-3.2,8.4));}
+vec3 sky(vec3 d){d=normalize(vec3(d.x,max(d.y,0.03),d.z));vec3 s=mix(vec3(0.78,0.86,0.93),vec3(0.24,0.48,0.82),pow(clamp(d.y,0.0,1.0),0.55));return s*mix(vec3(1.0),vec3(0.45,0.52,0.66),uEve);}
+void main(){float k=floor(vAux.x+0.5);vec3 N=normalize(vNrm);if(!gl_FrontFacing)N=-N;
+vec3 L=normalize(vec3(-0.42,0.95,0.56));vec3 L2=normalize(vec3(0.7,0.8,-0.4));float d=max(dot(N,L),0.0);float d2=max(dot(N,L2),0.0);
+vec3 V=normalize(uCamera-vPos);vec3 H=normalize(L+V);float spec=pow(max(dot(N,H),0.0),29.0);float fres=pow(1.0-max(dot(N,V),0.0),2.0);
+vec3 base=vCol;float a=1.0;float win=0.0;
+if(k>7.5&&k<8.5){float g=n2(vPos.xz*0.9)*0.6+n2(vPos.xz*3.1)*0.4;base*=0.86+0.28*g;}
+vec3 c=base*(0.36+0.55*d*(1.0-0.4*uEve)+0.22*d2)+vec3(0.65,0.86,1.0)*spec*0.05;
+if(k>0.5&&k<1.5){vec2 uv=vPos.xz*0.35;float t=uTime*uWater;float w1=wn(uv*0.55+vec2(t*0.05,-t*0.04));float w2=wn(uv*1.7+vec2(-t*0.12,t*0.09));vec3 Nw=normalize(vec3((w1-0.5)*0.35+(w2-0.5)*0.2,1.0,(w2-0.5)*0.35));float fr=pow(1.0-max(dot(Nw,V),0.0),3.0);c=mix(vec3(0.02,0.2,0.36),vec3(0.06,0.38,0.58),0.35+0.5*w2);c=mix(c,sky(reflect(-V,Nw))*0.85,clamp(0.12+fr*0.7,0.0,0.8));c+=vec3(1.0,0.96,0.86)*pow(max(dot(Nw,normalize(L+V)),0.0),220.0)*2.0*(1.0-0.75*uEve);a=0.93;}
+if(k>1.5&&k<2.5){float travel=vAux.y*0.6-uFlowT*2.6;float cir=atan(N.z,N.y+0.001);float broad=wn(vec2(travel*0.45,cir*0.72+sin(travel*0.28)));float eddy=wn(vec2(travel*1.32+broad*1.4,cir*1.53-uTime*0.2*uWater));float micro=wn(vec2(travel*3.9+eddy*2.0,cir*2.6+broad));float pig=clamp(0.16+0.7*eddy+0.24*micro,0.0,1.0);c=mix(vec3(0.008,0.105,0.35),vec3(0.014,0.36,0.76),pig);c+=vec3(0.24,0.72,0.97)*pow(smoothstep(0.56,0.93,micro+eddy*0.13),2.2)*0.3;c+=vec3(0.23,0.61,0.93)*pow(smoothstep(0.59,0.83,broad),3.0)*0.18;c*=0.78+0.32*d;c+=vec3(0.57,0.83,1.0)*(pow(max(dot(N,H),0.0),33.0)*0.3+fres*0.2);}
+if(k>2.5&&k<3.5){c=vCol*(0.38+0.55*d+0.2*d2)+vec3(1.0)*pow(max(dot(N,H),0.0),40.0)*0.28;}
+if(k>3.5&&k<4.5){c=vec3(0.12,0.45,0.56)*(0.53+0.18*d)+vec3(0.55,0.88,0.98)*(fres*0.92+spec*0.45)+vec3(0.012,0.054,0.066);c=mix(c,sky(reflect(-V,N))*0.92,clamp(0.04+fres*0.3,0.0,0.26));c+=vec3(1.0,0.97,0.9)*pow(max(dot(N,H),0.0),220.0);a=0.26+fres*0.42;}
+if(k>5.5&&k<6.5){float t=uTime*uWater;float wave=wn(vPos.xz*1.5+vec2(t*0.41,-t*0.29));float caust=wn(vec2(vPos.y*2.9-t*0.85,vPos.x+vPos.z*0.64));c=mix(vec3(0.005,0.095,0.34),vec3(0.018,0.35,0.74),clamp(0.1+0.72*wave+0.3*caust,0.0,1.0));c+=vec3(0.3,0.68,0.92)*pow(max(0.0,caust-0.51)*2.0,2.0)*0.22+vec3(0.12,0.29,0.48)*fres*0.24;c+=vec3(0.23,0.6,0.87)*(0.12+wave*0.23);}
+if(k>6.5&&k<7.5){float fy=fract(vPos.y*0.55);float fx=fract((vPos.x+vPos.z)*0.45);win=step(0.4,fy)*step(fy,0.78)*step(0.3,fx)*step(fx,0.7)*step(0.5,abs(N.x)+abs(N.z));c=mix(c,vec3(0.16,0.22,0.3)*(0.6+0.4*d)+vec3(0.5,0.7,0.85)*fres*0.3,win*0.85);}
+if(k>10.5&&k<11.5){float pulse=0.88+0.12*sin(uTime*1.7*uWater+vPos.x*0.55+vPos.z*0.35);c=vCol*(0.8+0.45*d)*(0.9+0.2*pulse)+vec3(0.08,0.23,0.1)*pulse;}
+c*=mix(vec3(1.0),vec3(0.66,0.72,0.83),uEve);
+if(k>4.5&&k<5.5){c=vCol*(0.95+0.25*d)*(1.0+0.35*uEve);}
+if(k>6.5&&k<7.5){c+=win*uEve*step(0.4,h21(floor(vPos.xz*0.45)+floor(vPos.y*0.55)))*vec3(1.0,0.8,0.5)*0.95;}
+if(k>8.5&&k<9.5){c=mix(vec3(0.78,0.78,0.72)*(0.7+0.3*d),vec3(1.0,0.88,0.62)*1.35,uEve);}
+if(k>9.5&&k<10.5){c=vec3(1.0,0.8,0.5);a=uEve*0.42*(1.0-vAux.y)*(1.0-vAux.y);}
+float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));c=mix(c,uFog,f*0.9);gl_FragColor=vec4(c,a);}`;
+  const shader = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const A = { pos: gl.getAttribLocation(prog, 'aPos'), nrm: gl.getAttribLocation(prog, 'aNrm'), col: gl.getAttribLocation(prog, 'aCol'), aux: gl.getAttribLocation(prog, 'aAux') };
+  const U = {};
+  for (const n of ['uVP', 'uCamera', 'uFog', 'uTime', 'uFlowT', 'uEve', 'uFogR', 'uWater']) U[n] = gl.getUniformLocation(prog, n);
+  const upload = (mesh, old) => {
+    const buf = old && old.buf || gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.d), gl.STATIC_DRAW);
+    return { buf, n: mesh.d.length / 11 };
+  };
+  const draw = obj => {
+    if (!obj || !obj.n) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, obj.buf);
+    gl.vertexAttribPointer(A.pos, 3, gl.FLOAT, false, 44, 0);
+    gl.vertexAttribPointer(A.nrm, 3, gl.FLOAT, false, 44, 12);
+    gl.vertexAttribPointer(A.col, 3, gl.FLOAT, false, 44, 24);
+    gl.vertexAttribPointer(A.aux, 2, gl.FLOAT, false, 44, 36);
+    gl.drawArrays(gl.TRIANGLES, 0, obj.n);
+  };
+  for (const k in A) gl.enableVertexAttribArray(A[k]);
+
+  const buildWater = () => {
+    const m = new Mesh();
+    for (const l of LAKES) {
+      const b = l.bb, step = 3;
+      for (let x = b[0] - 8; x < b[1] + 8; x += step) for (let z = b[2] - 8; z < b[3] + 8; z += step) {
+        const mn = Math.min(terrainH(x, z), terrainH(x + step, z), terrainH(x, z + step), terrainH(x + step, z + step));
+        if (mn > -.3) continue;
+        m.quad([x, -.35, z], [x, -.35, z + step], [x + step, -.35, z + step], [x + step, -.35, z], [.2, .45, .62], 1);
+      }
+    }
+    return m;
+  };
+
+  const computeZoneShapes = () => {
     for (const z of zones) {
       const pts = [];
       for (const n of z.nodes) pts.push([n.x, n.z]);
@@ -1662,22 +2098,7 @@ body {
         }
       }
       ring.push(ring[0]);
-      const line = resample(ring, 2.2);
-      z.ring = line;
-      z.bbox = [Math.min(...line.map(p => p[0])), Math.max(...line.map(p => p[0])), Math.min(...line.map(p => p[1])), Math.max(...line.map(p => p[1]))];
-      const col = hex(z.color);
-      let dist = 0;
-      for (let i = 1; i < line.length; i++) {
-        const a = line[i - 1], b = line[i], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1;
-        const ox = -dz / l * .7, oz = dx / l * .7;
-        const ya = Math.max(terrainH(a[0], a[1]), 0) + .14, yb = Math.max(terrainH(b[0], b[1]), 0) + .14;
-        ground.quad([a[0] + ox, ya, a[1] + oz], [b[0] + ox, yb, b[1] + oz], [b[0] - ox, yb, b[1] - oz], [a[0] - ox, ya, a[1] - oz], col, 5);
-        const A = [a[0], ya, a[1]], B = [b[0], yb, b[1]], A2 = [a[0], ya + 3.2, a[1]], B2 = [b[0], yb + 3.2, b[1]];
-        const n = norm([-dz, 0, dx]);
-        wall.v(A, n, col, 6, 0); wall.v(B, n, col, 6, 0); wall.v(B2, n, col, 6, 1);
-        wall.v(A, n, col, 6, 0); wall.v(B2, n, col, 6, 1); wall.v(A2, n, col, 6, 1);
-        dist += l;
-      }
+      z.ring = ring;
       let cx = 0, cz = 0;
       for (const p of hull) {
         cx += p[0];
@@ -1688,81 +2109,26 @@ body {
       for (const p of hull) rad = Math.max(rad, Math.hypot(p[0] - z.center[0], (p[1] - z.center[1]) * 1.5));
       z.radius = rad + R;
     }
-    return { ground, wall };
   };
-
-  const buildWater = () => {
-    const m = new Mesh();
-    for (const l of LAKES) {
-      const R = Math.max(l.r[0], l.r[1]) * 1.75, n = 24;
-      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-        const x0 = l.c[0] - R + i / n * 2 * R, x1 = l.c[0] - R + (i + 1) / n * 2 * R, z0 = l.c[1] - R + j / n * 2 * R, z1 = l.c[1] - R + (j + 1) / n * 2 * R;
-        const mn = Math.min(terrainH(x0, z0), terrainH(x1, z0), terrainH(x0, z1), terrainH(x1, z1));
-        if (mn > -.05) continue;
-        m.quad([x0, -.35, z0], [x0, -.35, z1], [x1, -.35, z1], [x1, -.35, z0], [.2, .45, .62], 1);
-      }
-    }
-    return m;
-  };
-
-  const VS = `attribute vec3 aPos;attribute vec3 aNrm;attribute vec3 aCol;attribute vec2 aAux;uniform mat4 uVP;varying vec3 vPos;varying vec3 vNrm;varying vec3 vCol;varying vec2 vAux;void main(){vPos=aPos;vNrm=aNrm;vCol=aCol;vAux=aAux;gl_Position=uVP*vec4(aPos,1.0);}`;
-  const FS = `precision highp float;varying vec3 vPos;varying vec3 vNrm;varying vec3 vCol;varying vec2 vAux;uniform vec3 uCamera;uniform vec3 uSun;uniform vec3 uSky;uniform vec3 uGround;uniform vec3 uFog;uniform float uTime;uniform float uFlowT;uniform float uNight;uniform vec2 uFogR;uniform float uWater;
-float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-void main(){float k=floor(vAux.x+0.5);vec3 n=normalize(vNrm);vec3 V=normalize(uCamera-vPos);vec3 c=vCol;float a=1.0;vec3 emit=vec3(0.0);
-if(k>0.5&&k<1.5){vec2 q=vPos.xz*0.35;float w=sin(q.x*1.7+uTime*1.1*uWater)*sin(q.y*1.3-uTime*0.9*uWater)+0.5*sin((q.x+q.y)*2.9+uTime*1.7*uWater);n=normalize(vec3(w*0.06,1.0,w*0.05));float fr=pow(1.0-max(dot(n,V),0.0),3.0);c=mix(vec3(0.1,0.32,0.45),vec3(0.55,0.72,0.82),fr*0.8);a=0.92;}
-if(k>1.5&&k<2.5){float s=fract(vAux.y*0.22-uFlowT);float st=smoothstep(0.0,0.12,s)*(1.0-smoothstep(0.4,0.55,s));c=mix(c,vec3(0.62,0.86,1.0),st*0.55*uWater);}
-if(k>3.5&&k<4.5){float fr=pow(1.0-abs(dot(n,V)),2.0);a=0.16+fr*0.5;}
-if(k>6.5&&k<7.5){float fy=fract(vPos.y*0.9);float fx=fract((vPos.x+vPos.z)*0.8);float win=step(0.35,fy)*step(fy,0.8)*step(0.25,fx)*step(fx,0.75)*step(0.5,abs(n.x)+abs(n.z));c=mix(c,vec3(0.32,0.42,0.52),win*0.6);emit+=win*uNight*step(0.45,h21(floor(vPos.xz*0.8)+floor(vPos.y*0.9)))*vec3(1.0,0.82,0.5)*0.9;}
-float dif=max(dot(n,uSun),0.0);vec3 hemi=mix(uGround,uSky,n.y*0.5+0.5);vec3 col=c*(hemi*0.62+dif*vec3(1.0,0.96,0.88)*0.72*(1.0-uNight*0.85));
-if(k>0.5&&k<1.5){vec3 hv=normalize(uSun+V);col+=pow(max(dot(n,hv),0.0),90.0)*vec3(1.0,0.95,0.85)*(1.0-uNight*0.7);}
-if(k>3.5&&k<4.5){vec3 hv=normalize(uSun+V);col+=pow(max(dot(n,hv),0.0),60.0)*0.6;}
-if(k>4.5&&k<5.5){col=c*(0.85+0.15*uNight)+c*uNight*0.6;}
-if(k>5.5&&k<6.5){col=c*1.1;a=(1.0-vAux.y)*0.34*(1.0+uNight*0.6);}
-col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col,uFog,f*0.9);gl_FragColor=vec4(col,a);}`;
-  const shader = (type, src) => {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    return s;
-  };
-  const prog = gl.createProgram();
-  gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS));
-  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
-  gl.linkProgram(prog);
-  gl.useProgram(prog);
-  const A = { pos: gl.getAttribLocation(prog, 'aPos'), nrm: gl.getAttribLocation(prog, 'aNrm'), col: gl.getAttribLocation(prog, 'aCol'), aux: gl.getAttribLocation(prog, 'aAux') };
-  const U = {};
-  for (const n of ['uVP', 'uCamera', 'uSun', 'uSky', 'uGround', 'uFog', 'uTime', 'uFlowT', 'uNight', 'uFogR', 'uWater']) U[n] = gl.getUniformLocation(prog, n);
-  const upload = (mesh, old) => {
-    const buf = old && old.buf || gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.d), gl.STATIC_DRAW);
-    return { buf, n: mesh.d.length / 11 };
-  };
-  const draw = obj => {
-    if (!obj || !obj.n) return;
-    gl.bindBuffer(gl.ARRAY_BUFFER, obj.buf);
-    gl.vertexAttribPointer(A.pos, 3, gl.FLOAT, false, 44, 0);
-    gl.vertexAttribPointer(A.nrm, 3, gl.FLOAT, false, 44, 12);
-    gl.vertexAttribPointer(A.col, 3, gl.FLOAT, false, 44, 24);
-    gl.vertexAttribPointer(A.aux, 2, gl.FLOAT, false, 44, 36);
-    gl.drawArrays(gl.TRIANGLES, 0, obj.n);
-  };
-  for (const k in A) gl.enableVertexAttribArray(A[k]);
 
   const state = { night: false, water: true, speed: 1, flowLabels: true, levels: true, labels: true, alerts: true, date: true, showInfo: true, auto: '', free: 0, spinFast: false, selected: null, zoneSel: null, presIndex: 0, presPaused: false, presAt: 0, tourIndex: 0, tourAt: 0, autoZoom: 1 };
 
+  const tankAverage = z => {
+    const fr = z.nodes.filter(n => n.type === 'mtank').map(n => n.reading && n.reading.frac).filter(v => v != null && isFinite(v));
+    return fr.length ? fr.reduce((a, b) => a + b, 0) / fr.length * 100 : null;
+  };
   const zoneFlowOn = z => {
-    if (!z.data) return true;
+    if (!z.data || z.id === 'anillo') return true;
     const v = zoneMain(z);
     return v.value == null ? true : v.value > 0;
   };
   const zoneMain = z => {
-    if (!z.data) return { value: null, label: z.main.label };
+    const unit = z.id === 'anillo' ? '%' : 'LPS';
+    if (!z.data) return { value: null, label: z.main.label, unit };
+    if (z.id === 'anillo') return { value: tankAverage(z), label: z.main.label, unit };
     if (z.id === 'mtyv') {
       const f = z.data.flujos && z.data.flujos.monterreyv_salida;
-      return { value: f && f.lps != null ? +f.lps : null, label: z.main.label };
+      return { value: f && f.lps != null ? +f.lps : null, label: z.main.label, unit };
     }
     let sum = 0, any = false;
     for (const c of z.main.codes) {
@@ -1772,36 +2138,40 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
         any = true;
       }
     }
-    return { value: any ? sum : null, label: z.main.label };
+    return { value: any ? sum : null, label: z.main.label, unit };
+  };
+  const zoneValueText = z => {
+    const v = zoneMain(z);
+    return v.value == null ? 'N/D' : v.unit === '%' ? fmt(v.value) + ' %' : fmt(v.value) + ' LPS';
   };
   const readStation = st => {
     const z = st.sys, d = z.data;
-    if (!d) return { status: 'sin_datos', flow: null, level: null };
-    if (st.mtyv) {
-      if (st.type === 'skid') {
-        const b = d.bombas && d.bombas[st.code];
-        return { status: b ? 'operando' : 'sin_datos', pumps: b || null, flow: null, level: null };
-      }
+    if (!d || !st.code) return { status: 'sin_datos', flow: null, level: null };
+    if (st.type === 'skid') {
+      const b = d.bombas && d.bombas[st.code];
+      return { status: b ? 'operando' : 'sin_datos', pumps: b || null, flow: null, level: null };
+    }
+    if (st.type === 'mtank') {
       const t = d.tanques && d.tanques[st.code];
       if (!t) return { status: 'sin_datos', flow: null, level: null };
       const cap = t.capacidad_cm ? t.capacidad_cm / 100 : 8;
       return { status: t.estado === 'actual' ? 'operando' : t.estado || 'sin_datos', level: t.nivel_m, trend: t.tendencia_m, frac: t.nivel_m != null ? t.nivel_m / cap : null, updated: t.hora, observation: !!t.en_observacion, flow: null, cap };
     }
-    const it = st.code && d.items ? d.items[st.code] : null;
+    const it = d.items ? d.items[st.code] : null;
     if (!it) return { status: 'sin_datos', flow: null, level: null };
     const max = it.maximum && it.maximum > 0 ? it.maximum : st.type === 'tank' ? 6 : null;
     const pct = (it.extra || []).find(e => e.unit === '%');
     return { status: it.status || 'sin_datos', flow: it.flow, level: it.level, frac: it.level != null && max ? it.level / max : null, updated: it.updated, pumps: it.pumps ? it.pumps.map(p => !!p.on) : null, pumpNames: it.pumps ? it.pumps.map(p => p.name) : null, extra: it.extra || [], observation: !!it.observation, pct: pct ? pct.value : null };
   };
   const STATUS_TEXT = { operando: 'Operando', sin_comunicacion: 'Sin comunicación', sin_datos: 'Sin datos' };
-  const TYPE_TEXT = { pump: 'Planta de bombeo', tank: 'Tanque', facility: 'Instalación', meter: 'Medidor', well: 'Pozo', reservoir: 'Presa', skid: 'Equipo de bombeo' };
+  const TYPE_TEXT = { pump: 'Planta de bombeo', tank: 'Tanque', mtank: 'Tanque', facility: 'Instalación', meter: 'Medidor', well: 'Pozo', reservoir: 'Presa', skid: 'Equipo de bombeo' };
 
-  let gStatic = null, gStations = null, gGlass = null, gDyn = null, gLights = null, gBorder = null, gWall = null, gWater = null;
+  let gStatic = null, gPools = null, gStations = null, gGlass = null, gDyn = null, gLights = null, gWater = null;
   const buildAll = () => {
-    const bz = buildZoneBorders();
-    gBorder = upload(bz.ground);
-    gWall = upload(bz.wall);
-    gStatic = upload(buildStatic());
+    computeZoneShapes();
+    const s0 = buildStatic();
+    gStatic = upload(s0.m);
+    gPools = upload(s0.pools);
     const s = buildStations();
     gStations = upload(s.m);
     gGlass = upload(s.glass);
@@ -1814,7 +2184,7 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
     const sig = stations.map(st => {
       const r = st.reading;
       return [r.status, r.flow > 0 ? 1 : r.flow == null ? 2 : 0, r.frac == null ? '' : Math.round(r.frac * 200), r.pumps ? r.pumps.map(Number).join('') : ''].join(',');
-    }).join(';') + zones.map(z => zoneFlowOn(z) ? 1 : 0).join('');
+    }).join(';') + zones.map(z => (zoneFlowOn(z) ? 1 : 0) + '' + (z.ok === false ? 0 : 1)).join('');
     if (sig === dynSig && gDyn) return;
     dynSig = sig;
     const d = buildDynamic();
@@ -1836,7 +2206,9 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
     return r;
   };
 
-  const FOV = 42 * Math.PI / 180;
+  const FOV = 42 * Math.PI / 180, FOV_FAR = 27 * Math.PI / 180;
+  const fovAt = d => lerp(FOV, FOV_FAR, smooth(300, 640, d));
+  let fovNow = FOV;
   let vw = 1, vh = 1, dpr = 1;
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -1861,21 +2233,28 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
   };
   const freeFrac = () => clamp((vw - occ.l - occ.r) / vw, .35, 1);
   const overviewView = () => {
-    const tanV = Math.tan(FOV / 2), tanH = tanV * vw / vh * freeFrac();
     const portrait = vh > vw;
-    const d = Math.max((portrait ? 214 : 200) / tanH, (portrait ? 120 : 150) / tanV) * .98;
-    return { t: [12, 0, 6], yaw: 0, pitch: portrait ? 1.12 : .9, dist: clamp(d, 200, 1200) };
+    let d = 700;
+    for (let i = 0; i < 3; i++) {
+      const tanV = Math.tan(fovAt(d) / 2), tanH = tanV * vw / vh * freeFrac();
+      d = Math.max((portrait ? 245 : 292) / tanH, (portrait ? 150 : 172) / tanV) * .91;
+    }
+    return { t: [portrait ? 20 : 0, 0, portrait ? 8 : 16], yaw: 0, pitch: portrait ? 1.22 : .98, dist: clamp(d, 260, 2000) };
   };
   const zoneView = (z, yaw = 0, pitch = .62) => {
-    const tanV = Math.tan(FOV / 2), tanH = tanV * vw / vh * freeFrac(), c = Math.cos(yaw), s = Math.sin(yaw);
+    const c = Math.cos(yaw), s = Math.sin(yaw);
     let hw = 0, hd = 0;
     for (const p of z.ring) {
       const dx = p[0] - z.center[0], dz = p[1] - z.center[1];
       hw = Math.max(hw, Math.abs(dx * c - dz * s));
       hd = Math.max(hd, Math.abs(dx * s + dz * c));
     }
-    const d = Math.max(hw / tanH, hd * Math.sin(pitch) / tanV * 1.3) * .9 + 6;
-    return { t: [z.center[0], 2, z.center[1]], yaw, pitch, dist: clamp(d, 60, 320) };
+    let d = 200;
+    for (let i = 0; i < 3; i++) {
+      const tanV = Math.tan(fovAt(d) / 2), tanH = tanV * vw / vh * freeFrac();
+      d = Math.max(hw / tanH, hd * Math.sin(pitch) / tanV * 1.3) * .9 + 6;
+    }
+    return { t: [z.center[0], 2, z.center[1]], yaw, pitch, dist: clamp(d, 55, 380) };
   };
   const cam = { t: [0, 0, 0], yaw: 0, pitch: .9, dist: 400, vt: [0, 0, 0], vyaw: 0, vpitch: 0, vdist: 0 };
   const goal = { t: [0, 0, 0], yaw: 0, pitch: .9, dist: 400 };
@@ -1981,40 +2360,41 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
   };
 
   const labelsEl = $('labels');
-  const zonePills = zones.map(z => {
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.className = 'rd-zone';
-    el.style.setProperty('--zc', z.color);
-    if (z.id === 'linares') el.classList.add('rd-zone-light');
-    el.innerHTML = '<span class="rd-zone-name"></span><span class="rd-zone-value"></span><span class="rd-zone-alert" hidden></span>';
-    el.onclick = () => selectZone(z, true);
-    labelsEl.appendChild(el);
-    z.pill = el;
-    return el;
-  });
-  const lakeTags = LAKES.map(l => {
+  const mkTag = (cls, text) => {
     const el = document.createElement('div');
-    el.className = 'rd-lake';
+    el.className = cls;
+    el.textContent = text;
+    el.hidden = true;
     labelsEl.appendChild(el);
-    l.el = el;
     return el;
+  };
+  for (const l of LAKES) {
+    if (!l.name) continue;
+    l.el = mkTag('rd-lake', '');
+    l.w = W(l.label[0], l.label[1]);
+    l.node = byCode[l.code];
+  }
+  const mountTags = MOUNTS.filter(m => m.name).map(m => {
+    const w = W(m.label[0], m.label[1]);
+    return { el: mkTag('rd-mount', m.name), p: [w[0], terrainH(w[0], w[1]) + 3, w[1]] };
   });
-  const metroTag = document.createElement('div');
-  metroTag.className = 'rd-metro';
-  metroTag.textContent = 'ÁREA METROPOLITANA DE MONTERREY';
-  labelsEl.appendChild(metroTag);
+  const miscTags = TAGS.map(t => {
+    const w = W(t[1], t[2]);
+    return { el: mkTag('rd-misc', t[0]), p: [w[0], Math.max(terrainH(w[0], w[1]), 0) + 2.5, w[1]] };
+  });
   for (const st of stations) {
     if (st.type === 'reservoir') continue;
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = 'rd-tag';
-    el.innerHTML = '<span class="rd-tag-name"></span><span class="rd-tag-value"></span>';
+    el.className = 'rd-tag rd-t-' + st.type;
+    el.innerHTML = '<span class="rd-tag-name"></span><span class="rd-tag-vals"><i class="rd-lv" hidden></i><i class="rd-fl" hidden></i></span>';
     el.onclick = () => selectStation(st, true);
     el.hidden = true;
     labelsEl.appendChild(el);
     st.label = el;
-    st.label.querySelector('.rd-tag-name').textContent = st.name;
+    st.lv = el.querySelector('.rd-lv');
+    st.fl = el.querySelector('.rd-fl');
+    el.querySelector('.rd-tag-name').textContent = st.name;
   }
 
   const stationValue = st => {
@@ -2027,31 +2407,21 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
     return parts.join(' · ');
   };
   const refreshLabels = () => {
-    for (const z of zones) {
-      const v = zoneMain(z);
-      z.pill.querySelector('.rd-zone-name').textContent = z.name.toUpperCase();
-      let val = z.data ? (v.value != null ? fmt(v.value) + ' LPS' : 'N/D') : z.ok === false ? 'Sin conexión' : 'Consultando…';
-      if (z.id === 'mtyv' && z.data) {
-        const avg = mtyvAverage(z);
-        if (avg != null) val += ' · ' + fmt(avg) + '% nivel';
-      }
-      z.pill.querySelector('.rd-zone-value').textContent = val;
-      const al = zoneAlerts(z).length, b = z.pill.querySelector('.rd-zone-alert');
-      b.hidden = !al && z.ok !== false;
-      b.textContent = z.ok === false ? '!' : al;
-      b.title = z.ok === false ? 'Sin respuesta de datos' : al + ' sin comunicación';
-    }
     for (const st of stations) {
       if (!st.label) continue;
       const r = st.reading || {};
-      st.label.dataset.status = r.status || 'sin_datos';
-      const v = stationValue(st);
-      const ve = st.label.querySelector('.rd-tag-value');
-      ve.textContent = v;
-      ve.hidden = !v;
+      st.label.dataset.status = st.code ? r.status || 'sin_datos' : 'none';
+      const lv = state.levels && r.level != null ? fmt(r.level, 2) + ' m' : '';
+      let fl = state.flowLabels && r.flow != null ? fmt(r.flow) + ' lps' : '';
+      if (!fl && st.type === 'skid' && r.pumps) fl = r.pumps.filter(Boolean).length + '/' + r.pumps.length + ' eq.';
+      st.lv.textContent = lv;
+      st.lv.hidden = !lv;
+      st.fl.textContent = fl;
+      st.fl.hidden = !fl;
     }
     for (const l of LAKES) {
-      const r = l.node.reading || {};
+      if (!l.el) continue;
+      const r = l.node && l.node.reading || {};
       const val = r.pct != null ? fmt(r.pct, 1) + ' %' : r.level != null ? fmt(r.level, 2) + ' msnm' : '';
       l.el.innerHTML = '';
       const a = document.createElement('strong');
@@ -2064,84 +2434,73 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
       }
     }
   };
-  const mtyvAverage = z => {
-    const fr = z.nodes.filter(n => n.type === 'tank').map(n => n.reading && n.reading.frac).filter(v => v != null && isFinite(v));
-    return fr.length ? fr.reduce((a, b) => a + b, 0) / fr.length * 100 : null;
-  };
-  const zoneAlerts = z => z.nodes.filter(n => n.reading && n.reading.status === 'sin_comunicacion' && n.type !== 'skid');
+  const zoneAlerts = z => z.nodes.filter(n => n.code && n.reading && n.reading.status === 'sin_comunicacion' && n.type !== 'skid');
 
   let labelFrame = 0;
+  const TYPE_RANK = { pump: 0, facility: 0, mtank: 0, tank: 1, meter: 2, skid: 3, well: 4 };
+  const LABEL_H = { pump: 7.4, facility: 7, mtank: 7.6, tank: 6.4, meter: 3, skid: 3.2, well: 6.6 };
   const placeLabels = () => {
     const placed = [];
     const overlaps = r => placed.some(p => r.x0 < p.x1 && r.x1 > p.x0 && r.y0 < p.y1 && r.y1 > p.y0);
     const blockers = [];
-    for (const id of ['presentationPanel', 'summaryPanel', 'alertBar', 'mvPanoramaHeading', 'controlsDock']) {
+    for (const id of ['presentationPanel', 'summaryPanel', 'alertBar', 'mvPanoramaHeading', 'controlsDock', 'legend']) {
       const e = $(id);
       if (!e || e.hidden || !e.offsetParent && id !== 'controlsDock') continue;
       const b = e.getBoundingClientRect();
       if (b.width && b.height) blockers.push({ x0: b.left, x1: b.right, y0: b.top, y1: b.bottom });
     }
     const blocked = r => blockers.some(p => r.x0 < p.x1 && r.x1 > p.x0 && r.y0 < p.y1 && r.y1 > p.y0);
-    const pillsShown = [];
-    for (const z of zones) {
-      const top = Math.max(terrainH(z.center[0], z.center[1]), 0) + 10 + z.radius * .08;
-      const p = project([z.center[0], top, z.center[1] - z.radius * .15]);
-      const near = Math.hypot(eye[0] - z.center[0], eye[2] - z.center[1]) < z.radius * 1.1 && cam.dist < z.radius * 1.4;
-      const show = p && p[0] > -80 && p[0] < vw + 80 && p[1] > -40 && p[1] < vh + 40;
-      z.pill.hidden = !show;
-      if (!show) continue;
-      z.pill.style.transform = `translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0) translate(-50%,-100%)`;
-      z.pill.classList.toggle('rd-zone-near', near);
-      z.pill.classList.toggle('rd-zone-active', state.zoneSel === z);
-      const w = z.pill.offsetWidth || 180, h = z.pill.offsetHeight || 40;
-      const r = { x0: p[0] - w / 2, x1: p[0] + w / 2, y0: p[1] - h, y1: p[1] };
-      placed.push(r);
-      pillsShown.push(r);
-    }
+    const inView = p => p && p[0] > -60 && p[0] < vw + 60 && p[1] > -30 && p[1] < vh + 30;
+    const put = (el, p, ax, ay) => {
+      el.style.transform = `translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0) translate(${ax}%,${ay}%)`;
+    };
     for (const l of LAKES) {
-      const p = project([l.c[0], 1.5, l.c[1]]);
-      const show = p && cam.dist < 330 && p[0] > 0 && p[0] < vw && p[1] > 0 && p[1] < vh;
+      if (!l.el) continue;
+      const p = project([l.w[0], 1, l.w[1]]);
+      const show = inView(p);
       l.el.hidden = !show;
-      if (show) l.el.style.transform = `translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0) translate(-50%,-50%)`;
-    }
-    {
-      const p = project([-10, 22, -6]);
-      const show = !!p && cam.dist > 120;
-      metroTag.hidden = !show;
-      if (show) metroTag.style.transform = `translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0) translate(-50%,-50%)`;
+      if (!show) continue;
+      put(l.el, p, -50, -50);
+      const w = l.el.offsetWidth, h = l.el.offsetHeight;
+      placed.push({ x0: p[0] - w / 2, x1: p[0] + w / 2, y0: p[1] - h / 2, y1: p[1] + h / 2 });
     }
     const cand = [];
-    const limit = cam.dist > 260 ? 0 : clamp(cam.dist * 1.3, 90, 210);
     for (const st of stations) {
       if (!st.label) continue;
       const d = Math.hypot(eye[0] - st.x, eye[1] - st.y, eye[2] - st.z);
       const sel = state.selected === st;
-      if (!sel && (!state.labels || d > limit)) {
+      const rank = TYPE_RANK[st.type] == null ? 2 : TYPE_RANK[st.type];
+      const maxD = rank >= 4 ? 175 : rank === 3 ? 240 : 1e9;
+      if (!sel && (!state.labels || d > maxD)) {
         st.label.hidden = true;
         continue;
       }
-      const hgt = st.type === 'pump' ? 5 : st.type === 'tank' ? (st.mtyv ? 6.6 : 6) : st.type === 'facility' ? 4.8 : st.type === 'skid' ? 3 : 2.6;
-      const p = project([st.x, st.y + hgt, st.z]);
-      if (!p || p[0] < -60 || p[0] > vw + 60 || p[1] < -30 || p[1] > vh + 30) {
+      const p = project([st.x, st.y + (LABEL_H[st.type] || 4), st.z]);
+      if (!inView(p)) {
         st.label.hidden = true;
         continue;
       }
-      cand.push({ st, p, d, sel, pr: sel ? -1 : st.type === 'well' ? d * 1.6 : st.type === 'skid' ? d * 1.3 : d });
+      cand.push({ st, p, d, sel, pr: sel ? -1 : rank * 700 + d });
     }
     cand.sort((a, b) => a.pr - b.pr);
     let shown = 0;
     for (const c of cand) {
       const el = c.st.label;
-      const w = c.st._w || 120, h = c.st._h || 34;
-      const r = { x0: c.p[0] - w / 2 - 3, x1: c.p[0] + w / 2 + 3, y0: c.p[1] - h - 3, y1: c.p[1] + 1 };
-      if (!c.sel && (overlaps(r) || blocked(r) || shown > 60)) {
+      const small = !c.sel && c.d > 430;
+      if (el._small !== small) {
+        el.classList.toggle('rd-tag-small', small);
+        el._small = small;
+        c.st._w = 0;
+      }
+      const w = c.st._w || 90, h = c.st._h || 30;
+      const r = { x0: c.p[0] - w / 2 - 2, x1: c.p[0] + w / 2 + 2, y0: c.p[1] - h - 2, y1: c.p[1] + 1 };
+      if (!c.sel && (overlaps(r) || blocked(r) || shown > 120)) {
         el.hidden = true;
         continue;
       }
       el.hidden = false;
       el.classList.toggle('rd-tag-sel', c.sel);
-      el.classList.toggle('rd-tag-far', c.d > limit * .62 && !c.sel);
-      el.style.transform = `translate3d(${c.p[0].toFixed(1)}px,${c.p[1].toFixed(1)}px,0) translate(-50%,-100%)`;
+      put(el, c.p, -50, -100);
       if (!c.st._w || labelFrame % 30 === 0) {
         c.st._w = el.offsetWidth;
         c.st._h = el.offsetHeight;
@@ -2149,6 +2508,30 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
       placed.push(r);
       shown++;
     }
+    const tagPass = (list, maxDist) => {
+      for (const t of list) {
+        const p = state.labels && cam.dist < maxDist ? project(t.p) : null;
+        if (!inView(p)) {
+          t.el.hidden = true;
+          continue;
+        }
+        const w = t.w || 80, h = t.h || 16;
+        const r = { x0: p[0] - w / 2, x1: p[0] + w / 2, y0: p[1] - h / 2, y1: p[1] + h / 2 };
+        if (overlaps(r) || blocked(r)) {
+          t.el.hidden = true;
+          continue;
+        }
+        t.el.hidden = false;
+        put(t.el, p, -50, -50);
+        if (!t.w || labelFrame % 60 === 0) {
+          t.w = t.el.offsetWidth;
+          t.h = t.el.offsetHeight;
+        }
+        placed.push(r);
+      }
+    };
+    tagPass(mountTags, 1400);
+    tagPass(miscTags, 420);
     labelFrame++;
   };
 
@@ -2197,19 +2580,24 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
     sec.hidden = false;
   };
   const renderZonePanel = z => {
-    const v = zoneMain(z), n = z.nodes.filter(s => s.type !== 'skid' && s.type !== 'reservoir');
+    const v = zoneMain(z), n = z.nodes.filter(s => s.code && s.type !== 'skid' && s.type !== 'reservoir');
     const ok = n.filter(s => s.reading && s.reading.status === 'operando').length, sc = n.filter(s => s.reading && s.reading.status === 'sin_comunicacion').length, sd = n.length - ok - sc;
     setText('presentationStep', 'SISTEMA ' + (z.index + 1) + ' DE ' + zones.length);
     setText('presentationName', z.name);
     $('presentationName').style.setProperty('--zc', z.color);
     setText('primaryLabel', v.label);
-    setText('primaryValue', v.value != null ? fmt(v.value) + ' LPS' : 'N/D');
+    setText('primaryValue', zoneValueText(z));
     setText('stateLabel', 'Estado');
     setText('stateValue', !z.data ? (z.ok === false ? 'Sin conexión' : 'Consultando…') : sc ? sc + ' sin comunicación' : 'Operando');
     const rows = [];
+    if (z.tanks) {
+      const avg = tankAverage(z);
+      rows.push(['Llenado promedio de tanques', avg != null ? fmt(avg) + ' %' : 'N/D']);
+      const tk = z.nodes.filter(s => s.type === 'mtank' && s.reading && s.reading.frac != null).sort((a, b) => a.reading.frac - b.reading.frac);
+      if (tk.length) rows.push(['Tanque más bajo', tk[0].name + ' · ' + fmt(tk[0].reading.frac * 100) + ' %']);
+      if (tk.length > 1) rows.push(['Tanque más alto', tk[tk.length - 1].name + ' · ' + fmt(tk[tk.length - 1].reading.frac * 100) + ' %']);
+    }
     if (z.id === 'mtyv') {
-      const avg = mtyvAverage(z);
-      rows.push(['Nivel promedio de tanques', avg != null ? fmt(avg) + ' %' : 'N/D']);
       const fl = z.data && z.data.flujos || {};
       for (const [k, t] of [['santarosa_llegada', 'Llegada Santa Rosa'], ['castilla3_amp', 'Nueva Castilla AMP'], ['derivaciones', 'Derivaciones']]) if (fl[k]) rows.push([t, fmt(fl[k].lps) + ' LPS']);
       let on = 0, tot = 0;
@@ -2218,7 +2606,7 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
         if (b) on++;
       }
       if (tot) rows.push(['Equipos de bombeo', on + ' de ' + tot + ' operando']);
-    } else {
+    } else if (!z.tanks) {
       const key = z.nodes.filter(s => s.type !== 'well' && !z.main.codes.includes(s.code) && s.reading && (s.reading.flow != null || s.reading.level != null)).slice(0, 6);
       for (const s of key) rows.push([s.name, stationValue(s) || statusLine(s.reading)]);
       const wells = z.nodes.filter(s => s.type === 'well');
@@ -2256,7 +2644,7 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
     if (r.frac != null && st.type === 'tank') rows.push(['Llenado', fmt(r.frac * 100) + ' %']);
     if (r.trend != null) rows.push(['Tendencia', (r.trend > 0 ? '▲ +' : r.trend < 0 ? '▼ ' : '') + fmt(r.trend, 2) + ' m']);
     for (const e of r.extra || []) rows.push([e.label, (e.value == null ? 'N/D' : fmt(e.value, Math.abs(e.value) < 100 && e.value % 1 ? 2 : 0)) + (e.unit ? ' ' + e.unit : '')]);
-    if (st.code && !st.mtyv) rows.push(['Instrumento', st.code]);
+    if (st.code && st.type !== 'mtank' && st.type !== 'skid') rows.push(['Instrumento', st.code]);
     fillRows(rows);
     fillPumps(r.pumps, r.pumpNames);
     $('flowSection').hidden = true;
@@ -2405,27 +2793,63 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
     summary.appendChild(row);
     return row;
   });
+  const wellLists = [['mina', 'wellsMinaList', 'wellsMinaTotal'], ['ba', 'wellsBaList', 'wellsBaTotal']].map(([zid, lid, tid]) => {
+    const list = $(lid);
+    const rows = Z[zid].nodes.filter(s => s.type === 'well').map(s => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rd-well';
+      const a = document.createElement('span');
+      a.textContent = s.name;
+      const v = document.createElement('b');
+      v.textContent = '…';
+      b.append(a, v);
+      b.onclick = () => selectStation(s, true);
+      if (list) list.appendChild(b);
+      return { s, b, v };
+    });
+    return { rows, tid };
+  });
+  const syncWells = () => {
+    for (const w of wellLists) {
+      let sum = 0, any = false;
+      for (const { s, b, v } of w.rows) {
+        const r = s.reading || {};
+        v.textContent = r.flow != null ? fmt(r.flow) : '—';
+        b.classList.toggle('on', r.flow > 0);
+        if (r.flow != null) {
+          any = true;
+          sum += r.flow > 0 ? +r.flow : 0;
+        }
+      }
+      setText(w.tid, any ? fmt(sum) + ' lps' : 'N/D');
+    }
+  };
   const syncSummary = () => {
     let total = 0, any = false;
     zones.forEach((z, i) => {
       const row = summaryRows[i], v = zoneMain(z);
       row.classList.toggle('active', state.zoneSel === z);
-      let val = z.data ? (v.value != null ? fmt(v.value) + ' LPS' : 'N/D') : z.ok === false ? 'Sin conexión' : '…';
+      let val = z.data ? zoneValueText(z) : z.ok === false ? 'Sin conexión' : '…';
       if (z.id === 'mtyv' && z.data) {
-        const avg = mtyvAverage(z);
+        const avg = tankAverage(z);
         if (avg != null) val = fmt(avg) + ' % · ' + val;
       }
       row.querySelector('.rd-sum-value').textContent = val;
       const al = zoneAlerts(z).length;
-      const n = z.nodes.filter(s => s.type !== 'skid' && s.type !== 'reservoir').length;
+      const n = z.nodes.filter(s => s.code && s.type !== 'skid' && s.type !== 'reservoir').length;
       row.querySelector('.rd-sum-state').textContent = !z.data ? (z.ok === false ? 'Sin respuesta del servidor' : 'Consultando…') : al ? al + ' de ' + n + ' sin comunicación' : n + ' instalaciones en línea';
       row.classList.toggle('alert', !!al || z.ok === false);
-      if (z.id !== 'mtyv' && v.value != null) {
+      if (!z.tanks && v.value != null) {
         total += v.value;
         any = true;
       }
     });
     setText('summaryTotal', any ? fmt(total) + ' LPS' : 'N/D');
+    const ta = tankAverage(Z.anillo), tm = tankAverage(Z.mtyv);
+    setText('tankAnillo', ta != null ? fmt(ta, 1) + ' %' : 'N/D');
+    setText('tankMtyv', tm != null ? fmt(tm, 1) + ' %' : 'N/D');
+    syncWells();
   };
 
   const alertList = $('alertsList');
@@ -2492,7 +2916,7 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
     syncSummary();
     syncAlerts();
     if (state.selected) renderStationPanel(state.selected); else if (state.zoneSel) renderZonePanel(state.zoneSel);
-    const total = stations.filter(s => s.type !== 'skid' && s.type !== 'reservoir').length;
+    const total = stations.filter(s => s.code && s.type !== 'skid' && s.type !== 'reservoir').length;
     setText('headingSub', zones.length + ' SISTEMAS · ' + total + ' INSTALACIONES');
   };
 
@@ -2502,7 +2926,7 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
     if (!VP) return null;
     const ndc = [sx / vw * 2 - 1, 1 - sy / vh * 2];
     const f = norm(sub(cam.t, eye)), r = norm(cross(f, [0, 1, 0])), u = cross(r, f);
-    const th = Math.tan(FOV / 2);
+    const th = Math.tan(fovNow / 2);
     const dir = norm(add(f, add(scale(r, ndc[0] * th * vw / vh), scale(u, ndc[1] * th))));
     if (dir[1] > -.02) return null;
     const t = (1 - eye[1]) / dir[1];
@@ -2517,9 +2941,9 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
     }
   };
   const clampGoal = () => {
-    goal.t[0] = clamp(goal.t[0], -260, 260);
-    goal.t[2] = clamp(goal.t[2], -190, 170);
-    goal.dist = clamp(goal.dist, 16, vh > vw ? 1200 : 700);
+    goal.t[0] = clamp(goal.t[0], -340, 340);
+    goal.t[2] = clamp(goal.t[2], -230, 230);
+    goal.dist = clamp(goal.dist, 16, vh > vw ? 2000 : 1400);
     goal.pitch = clamp(goal.pitch, .16, 1.52);
   };
   const pan = (dx, dy) => {
@@ -2774,7 +3198,7 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
   gl.enable(gl.DEPTH_TEST);
   gl.enable(gl.CULL_FACE);
   gl.cullFace(gl.BACK);
-  let last = performance.now(), flowT = 0, waterT = 0;
+  let last = performance.now(), flowT = 0, waterT = 0, eve = 0;
   const frame = now => {
     const dt = Math.min(.1, Math.max(0, (now - last) / 1000));
     last = now;
@@ -2789,29 +3213,27 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
       waterT += dt;
     }
     gl.viewport(0, 0, canvas.width, canvas.height);
-    const night = state.night ? 1 : 0;
-    const sky = night ? [.06, .09, .15] : [.74, .84, .92];
+    eve += ((state.night ? 1 : 0) - eve) * Math.min(1, Math.min(dt, .05) * 2.3);
+    const sky = mix3([.76, .84, .9], [.35, .42, .55], eve);
     gl.clearColor(sky[0], sky[1], sky[2], 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const far = Math.max(1400, cam.dist * 4);
+    const far = Math.max(1800, cam.dist * 4);
     occlusion(now);
     for (let k = 0, n = Math.max(1, Math.ceil(dt * 240)), h = dt / n; k < n; k++) {
       occ.v += (9 * ((occ.l - occ.r) / vw - occ.s) - 6 * occ.v) * h;
       occ.s += occ.v * h;
     }
-    const proj = perspective(FOV, vw / vh, Math.max(.5, cam.dist * .01), far);
+    fovNow = fovAt(cam.dist);
+    const proj = perspective(fovNow, vw / vh, Math.max(.5, cam.dist * .01), far);
     proj[8] = -occ.s;
     VP = matMul(proj, lookAt(eye, cam.t, [0, 1, 0]));
     gl.uniformMatrix4fv(U.uVP, false, new Float32Array(VP));
     gl.uniform3fv(U.uCamera, eye);
-    gl.uniform3fv(U.uSun, norm(night ? [-.3, .8, .4] : [.45, .78, .42]));
-    gl.uniform3fv(U.uSky, night ? [.3, .36, .5] : [.78, .86, .95]);
-    gl.uniform3fv(U.uGround, night ? [.1, .11, .14] : [.42, .4, .34]);
     gl.uniform3fv(U.uFog, sky);
-    gl.uniform2f(U.uFogR, cam.dist * .9 + 120, cam.dist * 2.6 + 520);
+    gl.uniform2f(U.uFogR, cam.dist * .9 + 160, cam.dist * 2.6 + 700);
     gl.uniform1f(U.uTime, waterT);
     gl.uniform1f(U.uFlowT, flowT);
-    gl.uniform1f(U.uNight, night);
+    gl.uniform1f(U.uEve, eve);
     gl.uniform1f(U.uWater, state.water ? 1 : 0);
     gl.disable(gl.BLEND);
     gl.depthMask(true);
@@ -2819,13 +3241,12 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
     draw(gStations);
     draw(gDyn);
     draw(gLights);
-    draw(gBorder);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     draw(gWater);
     gl.depthMask(false);
+    draw(gPools);
     gl.disable(gl.CULL_FACE);
-    draw(gWall);
     draw(gGlass);
     gl.enable(gl.CULL_FACE);
     gl.depthMask(true);
@@ -2834,6 +3255,7 @@ col+=emit;float f=smoothstep(uFogR.x,uFogR.y,distance(vPos,uCamera));col=mix(col
   };
   requestAnimationFrame(frame);
 })();
+
   </script>
 </body>
 
