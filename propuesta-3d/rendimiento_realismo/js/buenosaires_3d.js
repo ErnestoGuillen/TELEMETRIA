@@ -3452,12 +3452,14 @@
   const mountainSign = { x: -88, z: -32, postHeight: 8, height: 5.2 };
   mountainSign.ground = terrainHeight(mountainSign.x, mountainSign.z);
   const MV_CENTER = [0, 1, 2].map(axis => {
-    const values = stationCorners.map(point => point[axis]);
+    const values = axis === 1 ? stationCorners.map(point => point[1]) : config.nodes.map(n => axis === 0 ? n[3] : n[4]);
     return (Math.min(...values) + Math.max(...values)) / 2;
   });
   state.target = [...MV_CENTER];
   const orbitRadius = Math.max(...stationCorners.map(p => Math.hypot(p[0] - MV_CENTER[0], p[2] - MV_CENTER[2])));
   const orbitHalfHeight = Math.max(...stationCorners.map(p => Math.abs(p[1] - MV_CENTER[1])));
+  const mvFitRadius = Math.min(orbitRadius, Math.max(...config.nodes.map(n => Math.hypot(n[3] - MV_CENTER[0], n[4] - MV_CENTER[2]))) + 7);
+  const mvFitHalfHeight = Math.min(orbitHalfHeight, 6);
   const signRadius = Math.hypot(mountainSign.x - MV_CENTER[0], mountainSign.z - MV_CENTER[2]);
   function frameOrbit(eye, projection) {
     const rect = mvCameraSafeRect();
@@ -3466,16 +3468,16 @@
     const vertical = slope * (rect.bottom - rect.top) / vh;
     const sin = Math.sin(state.pitch), cos = Math.cos(state.pitch);
 
-    const side = orbitRadius * Math.hypot(sin, 1 / horizontal) + orbitHalfHeight * cos;
-    const front = orbitRadius * (sin + cos / vertical) + orbitHalfHeight * Math.abs(cos - sin / vertical);
-    const back = orbitRadius * Math.abs(sin - cos / vertical) + orbitHalfHeight * (cos + sin / vertical);
+    const side = mvFitRadius * Math.hypot(sin, 1 / horizontal) + mvFitHalfHeight * cos;
+    const front = mvFitRadius * (sin + cos / vertical) + mvFitHalfHeight * Math.abs(cos - sin / vertical);
+    const back = mvFitRadius * Math.abs(sin - cos / vertical) + mvFitHalfHeight * (cos + sin / vertical);
 
     const safeWidth = rect.right - rect.left;
     const signSlope = slope * Math.max(safeWidth * .5, safeWidth - 116) / vh;
     const signSide = signRadius * Math.hypot(sin, 1 / signSlope)
       + (mountainSign.ground + mountainSign.postHeight - MV_CENTER[1]) * cos;
     const zoom = state.auto === 'around' ? mvAround.zoom : mvOverviewZoom;
-    state.dist = Math.max(side, front, back, signSide) * 1.035 * zoom;
+    state.dist = Math.max(side, front, back) * 1.035 * zoom;
     eye[0] = state.target[0] + Math.cos(state.yaw) * sin * state.dist;
     eye[1] = state.target[1] + cos * state.dist;
     eye[2] = state.target[2] + Math.sin(state.yaw) * sin * state.dist;
