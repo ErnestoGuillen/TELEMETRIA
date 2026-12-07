@@ -4574,10 +4574,39 @@
         marker.hidden = true;
         continue;
       }
-      marker.hidden = false;
       marker.style.left = projected.x.toFixed(1) + 'px';
       marker.style.top = (projected.y - 4).toFixed(1) + 'px';
+      mvMarkerQueue.push(marker);
     }
+    if (!mvMarkerQueue.length) return;
+    const pad = presentation.active ? 10 : 6;
+    const blocks = [];
+    for (const el of document.querySelectorAll(MV_MARKER_OBSTACLES)) {
+      if (el.closest('#mvAlertMarkers') || el.hidden) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2 || r.right < 0 || r.bottom < 0 || r.left > vw || r.top > vh) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || +cs.opacity < .05) continue;
+      blocks.push(r);
+    }
+    mvMarkerQueue.sort((a, b) => mvMarkerRank(a) - mvMarkerRank(b));
+    const placed = [];
+    for (const marker of mvMarkerQueue) {
+      marker.hidden = false;
+      const r = marker.getBoundingClientRect();
+      const hit = box => r.left < box.right + pad && r.right > box.left - pad && r.top < box.bottom + pad && r.bottom > box.top - pad;
+      if (r.left < 4 || r.right > vw - 4 || r.top < 4 || blocks.some(hit) || placed.some(hit)) {
+        marker.hidden = true;
+        continue;
+      }
+      placed.push(r);
+    }
+    mvMarkerQueue.length = 0;
+  }
+  const mvMarkerQueue = [];
+  const MV_MARKER_OBSTACLES = '#presentationPanel,#presentationExtraControls,#presentationOptions,#controlsDock,#controlsPanel,#mvAlerts,#mvDateTime,#mvLiveStatus,#mvPanoramaHeading,#mvRegresarAnilloPanel,#notice,[class*="logo"],[class*="brand"]';
+  function mvMarkerRank(marker) {
+    return marker.classList.contains('mv-alert-com') ? 0 : marker.classList.contains('mv-alert-obs') ? 1 : 2;
   }
   function mvSetAlertVisibility(enabled, save = false) {
     mvAlertsEnabled = !!enabled;
