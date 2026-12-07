@@ -4190,6 +4190,7 @@
   const mvAlertPresentationStyle = document.createElement('style');
   mvAlertPresentationStyle.textContent = `\n    #mvAlerts.mv-present-positioned{position:fixed!important;left:var(--mv-present-alert-left,12px)!important;right:auto!important;top:var(--mv-present-alert-top,12px)!important;bottom:auto!important;max-width:var(--mv-present-alert-width,460px)!important;align-items:flex-start!important;z-index:85!important}\n    #mvAlerts.mv-present-positioned .mv-alerts-strip{box-sizing:border-box!important;max-width:var(--mv-present-alert-width,460px)!important}\n    #mvAlerts.mv-present-short .mv-alerts-marquee,#mvAlerts.mv-present-short.is-cycle-open .mv-alerts-marquee{width:34px!important;flex:0 0 34px!important}\n    #mvAlerts.mv-present-short .mv-alerts-marquee-window{opacity:0!important;visibility:hidden!important;pointer-events:none!important}\n    #mvAlerts.mv-present-compact .mv-alerts-strip{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:46px!important;min-width:46px!important;max-width:46px!important;height:46px!important;padding:4px!important;gap:0!important;overflow:visible!important}\n    #mvAlerts.mv-present-compact .mv-alerts-marquee,#mvAlerts.mv-present-compact.is-cycle-open .mv-alerts-marquee{width:34px!important;max-width:34px!important;flex:0 0 34px!important;height:34px!important}\n    #mvAlerts.mv-present-compact .mv-alerts-marquee-window{visibility:hidden!important;opacity:0!important;pointer-events:none!important}\n    #mvAlerts.mv-present-compact #mvAlertsToggle{position:absolute!important;inset:0!important;z-index:2!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;opacity:0!important;cursor:pointer!important}\n    #mvAlerts.mv-present-compact #mvAlertsCount:not([hidden]){position:absolute!important;top:-8px!important;right:-8px!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:19px!important;height:19px!important;padding:0 3px!important;border-radius:12px!important;background:#cc1735!important;color:white!important;font:700 11px/1 Arial,sans-serif!important;box-shadow:0 0 0 2px white!important;pointer-events:none!important}\n    #mvAlerts.mv-present-compact #mvAlertsCount[hidden]{display:none!important}\n    #mvAlerts.mv-present-compact .mv-alerts-panel{position:fixed!important;left:var(--mv-present-alert-list-left,12px)!important;right:auto!important;top:var(--mv-present-alert-list-top,65px)!important;bottom:auto!important;width:min(354px,calc(100vw - 24px))!important;max-height:min(52dvh,460px)!important}\n  `;
   mvAlertPresentationStyle.textContent += '\n#mvAlerts .mv-alerts-panel, #mvAlerts .mv-alerts-panel * { font-weight: 400 !important; }';
+  mvAlertPresentationStyle.textContent += `\n.mv-tank-alert.mv-v2{width:auto!important;height:24px!important;display:flex!important;align-items:center;gap:6px;padding:0 9px 0 3px!important;border-radius:14px!important;border:1.5px solid var(--mva)!important;background:rgba(16,21,25,.92)!important;color:#fff!important;font:700 10px/1 "Segoe UI",Arial,sans-serif!important;letter-spacing:.05em;white-space:nowrap;transform:translate(-50%,calc(-100% - 9px))!important;box-shadow:0 3px 10px rgba(0,0,0,.38),0 0 14px color-mix(in srgb,var(--mva) 45%,transparent)!important}\n.mv-tank-alert.mv-v2.mv-alert-com{--mva:#ff4d5a}\n.mv-tank-alert.mv-v2.mv-alert-obs{--mva:#ffbf2e}\n.mv-tank-alert.mv-v2.mv-alert-zero{--mva:#ffbf2e}\n.mv-tank-alert.mv-v2::after{content:""!important;position:absolute!important;inset:auto!important;left:50%!important;bottom:-8px!important;width:0!important;height:0!important;border-radius:0!important;opacity:1!important;background:none!important;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--mva)}\n.mv-tank-alert.mv-v2 .mv-av2-ico{position:relative;display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--mva);color:#11161a;flex:0 0 18px}\n.mv-tank-alert.mv-v2 .mv-av2-ico svg{width:12px;height:12px;display:block}\n.mv-tank-alert.mv-v2 .mv-av2-ico::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--mva);animation:mvAv2Pulse 1.6s ease-out infinite}\n.mv-tank-alert.mv-v2.mv-alert-obs .mv-av2-ico::before,.mv-tank-alert.mv-v2.mv-alert-zero .mv-av2-ico::before{animation-duration:2.4s}\n.mv-tank-alert.mv-v2 .mv-av2-txt{display:block}\n.mv-tank-alert.mv-v2 .mv-av2-n{display:flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#fff;color:#11161a;font-size:9px;margin-left:-1px}\n.mv-tank-alert.mv-v2:hover{filter:brightness(1.12);z-index:3}\n.mv-tank-alert.mv-v2.is-unverified{opacity:.78}\n@keyframes mvAv2Pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.3);opacity:0}}\n`;
   document.head.appendChild(mvAlertPresentationStyle);
   function mvPositionAlertsForPresentation() {
     const panel = presEl('presentationPanel');
@@ -4235,6 +4236,16 @@
     com: 'Sin comunicación',
     obs: 'Nivel fuera de parámetros',
     zero: 'Flujo 0'
+  };
+  const mvAlertShort = {
+    com: 'SIN COMUNICACIÓN',
+    obs: 'NIVEL FUERA DE RANGO',
+    zero: 'FLUJO 0'
+  };
+  const mvAlertIcons = {
+    com: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16.3a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg>',
+    obs: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 21h20z"/><rect x="11" y="9" width="2" height="6" fill="#ffbf2e"/><rect x="11" y="16.5" width="2" height="2" fill="#ffbf2e"/></svg>',
+    zero: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M3 12h4M17 12h4"/><rect x="8" y="7" width="8" height="10" rx="2"/><path d="M8 7l8 10"/></svg>'
   };
   const mvAlertPriority = {
     com: 0,
@@ -4520,11 +4531,27 @@
       marker.setAttribute('aria-label', marker.title + '. Localizar tanque');
       const dot = document.createElement('span');
       dot.className = 'mv-alert-pin';
-      marker.append(dot);
+      marker.classList.add('mv-v2');
+      const ico = document.createElement('span');
+      ico.className = 'mv-av2-ico';
+      ico.innerHTML = mvAlertIcons[item.type] || mvAlertIcons.obs;
+      const txt = document.createElement('span');
+      txt.className = 'mv-av2-txt';
+      txt.textContent = mvAlertShort[item.type] || 'ALERTA';
+      marker.append(dot, ico, txt);
+      if (alarms.length > 1) {
+        const n = document.createElement('span');
+        n.className = 'mv-av2-n';
+        n.textContent = '+' + (alarms.length - 1);
+        marker.append(n);
+      }
       marker.addEventListener('click', () => mvFocusAlert(spec.name));
       mvAlertMarkers.appendChild(marker);
       mvAlertsState.markers.set(spec.name, marker);
     }
+    try {
+      mvPositionMarkers();
+    } catch (error) {}
   }
   function mvPositionMarkers() {
     if (!mvAlertsEnabled || !mvAlertsState.markers.size) return;
