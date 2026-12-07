@@ -3012,6 +3012,8 @@
     guidedTour.totalLength = guidedTour.samples.length ? guidedTour.samples[guidedTour.samples.length - 1].distance : 0;
     if (guidedTour.totalLength < 1) return;
     guidedTour.active = true;
+    mvTourLoop = true;
+    mvLoopPending = false;
     guidedTour.distance = 0;
     guidedTour.entryClock = 0;
     guidedTour.phase = 'route';
@@ -3035,6 +3037,7 @@
     presEl('spin').setAttribute('aria-pressed', 'true');
   }
   function stopGuidedTour(keepPose = true) {
+    mvTourLoop = false;
     if (!guidedTour.active && !state.auto) return;
     guidedTour.active = false;
     guidedTour.eye = null;
@@ -3096,6 +3099,10 @@
       return;
     }
     if (guidedTour.phase === 'panorama') {
+      if (mvTourLoop) {
+        mvTourToBuild();
+        return;
+      }
       guidedTour.phase = 'route-return';
       guidedTour.phaseClock = 0;
       guidedTour.moveFromEye = [...guidedTour.eye];
@@ -4954,6 +4961,7 @@
     eye[2] = mvCam.e[2];
     return [...mvCam.t];
   }
+  var mvTourLoop = false, mvLoopPending = false;
   const mvIntro = {
     on: !/[?&](intro|construccion)=0/i.test(location.search),
     t0: 0,
@@ -4968,8 +4976,48 @@
     mvIntro.on = false;
     mvIntro.cam = false;
     mvShadowDirty = true;
+    if (mvLoopPending) setTimeout(mvLoopResume, 1400);
     return 1e4;
   }
+  function mvTourToBuild() {
+    stopGuidedTour(false);
+    mvReplayBuild();
+    mvLoopPending = true;
+    presEl('spin').classList.add('active');
+    presEl('spin').setAttribute('aria-pressed', 'true');
+  }
+  function mvLoopResume() {
+    if (!mvLoopPending) return;
+    mvLoopPending = false;
+    if (presentation.active || aroundOrbit.active || guidedTour.active || freeNavigationActive || mvIntro.on) {
+      presEl('spin').classList.toggle('active', guidedTour.active);
+      return;
+    }
+    startGuidedTour();
+  }
+  function mvLoopCancel() {
+    if (!mvLoopPending) return;
+    mvLoopPending = false;
+    if (!guidedTour.active) {
+      presEl('spin').classList.remove('active');
+      presEl('spin').setAttribute('aria-pressed', 'false');
+    }
+  }
+  canvas.addEventListener('pointerdown', mvLoopCancel);
+  canvas.addEventListener('wheel', mvLoopCancel, {
+    passive: true
+  });
+  document.addEventListener('click', event => {
+    if (!mvLoopPending || !event.target.closest) return;
+    const button = event.target.closest('#controlsPanel button, #presentationPanel button');
+    if (!button) return;
+    const wasSpin = button.id === 'spin';
+    mvLoopCancel();
+    if (wasSpin) {
+      event.stopImmediatePropagation();
+      event.preventDefault();
+    }
+  }, true);
   function mvIntroRelease() {
     if (!mvIntro.cam) return;
     mvIntro.cam = false;
