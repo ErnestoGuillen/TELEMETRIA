@@ -4780,6 +4780,15 @@
       return MV_TW;
     }
     let w;
+    if (type === 'sierra') {
+      mvInk.fillStyle = '#e6e0c8';
+      mvInk.shadowColor = 'rgba(10,20,16,.55)';
+      mvInk.shadowBlur = 7;
+      mvInk.font = '600 56px "Segoe UI",Arial,sans-serif';
+      mvInk.fillText(lines[0], x + MV_TW / 2, y + MV_TH / 2, MV_TW - 28);
+      mvInk.restore();
+      return MV_TW;
+    }
     if (type === 'level') {
       w = 300;
       const bx = x + (MV_TW - w) / 2, by = y + 6, bh = MV_TH - 12;
@@ -4889,17 +4898,17 @@
       i++;
     }
     {
-      const { x, z, ground, height, postHeight } = mountainSign;
-      const width = mvTile(i, 'name', ['CERRO DE LA SILLA']);
+      const width = mvTile(i, 'sierra', ['CERRO DE LA SILLA']);
       mvPl.tiles.push({
         id: 'cerro-de-la-silla',
-        kind: 'mountain',
+        kind: 'silla',
         tile: i++,
         w: width,
-        H: height,
-        x, y: ground + postHeight, z,
-        post: [ground, ground + postHeight],
-        postTile: POST
+        H: 10.4,
+        x: mountainSign.x,
+        y: mountainSign.ground,
+        z: mountainSign.z,
+        post: null
       });
     }
     {
@@ -5006,6 +5015,7 @@
   function mvPlatesDraw(mat, eye, look = state.target) {
     if (mvPl.dirty) mvBuildPlates();
     const v = [], rects = [], pres = state.auto === 'presentation';
+    let mvTop = null, mvTopFade = 1;
     const uv = (tile, w) => {
       const col = tile % MV_COLS, row = Math.floor(tile / MV_COLS), u0 = (col * MV_TW + (MV_TW - w) / 2) / mvAtlas.width, u1 = (col * MV_TW + (MV_TW + w) / 2) / mvAtlas.width, v0 = row * MV_TH / mvAtlas.height, v1 = (row + 1) * MV_TH / mvAtlas.height;
       return [u0, u1, v0, v1];
@@ -5031,17 +5041,22 @@
     const camU = [camR[1] * cf[2] - camR[2] * cf[1], camR[2] * cf[0] - camR[0] * cf[2], camR[0] * cf[1] - camR[1] * cf[0]];
     mvPlateDeclutter(eye, look, camR, camU, mat);
     for (const t of mvPl.tiles) {
-      if (t.kind === 'mountain') {
+      if (t.kind === 'silla') {
         if (!state.names || pres) continue;
-        const anchor = project([t.x, t.y, t.z], mat, vw, vh);
-        if (!anchor) continue;
-        const unitsPerPixel = 2 * anchor[2] * Math.tan(Math.PI / 6.9) / vh;
-        const h = Math.max(22 * unitsPerPixel, Math.min(36 * unitsPerPixel, t.H));
-        const w = h * t.w / (MV_TH - 16);
-        quad(t.x, (t.post[0] + t.post[1]) / 2, t.z, camR[0], camR[2], .16,
-          t.post[1] - t.post[0], t.postTile, MV_TW);
-        quad(t.x + camU[0] * h / 2, t.y + camU[1] * h / 2, t.z + camU[2] * h / 2,
-          camR[0], camR[2], w, h, t.tile, t.w, camU);
+        let dx = MV_CENTER[0] - t.x, dz = MV_CENTER[2] - t.z;
+        const dl = Math.hypot(dx, dz) || 1;
+        dx /= dl;
+        dz /= dl;
+        const k = 7, step = 4, px = t.x + dx * k, pz = t.z + dz * k;
+        const rise = (terrainHeight(px + dx * step, pz + dz * step) - terrainHeight(px - dx * step, pz - dz * step)) / (2 * step);
+        const length = Math.hypot(1, rise);
+        const lift = 2.2, cx = px - dx * rise / length * lift, cz = pz - dz * rise / length * lift, cy = terrainHeight(px, pz) + lift / length;
+        const ex = eye[0] - cx, ez = eye[2] - cz, facing = (ex * dx + ez * dz) / (Math.hypot(ex, ez) || 1);
+        mvTopFade = Math.max(0, Math.min(1, (facing - .08) / .3));
+        if (mvTopFade <= 0) continue;
+        const textStart = v.length / 5;
+        quad(cx, cy, cz, dz, -dx, t.H * t.w / (MV_TH - 16), t.H, t.tile, t.w, [-dx / length, -rise / length, -dz / length]);
+        mvTop = [textStart, v.length / 5 - textStart];
         continue;
       }
       if (t.kind === 'name' && (!state.names || pres && state.selected !== t.id)) continue;
@@ -5095,7 +5110,15 @@
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.disable(gl.CULL_FACE);
-    gl.drawArrays(gl.TRIANGLES, 0, v.length / 5);
+    if (mvTop) {
+      gl.drawArrays(gl.TRIANGLES, 0, mvTop[0]);
+      gl.drawArrays(gl.TRIANGLES, mvTop[0] + mvTop[1], v.length / 5 - mvTop[0] - mvTop[1]);
+      gl.disable(gl.DEPTH_TEST);
+      if (mvPlLoc.fade) gl.uniform1f(mvPlLoc.fade, Math.max(0, Math.min(1, mvLabelFade)) * mvTopFade);
+      gl.drawArrays(gl.TRIANGLES, mvTop[0], mvTop[1]);
+      if (mvPlLoc.fade) gl.uniform1f(mvPlLoc.fade, Math.max(0, Math.min(1, mvLabelFade)));
+      gl.enable(gl.DEPTH_TEST);
+    } else gl.drawArrays(gl.TRIANGLES, 0, v.length / 5);
     gl.disable(gl.BLEND);
     gl.disableVertexAttribArray(mvPlLoc.p);
     gl.disableVertexAttribArray(mvPlLoc.u);
