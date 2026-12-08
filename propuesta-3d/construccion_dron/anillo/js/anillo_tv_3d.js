@@ -3661,59 +3661,55 @@
   const compactControlsLayout = document.createElement('style');
   compactControlsLayout.id = 'anilloControlsCompactFinal';
   compactControlsLayout.textContent = `
-    body .controls-dock { width: min(820px, calc(100vw - 24px)) !important; max-width: calc(100vw - 24px) !important; }
+    body .controls-dock { width: min(880px, calc(100vw - 24px)) !important; max-width: calc(100vw - 24px) !important; align-items: center !important; }
     body .controls-dock #controlsPanel.is-open {
-      display: grid !important;
-      grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
-      grid-auto-flow: row !important;
-      grid-auto-rows: 42px !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-content: center !important;
       width: 100% !important;
       max-width: 100% !important;
-      max-height: min(55dvh, 340px) !important;
+      max-height: min(55dvh, 300px) !important;
       box-sizing: border-box !important;
-      padding: 10px !important;
-      gap: 7px !important;
+      margin: 0 auto !important;
+      padding: 7px !important;
+      gap: 5px !important;
       overflow-x: hidden !important;
       overflow-y: auto !important;
-      background: #fff !important;
+      background: rgba(255, 255, 255, .97) !important;
       border: 1px solid #c8d0d4 !important;
-      border-radius: 9px !important;
-      box-shadow: 0 5px 18px rgba(0, 0, 0, .20) !important;
+      border-radius: 8px !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .20) !important;
     }
     body .controls-dock #controlsPanel.is-open > button,
     body .controls-dock #controlsPanel.is-open > #labelsToggle,
     body .controls-dock #controlsPanel.is-open > #alertsVisibilityToggle,
     body .controls-dock #controlsPanel.is-open > #dateTimeVisibilityToggle {
-      grid-column: span 2 !important;
-      grid-row: auto !important;
+      flex: 0 0 calc((100% - 30px) / 7) !important;
       order: 0 !important;
-      width: 100% !important;
+      width: calc((100% - 30px) / 7) !important;
       min-width: 0 !important;
-      height: 42px !important;
-      min-height: 42px !important;
-      max-height: 42px !important;
-      padding: 5px 8px !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      max-height: 32px !important;
+      padding: 2px 5px !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 6px !important;
+      gap: 4px !important;
       white-space: normal !important;
+      overflow: hidden !important;
       overflow-wrap: normal !important;
       text-align: center !important;
-      font-size: 13px !important;
-      line-height: 1.15 !important;
+      font-size: 11.5px !important;
+      line-height: 1.1 !important;
+      border-radius: 5px !important;
     }
-    body .controls-dock #controlsPanel.is-open > button svg { flex: 0 0 15px !important; }
-    @media (min-width: 681px) {
-      body .controls-dock #controlsPanel.is-open > #alertsVisibilityToggle { grid-column: 2 / span 2 !important; }
-    }
-    @media (max-width: 680px) {
+    body .controls-dock #controlsPanel.is-open > button svg { flex: 0 0 13px !important; width: 13px !important; height: 13px !important; margin: 0 !important; }
+    @media (max-width: 760px) {
       body .controls-dock { width: calc(100vw - 18px) !important; max-width: calc(100vw - 18px) !important; }
-      body .controls-dock #controlsPanel.is-open { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; max-height: min(55dvh, 340px) !important; }
-      body .controls-dock #controlsPanel.is-open > button { font-size: 12px !important; }
-    }
-    @media (max-width: 440px) {
-      body .controls-dock #controlsPanel.is-open { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; padding: 7px !important; }
+      body .controls-dock #controlsPanel.is-open { max-height: min(55dvh, 300px) !important; }
+      body .controls-dock #controlsPanel.is-open > button { flex-basis: calc((100% - 10px) / 3) !important; width: calc((100% - 10px) / 3) !important; height: 30px !important; min-height: 30px !important; max-height: 30px !important; font-size: 11px !important; }
     }
   `;
   document.head.appendChild(compactControlsLayout);
