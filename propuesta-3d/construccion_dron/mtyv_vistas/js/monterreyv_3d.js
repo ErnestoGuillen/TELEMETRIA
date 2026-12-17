@@ -3,16 +3,19 @@
 (function () {
   const canvas = document.getElementById('scene');
   const mvSkyPhoto = /[?&]cielo=foto/i.test(location.search);
-  let mvMotionScale = 1, mvMotionTimer = 0, mvMotionResize = null;
+  let mvMotionScale = 1, mvMotionTimer = 0, mvMotionResize = null, mvStrained = false, mvHalfUntil = 0;
   function mvMotionStart() {
     clearTimeout(mvMotionTimer);
-    if (mvMotionScale !== .68) {
-      mvMotionScale = .68;
+    const target = mvStrained ? .84 : 1;
+    if (mvMotionScale !== target) {
+      mvMotionScale = target;
       if (mvMotionResize) mvMotionResize();
     }
     mvMotionTimer = setTimeout(() => {
-      mvMotionScale = 1;
-      if (mvMotionResize) mvMotionResize();
+      if (mvMotionScale !== 1) {
+        mvMotionScale = 1;
+        if (mvMotionResize) mvMotionResize();
+      }
     }, 260);
   }
   const mvQualityPref = (() => {
@@ -22,7 +25,8 @@
       return null;
     }
   })();
-  const mvUltra = mvQualityPref === 'ultra' || mvQualityPref !== 'std' && (/[?&](calidad=ultra|4k)(&|$|=)/i.test(location.search) || window.screen && window.screen.width * (window.devicePixelRatio || 1) >= 3800);
+  const mvUltra = mvQualityPref === 'ultra' || mvQualityPref !== 'std' && /[?&](calidad=ultra|4k)(&|$|=)/i.test(location.search);
+  const mvQualityFloor = mvUltra ? .55 : .72;
   const mvFrameNative = window.requestAnimationFrame.bind(window);
   let mvInputAt = performance.now(), mvFrameAt = 0, mvPaced = false;
   for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) window.addEventListener(type, () => {
@@ -38,7 +42,7 @@
   function mvNextFrame(callback) {
     mvFrameNative(function mvPace(now) {
       const idle = now - mvInputAt > 4000 && !mvSceneBusy();
-      if (idle && now - mvFrameAt < 30) return mvFrameNative(mvPace);
+      if ((idle || now < mvHalfUntil) && now - mvFrameAt < 30) return mvFrameNative(mvPace);
       mvPaced = idle;
       mvFrameAt = now;
       callback(now);
@@ -165,7 +169,10 @@ float mvContactAO(){
   for(int i=0;i<14;i++){
     vec4 t=uTankAO[i];
     if(t.z<.001) continue;
-    float dd=max(length(vPos.xz-t.xy)-t.z,0.0);
+    vec2 q=vPos.xz-t.xy;
+    float lim=t.z+4.0;
+    if(dot(q,q)>lim*lim) continue;
+    float dd=max(length(q)-t.z,0.0);
     ao*=1.0-.34*exp(-dd*1.45);
   }
   return ao;
@@ -665,7 +672,7 @@ gl_FragColor=vec4(c,outAlpha);
   }
   function terrainTextureCanvas(type) {
     const size = 512;
-    const terrainTextureScale = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 2048 && (typeof navigator.deviceMemory !== 'number' || navigator.deviceMemory >= 4) ? 4 : gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 1024 ? 2 : 1;
+    const terrainTextureScale = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 2048 && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory >= 8 ? 4 : gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 1024 && (typeof navigator.deviceMemory !== 'number' || navigator.deviceMemory >= 4) ? 2 : 1;
     const cv = document.createElement('canvas');
     cv.width = size * terrainTextureScale;
     cv.height = size * terrainTextureScale;
@@ -965,7 +972,8 @@ gl_FragColor=vec4(c,outAlpha);
     const forward = norm(minus(target, eye));
     const right = norm(cross(forward, [0, 1, 0]));
     const up = norm(cross(right, forward));
-    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
     gl.disable(gl.BLEND);
     gl.depthMask(false);
     gl.useProgram(skyProgram);
@@ -5546,15 +5554,14 @@ gl_FragColor=vec4(c,outAlpha);
   let vp = new Float32Array(16), camera = [0, 0, 0], vw = 1, vh = 1, last = performance.now(), elapsed = 0;
   const levelsUniform = new Float32Array(tankSpecs.length);
   const cameraUniform = new Float32Array(3);
-  let dynamicQuality = 1, qualityElapsed = 0, qualityFrames = 0, qualityRecovery = 0, currentMeanFrame = 16.7;
+  let dynamicQuality = 1, qualityElapsed = 0, qualityFrames = 0, qualityRecovery = 0, currentMeanFrame = 16.7, qualityLate = 0, qualityCeil = 1, qualityCeilAt = 0, qualityUpAt = 0, qualityReadyAt = 0, qualityFloorHits = 0;
   function mvResizeUltra() {
     const width = Math.max(1, canvas.clientWidth), height = Math.max(1, canvas.clientHeight);
     const nativeDensity = Math.max(1, window.devicePixelRatio || 1);
     const pixels = width * height;
     const maximumDensity = Math.min(3, Math.sqrt(36e6 / pixels), maximumViewportDimensions[0] / width, maximumViewportDimensions[1] / height, maximumRenderbufferDimension / width, maximumRenderbufferDimension / height);
     const preferred = Math.max(nativeDensity, pixels >= 7e6 ? 1 : pixels >= 3e6 ? 1.25 : 1.5);
-    const baseDensity = Math.min(maximumDensity, nativeDensity);
-    const dpr = Math.max(.6, Math.max(baseDensity * .92, Math.max(baseDensity, Math.min(maximumDensity, preferred * Math.max(.82, dynamicQuality))) * mvMotionScale));
+    const dpr = Math.max(.6, Math.min(maximumDensity, preferred * dynamicQuality * mvMotionScale));
     const w = Math.max(1, Math.round(width * dpr)), h = Math.max(1, Math.round(height * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
@@ -5567,32 +5574,61 @@ gl_FragColor=vec4(c,outAlpha);
   }
   function adaptQuality(frameMs) {
     if (frameMs <= 0 || frameMs > 1e3) return;
+    const clock = performance.now();
+    if (!document.documentElement.classList.contains('mv-scene-ready')) {
+      qualityElapsed = 0;
+      qualityFrames = 0;
+      qualityLate = 0;
+      return;
+    }
+    if (!qualityReadyAt) qualityReadyAt = clock;
+    if (clock - qualityReadyAt < 2500) return;
     qualityElapsed += Math.min(frameMs, 200);
     qualityFrames++;
-    if (qualityElapsed < 1550) return;
+    if (frameMs > 24) qualityLate++;
+    if (qualityElapsed < 1200) return;
     const meanFrame = qualityElapsed / Math.max(1, qualityFrames);
-    currentMeanFrame = currentMeanFrame * .54 + meanFrame * .46;
+    const lateRatio = qualityLate / Math.max(1, qualityFrames);
+    currentMeanFrame = currentMeanFrame * .5 + meanFrame * .5;
+    if (qualityCeil < 1 && clock - qualityCeilAt > 300000) qualityCeil = 1;
     let nextQuality = dynamicQuality;
-    if (meanFrame > 41) {
-      nextQuality = Math.max(.55, dynamicQuality - .17);
+    if (meanFrame > 38) {
+      nextQuality = dynamicQuality - .2;
+    } else if (meanFrame > 26) {
+      nextQuality = dynamicQuality - .12;
+    } else if (meanFrame > 19.5) {
+      nextQuality = dynamicQuality - .07;
+    }
+    if (nextQuality < dynamicQuality) {
+      nextQuality = Math.max(mvQualityFloor, nextQuality);
       qualityRecovery = 0;
-    } else if (meanFrame > 29) {
-      nextQuality = Math.max(.55, dynamicQuality - .105);
-      qualityRecovery = 0;
-    } else if (meanFrame > 23) {
-      nextQuality = Math.max(.55, dynamicQuality - .06);
-      qualityRecovery = 0;
-    } else if (meanFrame < 19.5 && dynamicQuality < 1) {
+      if (clock - qualityUpAt < 12000) {
+        qualityCeil = Math.max(mvQualityFloor, nextQuality);
+        qualityCeilAt = clock;
+      }
+    } else if (meanFrame < 18 && lateRatio < .04 && dynamicQuality < qualityCeil) {
       qualityRecovery++;
-      if (qualityRecovery >= 2) {
-        nextQuality = Math.min(1, dynamicQuality + .06);
+      if (qualityRecovery >= 3) {
+        nextQuality = Math.min(qualityCeil, dynamicQuality + .05);
         qualityRecovery = 0;
+        qualityUpAt = clock;
       }
     } else {
       qualityRecovery = 0;
     }
+    if (nextQuality <= mvQualityFloor + .001 && meanFrame > 30) {
+      qualityFloorHits++;
+      if (qualityFloorHits >= 3 && clock > mvHalfUntil) {
+        mvHalfUntil = clock + 90000;
+        qualityFloorHits = 0;
+      }
+    } else {
+      qualityFloorHits = 0;
+    }
+    mvStrained = nextQuality < .999 || lateRatio > .12;
     qualityElapsed = 0;
     qualityFrames = 0;
+    qualityLate = 0;
     if (Math.abs(nextQuality - dynamicQuality) > .001) {
       dynamicQuality = nextQuality;
       resize();
@@ -5612,9 +5648,7 @@ gl_FragColor=vec4(c,outAlpha);
     const cap = mobile ? memory <= 2 ? 1 : 1.4 : 2.05;
     const maximumPixels = mobile ? 17e5 : memory >= 8 ? 155e5 : 12e6;
     const maximumDensity = Math.min(cap, Math.sqrt(maximumPixels / pixels), maximumViewportDimensions[0] / width, maximumViewportDimensions[1] / height, maximumRenderbufferDimension / width, maximumRenderbufferDimension / height);
-    const preferredDensity = mobile ? nativeDensity : Math.max(nativeDensity, pixels >= 55e5 ? 1 : pixels >= 2e6 ? 1.2 : 1.35);
-    const minimumDensity = Math.min(maximumDensity, mobile ? nativeDensity * .85 : nativeDensity);
-    const dpr = Math.max(.6, Math.max(minimumDensity * .92, Math.min(maximumDensity, Math.max(minimumDensity, preferredDensity * dynamicQuality)) * mvMotionScale));
+    const dpr = Math.max(.6, Math.min(maximumDensity, nativeDensity * dynamicQuality * mvMotionScale));
     const w = Math.max(1, Math.round(width * dpr));
     const h = Math.max(1, Math.round(height * dpr));
     if (canvas.width !== w || canvas.height !== h) {
@@ -5883,7 +5917,6 @@ gl_FragColor=vec4(c,outAlpha);
     gl.disable(gl.CULL_FACE);
     gl.clearColor(.63, .74, .82, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    renderSky(camera, viewTarget, now * .001, vw / vh);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, turfTexture);
     gl.activeTexture(gl.TEXTURE2);
@@ -5914,6 +5947,8 @@ gl_FragColor=vec4(c,outAlpha);
     drawPumps(0);
     bindBuffer(pipeBuffers[0]);
     gl.drawArrays(gl.TRIANGLES, 0, pipeBuffers[0].count);
+    renderSky(camera, viewTarget, now * .001, vw / vh);
+    gl.useProgram(program);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthMask(false);
