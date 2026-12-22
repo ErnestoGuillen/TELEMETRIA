@@ -905,6 +905,7 @@ window.VisorSistemas3D = function (options) {
   for (const id of order) controls.append($(id));
   for (const id of ['spin','mvReplayBuild']) $(id).hidden=true;
   setBar(false);
+  state.alerts=false;
   updateAlerts();
   choose('levels');
   return {sync,draw,receive,showReadings,inspect,refresh(){dirty=true;}};

@@ -4674,13 +4674,7 @@ gl_FragColor=vec4(c,outAlpha);
   const mvAlertFreshness = document.getElementById('mvAlertsFreshness');
   const mvAlertMarkers = document.getElementById('mvAlertMarkers');
   const mvAlertVisibilityControl = document.getElementById('alertsVisibilityToggle');
-  const MV_ALERT_VISIBILITY_STORAGE = 'telemetria_monterrey_v_3d_alertas_visibles';
-  let mvAlertsEnabled = true;
-  try {
-    mvAlertsEnabled = localStorage.getItem(MV_ALERT_VISIBILITY_STORAGE) !== '0';
-  } catch (error) {
-    console.warn('No se pudo leer la preferencia de alertas:', error.message);
-  }
+  let mvAlertsEnabled = false;
   const MV_ALERT_REVIEW_MS = 5 * 60 * 1e3;
   const MV_ALERT_TICKER_OPEN_MS = 3200;
   const MV_ALERT_TICKER_GAP_MS = 2500;
@@ -5063,7 +5057,7 @@ gl_FragColor=vec4(c,outAlpha);
   function mvMarkerRank(marker) {
     return marker.classList.contains('mv-alert-com') ? 0 : marker.classList.contains('mv-alert-obs') ? 1 : 2;
   }
-  function mvSetAlertVisibility(enabled, save = false) {
+  function mvSetAlertVisibility(enabled) {
     mvAlertsEnabled = !!enabled;
     document.documentElement.classList.toggle('mv-alerts-off', !mvAlertsEnabled);
     mvAlertVisibilityControl.classList.toggle('active', mvAlertsEnabled);
@@ -5077,15 +5071,8 @@ gl_FragColor=vec4(c,outAlpha);
     } else {
       mvStartTickerCycle(false);
     }
-    if (save) {
-      try {
-        localStorage.setItem(MV_ALERT_VISIBILITY_STORAGE, mvAlertsEnabled ? '1' : '0');
-      } catch (error) {
-        console.warn('No se pudo guardar la preferencia de alertas:', error.message);
-      }
-    }
   }
-  mvAlertVisibilityControl.addEventListener('click', () => mvSetAlertVisibility(!mvAlertsEnabled, true));
+  mvAlertVisibilityControl.addEventListener('click', () => mvSetAlertVisibility(!mvAlertsEnabled));
   mvAlertToggle.addEventListener('click', () => {
     mvShowDirectory(false);
     mvCloseMenu();
