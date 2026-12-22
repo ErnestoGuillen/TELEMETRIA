@@ -13,7 +13,7 @@
 * {box-sizing:border-box}
 body,html {margin:0;width:100%;height:100%;overflow:hidden;background:#96afc2;color:var(--ink);font:400 clamp(14px,1vw,23px)/1.3 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
 body {user-select:none}
-[hidden],#controlsToggle,.presentation-secondary-table,.mv-alerts-chip {display:none!important}
+[hidden],#controlsToggle,#mvMax,.presentation-secondary-table,.mv-alerts-chip {display:none!important}
 #scene,.vignette,#labels,#mvTags,#mvAlertMarkers {position:fixed;inset:0;width:100%;height:100%;display:block}
 #scene {z-index:0;touch-action:none;cursor:grab}
 #scene.dragging {cursor:grabbing}
