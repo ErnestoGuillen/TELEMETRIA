@@ -2,9 +2,9 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const SYSTEMS = [
-    { id: 'mina', name: 'Sistema Mina', short: 'MINA', route: '/Mina/', url: '/Telemetria/php/china_3d_datos.php', main: { label: 'Acueductos Mina I + II', codes: ['ACUEM001', 'ACUEM002'] } },
+    { id: 'mina', name: 'Sistema Mina', short: 'MINA', route: '/Sistemamina/', url: '/Telemetria/php/china_3d_datos.php', main: { label: 'Acueductos Mina I + II', codes: ['ACUEM001', 'ACUEM002'] } },
     { id: 'ba', name: 'Sistema Buenos Aires', short: 'BUENOS AIRES', route: '/Buenosaires/', url: '/Telemetria/php/buenosaires_3d_datos.php', main: { label: 'Cisterna Santa Catarina', codes: ['BATOTAL'] } },
-    { id: 'santiago', name: 'Sistema Santiago I y II', short: 'SANTIAGO I Y II', route: '/Santiago/', url: '/Telemetria/php/santiago_3d_datos.php', main: { label: 'Acueductos Santiago I + II', codes: ['ACSI0001', 'ACSII002'] } },
+    { id: 'santiago', name: 'Sistema Santiago I y II', short: 'SANTIAGO I Y II', route: '/Sistemasantiago/', url: '/Telemetria/php/santiago_3d_datos.php', main: { label: 'Acueductos Santiago I + II', codes: ['ACSI0001', 'ACSII002'] } },
     { id: 'linares', name: 'Sistema Linares', short: 'LINARES', route: '/Linares/', url: '/Telemetria/php/linares_3d_datos.php', main: { label: 'Salida PB1 Linares', codes: ['LINPB001'] } },
     { id: 'cuchillo', name: 'Sistema Cuchillo I y II', short: 'CUCHILLO I Y II', route: '/Cuchillo/', url: '/Telemetria/php/cuchillo_3d_datos.php', main: { label: 'Salida PB0 China I + II', codes: ['CHIPB000', 'CHIPB200'] } },
     { id: 'mtyv', name: 'Monterrey V', short: 'MONTERREY V', route: '/Mtyv/', url: '/Telemetria/php/monterreyv_3d_datos.php', tanks: true, main: { label: 'Salida Monterrey V', codes: [] } },

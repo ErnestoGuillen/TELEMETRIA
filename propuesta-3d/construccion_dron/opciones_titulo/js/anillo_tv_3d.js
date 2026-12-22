@@ -4171,9 +4171,9 @@ void main(){
       mtyv: '/Mtyv/',
       linares: '/Linares/',
       cuchillo: '/Cuchillo/',
-      santiago: '/Santiago/',
+      santiago: '/Sistemasantiago/',
       buenosaires: '/Buenosaires/',
-      china: '/Mina/'
+      china: '/Sistemamina/'
     };
     if (!routes[id]) return;
     const destino = new URL(routes[id], location.origin);
