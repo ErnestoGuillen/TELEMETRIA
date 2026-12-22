@@ -673,7 +673,7 @@ float br=c*(.03+.11*smoothstep(.35,.8,g));br*=mix(1.,.55,noche);float so=(a*b)*.
     f.querySelector('h2').textContent = s.name;
     f.querySelector('p').textContent = TIPO[s.type] + ' · ' + s.z.name;
     for (const [a, b] of d) { const t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; f.querySelector('dl').append(t, v); }
-    f.querySelector('.abrir').textContent = 'Abrir ' + s.z.name + ' en 3D';
+    f.querySelector('.abrir').textContent = 'Abrir';
     f.querySelector('.abrir').onclick = () => location.assign(s.z.route);
     f.querySelector('.cerrar').onclick = cerrarFicha;
     f.hidden = false;
@@ -710,7 +710,7 @@ float br=c*(.03+.11*smoothstep(.35,.8,g));br*=mix(1.,.55,noche);float so=(a*b)*.
   function enfocar(id) { foco = id; contenido(); dibujar(); acomodar(); resumen(); }
   const filas = zonas.map(z => {
     const r = document.createElement('div');
-    r.className = 'renglon'; r.innerHTML = '<button class="ver" type="button"><b></b><strong></strong><small></small></button><button class="ir" type="button">Abrir 3D</button>';
+    r.className = 'renglon'; r.innerHTML = '<button class="ver" type="button"><b></b><strong></strong><small></small></button><button class="ir" type="button">Abrir</button>';
     r.querySelector('b').textContent = z.name;
     r.querySelector('.ver').title = 'Resaltar en el mapa';
     r.querySelector('.ver').onclick = () => { enfocar(foco === z.id ? null : z.id); };
