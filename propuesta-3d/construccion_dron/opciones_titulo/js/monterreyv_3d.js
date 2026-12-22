@@ -767,6 +767,29 @@ gl_FragColor=vec4(c,outAlpha);
     return cv;
   }
   const terrainAnisotropy = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic') || gl.getExtension('MOZ_EXT_texture_filter_anisotropic');
+  function mvSeamlessCanvas(source) {
+    const size = source.width, half = size / 2, feather = .14;
+    for (const vertical of [false, true]) {
+      const layer = document.createElement('canvas');
+      layer.width = layer.height = size;
+      const pen = layer.getContext('2d');
+      for (const offset of [-half, half]) pen.drawImage(source, vertical ? 0 : offset, vertical ? offset : 0);
+      const mask = pen.createLinearGradient(0, 0, vertical ? 0 : size, vertical ? size : 0);
+      mask.addColorStop(0, '#000');
+      mask.addColorStop(.02, '#000');
+      mask.addColorStop(feather, 'rgba(0,0,0,0)');
+      mask.addColorStop(1 - feather, 'rgba(0,0,0,0)');
+      mask.addColorStop(.98, '#000');
+      mask.addColorStop(1, '#000');
+      pen.globalCompositeOperation = 'destination-in';
+      pen.fillStyle = mask;
+      pen.fillRect(0, 0, size, size);
+      const target = source.getContext('2d');
+      target.setTransform(1, 0, 0, 1, 0, 0);
+      target.drawImage(layer, 0, 0);
+    }
+    return source;
+  }
   function makeTerrainTexture(canvas, unit) {
     const tex = gl.createTexture();
     gl.activeTexture(unit);
@@ -781,8 +804,8 @@ gl_FragColor=vec4(c,outAlpha);
     gl.generateMipmap(gl.TEXTURE_2D);
     return tex;
   }
-  const turfTexture = makeTerrainTexture(terrainTextureCanvas('turf'), gl.TEXTURE1);
-  const forestTexture = makeTerrainTexture(terrainTextureCanvas('forest'), gl.TEXTURE2);
+  const turfTexture = makeTerrainTexture(mvSeamlessCanvas(terrainTextureCanvas('turf')), gl.TEXTURE1);
+  const forestTexture = makeTerrainTexture(mvSeamlessCanvas(terrainTextureCanvas('forest')), gl.TEXTURE2);
   gl.useProgram(program);
   gl.uniform1i(loc.turf, 1);
   gl.uniform1i(loc.forest, 2);
@@ -1566,15 +1589,6 @@ gl_FragColor=vec4(c,outAlpha);
   }
   const grassBorder = [];
   const PLAY_HALF_W = 35.2, PLAY_HALF_D = 18.8;
-  const siteRoadSegments = [[-33.1, -13.8, 33.1, -13.8, 1.35], [-33.1, 16.6, 33.1, 16.6, 1.35], [-33.1, -13.8, -33.1, 16.6, 1.35], [33.1, -13.8, 33.1, 16.6, 1.35]];
-  function distanceToSiteSegment(x, z, segment) {
-    const vx = segment[2] - segment[0], vz = segment[3] - segment[1];
-    const t = Math.max(0, Math.min(1, ((x - segment[0]) * vx + (z - segment[1]) * vz) / Math.max(1e-4, vx * vx + vz * vz)));
-    return Math.hypot(x - segment[0] - vx * t, z - segment[1] - vz * t);
-  }
-  function onSiteRoad(x, z, margin = 0) {
-    return siteRoadSegments.some(segment => distanceToSiteSegment(x, z, segment) < segment[4] * .5 + margin);
-  }
   let grassSeed = 193710;
   function grassRand() {
     grassSeed = Math.imul(grassSeed, 1664525) + 1013904223 >>> 0;
@@ -1584,7 +1598,6 @@ gl_FragColor=vec4(c,outAlpha);
   for (let i = 0; i < 9800; i++) {
     const x = -PLAY_HALF_W + grassRand() * (PLAY_HALF_W * 2);
     const z = -PLAY_HALF_D + grassRand() * (PLAY_HALF_D * 2);
-    if (onSiteRoad(x, z, .16)) continue;
     const a = grassRand() * Math.PI * 2;
     const h = .034 + grassRand() * .08;
     const w = .022 + grassRand() * .032;
@@ -1805,52 +1818,6 @@ gl_FragColor=vec4(c,outAlpha);
   tankDiagram(943, 749, 'RECTANGULAR', .56, 1.21);
   tankDiagram(1086, 692, 'CIRCULAR', .74, 1.19);
   tankDiagram(1198, 845, 'SANTA ROSA 2', .49, 1.21);
-  function siteRoad(segment) {
-    const [x1, z1, x2, z2, width] = segment;
-    const horizontal = Math.abs(x2 - x1) >= Math.abs(z2 - z1);
-    const length = Math.hypot(x2 - x1, z2 - z1);
-    const centerX = (x1 + x2) * .5, centerZ = (z1 + z2) * .5;
-    mvTag = [.35, 0, 4, 1 / 58];
-    box(centerX, -.031, centerZ, horizontal ? length + width : width, .092, horizontal ? width : length + width, '#626d68');
-    box(centerX, .018, centerZ, horizontal ? length + width : width - .14, .018, horizontal ? width - .14 : length + width, '#394950');
-    const edge = width * .5 - .035;
-    for (let k = -length * .5 + 2; k < length * .5 - 1; k += 3.4) {
-      box(centerX + (horizontal ? k : 0), .031, centerZ + (horizontal ? 0 : k), horizontal ? 1.12 : .048, .007, horizontal ? .048 : 1.12, '#aeb8ae', 0, .13);
-    }
-    for (const sign of [-1, 1]) {
-      box(centerX + (horizontal ? 0 : sign * edge), .037, centerZ + (horizontal ? sign * edge : 0), horizontal ? length : .055, .026, horizontal ? .055 : length, '#abb5ae');
-    }
-  }
-  function siteGlow(x, z, radius, alpha) {
-    const center = [x, .046, z];
-    const normal = [0, 1, 0];
-    const steps = 12;
-    for (let i = 0; i < steps; i++) {
-      const a = i / steps * Math.PI * 2, b = (i + 1) / steps * Math.PI * 2;
-      tri(2, center, normal, [x + Math.cos(a) * radius, center[1], z + Math.sin(a) * radius], normal, [x + Math.cos(b) * radius, center[1], z + Math.sin(b) * radius], normal, '#ffe0a0', .34, 0, 12, alpha);
-    }
-  }
-  function siteLamp(x, z) {
-    for (const p of tankLabels) {
-      if (Math.hypot(x - p.x, z - p.z) < p.radius + 2.1) return;
-    }
-    for (const group of pumpGroups) {
-      if (group.coords.some(position => Math.hypot(x - position[0], z - position[1]) < 1.15)) return;
-    }
-    mvTag = [.75 + (x + 34) / 68 * 1.1, 0, 1, 0];
-    box(x, .01, z, .38, .06, .38, '#9ca59d');
-    cylinder(x, .105, z, .11, .16, '#243b40', {
-      seg: 9
-    });
-    cylinder(x, .565, z, .047, .83, '#3d5357', {
-      seg: 9
-    });
-    box(x, 1.005, z, .19, .06, .19, '#35484b');
-    box(x, 1.102, z, .235, .155, .235, '#ffe4a2', 0, 1.45);
-    box(x, 1.19, z, .28, .05, .28, '#263b43');
-    box(x, 1.098, z, .34, .23, .34, '#fff3c4', 1, .78, .17);
-    for (let k = 1; k <= 9; k++) siteGlow(x, z, .22 * k, .023 * (1 - k / 10));
-  }
   function siteTankFloorLights(p) {
     const offset = p.radius * 1.07;
     mvTag = [mvTankDelay[tankLabels.indexOf(p)] + .55, 0, 1, 0];
@@ -1868,15 +1835,6 @@ gl_FragColor=vec4(c,outAlpha);
     }
   }
   function buildSiteEnvironment() {
-    for (const segment of siteRoadSegments) siteRoad(segment);
-    for (let x = -28; x <= 29; x += 7.9) {
-      siteLamp(x, -12.56);
-      siteLamp(x, 15.36);
-    }
-    for (let z = -8.5; z <= 12.5; z += 7) {
-      siteLamp(-31.95, z);
-      siteLamp(31.95, z);
-    }
     for (const p of tankLabels) siteTankFloorLights(p);
     mvTag = [-10, 0, 0, 0];
   }
