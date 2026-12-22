@@ -4168,12 +4168,12 @@ void main(){
   }
   function selectSystemZone(id) {
     const routes = {
-      mtyv: '/MTYV3D',
-      linares: '/Telemetria/Php/linares_3d.php',
-      cuchillo: '/CUCHILLO3D',
-      santiago: '/SANTIAGO3D',
-      buenosaires: '/BUENOSAIRES3D',
-      china: '/CHINA3D'
+      mtyv: '/Mtyv/',
+      linares: '/Linares/',
+      cuchillo: '/Cuchillo/',
+      santiago: '/Santiago/',
+      buenosaires: '/Buenosaires/',
+      china: '/Mina/'
     };
     if (!routes[id]) return;
     const destino = new URL(routes[id], location.origin);

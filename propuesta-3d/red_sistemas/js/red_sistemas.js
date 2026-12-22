@@ -2,13 +2,13 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const SYSTEMS = [
-    { id: 'mina', name: 'Sistema Mina', short: 'MINA', route: '/CHINA3D', url: '/Telemetria/php/china_3d_datos.php', main: { label: 'Acueductos Mina I + II', codes: ['ACUEM001', 'ACUEM002'] } },
-    { id: 'ba', name: 'Sistema Buenos Aires', short: 'BUENOS AIRES', route: '/BUENOSAIRES3D', url: '/Telemetria/php/buenosaires_3d_datos.php', main: { label: 'Cisterna Santa Catarina', codes: ['BATOTAL'] } },
-    { id: 'santiago', name: 'Sistema Santiago I y II', short: 'SANTIAGO I Y II', route: '/SANTIAGO3D', url: '/Telemetria/php/santiago_3d_datos.php', main: { label: 'Acueductos Santiago I + II', codes: ['ACSI0001', 'ACSII002'] } },
-    { id: 'linares', name: 'Sistema Linares', short: 'LINARES', route: '/LINARES3D', url: '/Telemetria/php/linares_3d_datos.php', main: { label: 'Salida PB1 Linares', codes: ['LINPB001'] } },
-    { id: 'cuchillo', name: 'Sistema Cuchillo I y II', short: 'CUCHILLO I Y II', route: '/CUCHILLO3D', url: '/Telemetria/php/cuchillo_3d_datos.php', main: { label: 'Salida PB0 China I + II', codes: ['CHIPB000', 'CHIPB200'] } },
-    { id: 'mtyv', name: 'Monterrey V', short: 'MONTERREY V', route: '/MTYV3D', url: '/Telemetria/php/monterreyv_3d_datos.php', tanks: true, main: { label: 'Salida Monterrey V', codes: [] } },
-    { id: 'anillo', name: 'Anillo de Transferencia', short: 'ANILLO TV', route: '/ANILLOTV3D', url: '/Telemetria/php/anillo_tv_3d_datos.php', tanks: true, main: { label: 'Llenado promedio de tanques', codes: [] } }
+    { id: 'mina', name: 'Sistema Mina', short: 'MINA', route: '/Mina/', url: '/Telemetria/php/china_3d_datos.php', main: { label: 'Acueductos Mina I + II', codes: ['ACUEM001', 'ACUEM002'] } },
+    { id: 'ba', name: 'Sistema Buenos Aires', short: 'BUENOS AIRES', route: '/Buenosaires/', url: '/Telemetria/php/buenosaires_3d_datos.php', main: { label: 'Cisterna Santa Catarina', codes: ['BATOTAL'] } },
+    { id: 'santiago', name: 'Sistema Santiago I y II', short: 'SANTIAGO I Y II', route: '/Santiago/', url: '/Telemetria/php/santiago_3d_datos.php', main: { label: 'Acueductos Santiago I + II', codes: ['ACSI0001', 'ACSII002'] } },
+    { id: 'linares', name: 'Sistema Linares', short: 'LINARES', route: '/Linares/', url: '/Telemetria/php/linares_3d_datos.php', main: { label: 'Salida PB1 Linares', codes: ['LINPB001'] } },
+    { id: 'cuchillo', name: 'Sistema Cuchillo I y II', short: 'CUCHILLO I Y II', route: '/Cuchillo/', url: '/Telemetria/php/cuchillo_3d_datos.php', main: { label: 'Salida PB0 China I + II', codes: ['CHIPB000', 'CHIPB200'] } },
+    { id: 'mtyv', name: 'Monterrey V', short: 'MONTERREY V', route: '/Mtyv/', url: '/Telemetria/php/monterreyv_3d_datos.php', tanks: true, main: { label: 'Salida Monterrey V', codes: [] } },
+    { id: 'anillo', name: 'Anillo de Transferencia', short: 'ANILLO TV', route: '/Anillotv/', url: '/Telemetria/php/anillo_tv_3d_datos.php', tanks: true, main: { label: 'Llenado promedio de tanques', codes: [] } }
   ];
   const TIPOS = ['well', 'facility', 'meter', 'reservoir', 'tank', 'pump', 'mtank', 'skid'];
   const ESTACIONES = [
@@ -693,7 +693,7 @@ float br=c*(.03+.11*smoothstep(.35,.8,g));br*=mix(1.,.55,noche);float so=(a*b)*.
     interruptor('agua', 'Agua en vivo', 'gota', () => { if (!ver.agua) Agua.limpiar(); }), interruptor('nombres', 'Nombres', 'texto', tarjetasDeNuevo),
     interruptor('niveles', 'Niveles', 'nivel', tarjetasDeNuevo), interruptor('flujos', 'Flujos', 'flujo', tarjetasDeNuevo), interruptor('pozos', 'Pozos', 'pozo', tarjetasDeNuevo),
     interruptor('resumen', 'Resumen', 'tabla', () => { $('resumen').hidden = !ver.resumen; acomodar(); }), interruptor('alertas', 'Alertas', 'campana', () => { avisos(); acomodar(); }),
-    {texto: 'Regresar Anillo TV', i: 'atras', f: () => location.assign('/ANILLOTV3D')}
+    {texto: 'Regresar Anillo TV', i: 'atras', f: () => location.assign('/Anillotv/')}
   ];
   const botones = LISTA.map(o => {
     const b = document.createElement('button');
