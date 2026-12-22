@@ -9,17 +9,19 @@
   const mvWallWide = () => mvWall && innerWidth >= 1001 && innerHeight >= 560;
   if (mvWall) document.documentElement.dataset.wallGrid = String(mvWallGrid);
   const mvSkyPhoto = /[?&]cielo=foto/i.test(location.search);
-  let mvMotionScale = 1, mvMotionTimer = 0, mvMotionResize = null;
+  let mvMotionScale = 1, mvMotionTimer = 0, mvMotionResize = null, mvStrained = false, mvHalfUntil = 0;
   function mvMotionStart() {
     clearTimeout(mvMotionTimer);
-    const avance = mvUltra ? (currentMeanFrame > 27 ? .86 : 1) : .8;
-    if (mvMotionScale !== avance) {
-      mvMotionScale = avance;
+    const target = mvStrained ? .84 : 1;
+    if (mvMotionScale !== target) {
+      mvMotionScale = target;
       if (mvMotionResize) mvMotionResize();
     }
     mvMotionTimer = setTimeout(() => {
-      mvMotionScale = 1;
-      if (mvMotionResize) mvMotionResize();
+      if (mvMotionScale !== 1) {
+        mvMotionScale = 1;
+        if (mvMotionResize) mvMotionResize();
+      }
     }, 260);
   }
   const mvQualityPref = (() => {
@@ -32,6 +34,7 @@
   const mvOpt = new URLSearchParams(location.search);
   const mvScreen4K = Math.max(screen.width, innerWidth) * (devicePixelRatio || 1) >= 3800;
   const mvUltra = mvOpt.get('calidad') === 'ultra' || mvOpt.has('4k') || (mvOpt.get('calidad') !== 'std' && (mvQualityPref === 'ultra' || !mvQualityPref && mvScreen4K));
+  const mvQualityFloor = mvUltra ? .55 : .72;
   const mvFrameNative = window.requestAnimationFrame.bind(window);
   let mvInputAt = performance.now(), mvFrameAt = 0, mvPaced = false;
   for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) window.addEventListener(type, () => {
@@ -47,7 +50,7 @@
   function mvNextFrame(callback) {
     mvFrameNative(function mvPace(now) {
       const idle = now - mvInputAt > 4000 && (mvWall || !mvSceneBusy());
-      if (idle && now - mvFrameAt < 30) return mvFrameNative(mvPace);
+      if ((idle || now < mvHalfUntil) && now - mvFrameAt < 30) return mvFrameNative(mvPace);
       mvPaced = idle;
       mvFrameAt = now;
       callback(now);
@@ -1150,7 +1153,8 @@ void main(){
     const forward = norm(minus(target, eye));
     const right = norm(cross(forward, [0, 1, 0]));
     const up = norm(cross(right, forward));
-    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
     gl.disable(gl.BLEND);
     gl.depthMask(false);
     gl.useProgram(skyProgram);
@@ -5741,6 +5745,8 @@ void main(){
       mvLayer = 'custom';
       e.currentTarget.setAttribute('aria-pressed', String(e.currentTarget.classList.contains('active')));
       mvTagRevision++;
+      const encendida = e.currentTarget.classList.contains('active');
+      if (encendida && !mvSceneBusy() && !freeNavigationActive && !mvVistaArriba()) mvRegresarArriba();
     });
   }
   mvViews.forEach(button => button.addEventListener('click', () => {
@@ -6011,10 +6017,91 @@ void main(){
       leader.style.transform='translate('+x+'px,'+y+'px) rotate('+Math.atan2(ay-y,ax-x)+'rad)';
     }
   }
+  const mvPuntosGuia = [[-30, 0, -17], [30, 0, -17], [-30, 0, 17], [30, 0, 17], [0, 0, 0]];
+  const mvSeguimiento = { previa: null, instante: 0, movida: 0, quieta: false, presionado: false, colocada: null, medidas: null, vista: null, visible: null };
+  canvas.addEventListener('pointerdown', () => {
+    mvSeguimiento.presionado = true;
+  });
+  for (const type of ['pointerup', 'pointercancel', 'blur']) window.addEventListener(type, () => {
+    mvSeguimiento.presionado = false;
+  }, true);
+  let mvAgarre = null;
+  mvTags.addEventListener('wheel', e => {
+    e.preventDefault();
+    canvas.dispatchEvent(new WheelEvent('wheel', e));
+  }, { passive: false });
+  mvTags.addEventListener('pointerdown', e => {
+    mvAgarre = e;
+  });
+  mvTags.addEventListener('pointermove', e => {
+    if (!mvAgarre || !e.buttons || e.pointerId !== mvAgarre.pointerId || Math.hypot(e.clientX - mvAgarre.clientX, e.clientY - mvAgarre.clientY) < 6) return;
+    const inicio = mvAgarre;
+    mvAgarre = null;
+    canvas.dispatchEvent(new PointerEvent('pointerdown', inicio));
+  });
+  for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, () => {
+    mvAgarre = null;
+  }, true);
+  function mvCorrimiento(a, b, w, h) {
+    let mayor = 0;
+    for (const [x, y, z] of mvPuntosGuia) {
+      const pa = a[3] * x + a[7] * y + a[11] * z + a[15], pb = b[3] * x + b[7] * y + b[11] * z + b[15];
+      if (pa < 1 && pb < 1) continue;
+      if (pa < 1 || pb < 1) return Infinity;
+      const dx = (a[0] * x + a[4] * y + a[8] * z + a[12]) / pa - (b[0] * x + b[4] * y + b[8] * z + b[12]) / pb;
+      const dy = (a[1] * x + a[5] * y + a[9] * z + a[13]) / pa - (b[1] * x + b[5] * y + b[9] * z + b[13]) / pb;
+      mayor = Math.max(mayor, Math.hypot(dx * w * .5, dy * h * .5));
+    }
+    return mayor;
+  }
+  function mvCamaraQuieta(matriz, w, h) {
+    const s = mvSeguimiento, ahora = performance.now();
+    const lapso = Math.max(1, ahora - s.instante) / 1e3;
+    if (!s.previa || mvCorrimiento(s.previa, matriz, w, h) / lapso > 1.5 || s.presionado && !s.quieta) s.movida = ahora;
+    s.previa = Float32Array.from(matriz);
+    s.instante = ahora;
+    s.quieta = ahora - s.movida > 170;
+    return s.quieta;
+  }
+  function mvAnotarMedidas(lista) {
+    mvSeguimiento.medidas = lista.map(([activa, nodo]) => [!!activa, nodo.offsetWidth, nodo.offsetHeight]);
+  }
+  function mvMismoAcomodo(lista) {
+    const antes = mvSeguimiento.medidas;
+    return !!antes && antes.length === lista.length && lista.every(([activa, nodo], i) => {
+      const [era, w, h] = antes[i];
+      return era === !!activa && (!activa || nodo.hidden || Math.abs(nodo.offsetWidth - w) <= Math.max(6, w * .14) && Math.abs(nodo.offsetHeight - h) <= 3);
+    });
+  }
+  function mvMostrarTarjetas(visible) {
+    if (mvSeguimiento.visible === visible) return;
+    mvSeguimiento.visible = visible;
+    mvTags.classList.toggle('mv-oculta', !visible);
+    mvTags.inert = !visible;
+  }
+  function mvCercaDe(yaw, pitch) {
+    const giro = Math.atan2(Math.sin(state.yaw - yaw), Math.cos(state.yaw - yaw));
+    return state.pitch <= pitch + .06 && Math.abs(giro) < .12;
+  }
+  function mvVistaCasa() {
+    return [initial.yaw, initial.pitch];
+  }
+  function mvVistaArriba() {
+    return isTopViewMode() || mvCercaDe(...mvVistaCasa());
+  }
+  function mvRegresarArriba() {
+    topViewSelected = false;
+    manualCameraDistance = null;
+    [state.yaw, state.pitch] = mvVistaCasa();
+    state.zoom = initial.zoom;
+    state.target = [...fitPose(state.yaw, state.pitch).target];
+    state.userPanned = false;
+    mvCam.hold = performance.now() + 2100;
+  }
   function mvUpdateOverlay(desiredEye) {
-    const active = presentation.active;
+    const active = presentation.active, quieta = mvCamaraQuieta(vp, vw, vh);
     const auto = guidedTour.active || aroundOrbit.active || freeNavigationActive || isTopViewMode();
-    mvSurface = !active && (!auto || isTopViewMode()) && state.pitch < 1.12 && state.dist >= 16 && (!mvIntro.on || mvBuildNow >= 4.6);
+    mvSurface = !active && (!auto || isTopViewMode()) && (!mvIntro.on || mvBuildNow >= 4.6);
     const key = [mvLayer, active, auto, isTopViewMode(), mvSurface, mvIntro.on, mvAlertsEnabled, mvTagRevision, vw, vh].join('|');
     if (key !== mvBoardState) {
       mvBoardState = key;
@@ -6028,23 +6115,18 @@ void main(){
       if (!mvDirectory.hidden) mvUpdateDirectory();
       mvTagKey = '';
     }
-    if (!mvSurface) return;
-    const travel = Math.hypot(...minus(camera, desiredEye));
-    const tagBlend = 1 - smoothTerrain(1.2, 5.0, travel);
-    mvTags.hidden = tagBlend <= 0;
-    if (tagBlend <= 0) {
-      mvTags.style.opacity = '0';
-      mvTags.inert = true;
-      return;
-    }
-    mvTags.inert = false;
-    const pose = [vw,vh, ...vp].map(v => v.toFixed(5)).join('|');
-    if (pose !== mvTagKey) {
-      mvTagKey = pose;
+    const llegando = Math.hypot(...minus(camera, desiredEye)) > .5;
+    if (!mvSurface || !quieta || llegando || mvLabelFade < 1 || !mvVistaArriba()) return mvMostrarTarjetas(false);
+    const pose = vw + '|' + vh;
+    const lista = () => mvCardPool.map(c => [c.active, c.node]);
+    if (pose !== mvSeguimiento.vista || mvCorrimiento(mvSeguimiento.colocada, vp, vw, vh) > 3 || !mvTagKey && !mvMismoAcomodo(lista())) {
       mvPlaceCards();
+      mvSeguimiento.colocada = Float32Array.from(vp);
+      mvSeguimiento.vista = pose;
+      mvAnotarMedidas(lista());
     }
-    const opacity = String(mvLabelFade * tagBlend);
-    if (mvTags.style.opacity !== opacity) mvTags.style.opacity = opacity;
+    mvTagKey = pose;
+    mvMostrarTarjetas(true);
   }
 
   reloadRealData();
@@ -6053,7 +6135,7 @@ void main(){
   let vp = new Float32Array(16), camera = [0, 0, 0], vw = 1, vh = 1, last = performance.now(), elapsed = 0;
   const levelsUniform = new Float32Array(tankSpecs.length);
   const cameraUniform = new Float32Array(3);
-  let dynamicQuality = 1, qualityElapsed = 0, qualityFrames = 0, qualityRecovery = 0, currentMeanFrame = 16.7;
+  let dynamicQuality = 1, qualityElapsed = 0, qualityFrames = 0, qualityRecovery = 0, currentMeanFrame = 16.7, qualityLate = 0, qualityCeil = 1, qualityCeilAt = 0, qualityUpAt = 0, qualityReadyAt = 0, qualityFloorHits = 0;
   let mvResolucionFija=false;
   function mvDetalleQuieto() {
     return !mvSceneBusy() || (presentation.active && presentation.paused);
@@ -6078,32 +6160,61 @@ void main(){
   }
   function adaptQuality(frameMs) {
     if (frameMs <= 0 || frameMs > 1e3) return;
+    const clock = performance.now();
+    if (!document.documentElement.classList.contains('mv-scene-ready')) {
+      qualityElapsed = 0;
+      qualityFrames = 0;
+      qualityLate = 0;
+      return;
+    }
+    if (!qualityReadyAt) qualityReadyAt = clock;
+    if (clock - qualityReadyAt < 2500) return;
     qualityElapsed += Math.min(frameMs, 200);
     qualityFrames++;
-    if (qualityElapsed < 1450) return;
+    if (frameMs > 24) qualityLate++;
+    if (qualityElapsed < 1200) return;
     const meanFrame = qualityElapsed / Math.max(1, qualityFrames);
-    currentMeanFrame = currentMeanFrame * .54 + meanFrame * .46;
+    const lateRatio = qualityLate / Math.max(1, qualityFrames);
+    currentMeanFrame = currentMeanFrame * .5 + meanFrame * .5;
+    if (qualityCeil < 1 && clock - qualityCeilAt > 300000) qualityCeil = 1;
     let nextQuality = dynamicQuality;
-    if (meanFrame > 41) {
-      nextQuality = Math.max(.52, dynamicQuality - .18);
+    if (meanFrame > 38) {
+      nextQuality = dynamicQuality - .2;
+    } else if (meanFrame > 26) {
+      nextQuality = dynamicQuality - .12;
+    } else if (meanFrame > 19.5) {
+      nextQuality = dynamicQuality - .07;
+    }
+    if (nextQuality < dynamicQuality) {
+      nextQuality = Math.max(mvQualityFloor, nextQuality);
       qualityRecovery = 0;
-    } else if (meanFrame > 29) {
-      nextQuality = Math.max(.52, dynamicQuality - .11);
-      qualityRecovery = 0;
-    } else if (meanFrame > 23) {
-      nextQuality = Math.max(.52, dynamicQuality - .065);
-      qualityRecovery = 0;
-    } else if (meanFrame < 19.5 && dynamicQuality < 1) {
+      if (clock - qualityUpAt < 12000) {
+        qualityCeil = Math.max(mvQualityFloor, nextQuality);
+        qualityCeilAt = clock;
+      }
+    } else if (meanFrame < 18 && lateRatio < .04 && dynamicQuality < qualityCeil) {
       qualityRecovery++;
-      if (qualityRecovery >= 2) {
-        nextQuality = Math.min(1, dynamicQuality + .06);
+      if (qualityRecovery >= 3) {
+        nextQuality = Math.min(qualityCeil, dynamicQuality + .05);
         qualityRecovery = 0;
+        qualityUpAt = clock;
       }
     } else {
       qualityRecovery = 0;
     }
+    if (nextQuality <= mvQualityFloor + .001 && meanFrame > 30) {
+      qualityFloorHits++;
+      if (qualityFloorHits >= 3 && clock > mvHalfUntil) {
+        mvHalfUntil = clock + 90000;
+        qualityFloorHits = 0;
+      }
+    } else {
+      qualityFloorHits = 0;
+    }
+    mvStrained = nextQuality < .999 || lateRatio > .12;
     qualityElapsed = 0;
     qualityFrames = 0;
+    qualityLate = 0;
     if (Math.abs(nextQuality - dynamicQuality) > .001) {
       dynamicQuality = nextQuality;
       resize();
@@ -6394,7 +6505,6 @@ void main(){
     gl.disable(gl.CULL_FACE);
     gl.clearColor(.63, .74, .82, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    renderSky(camera, viewTarget, now * .001, vw / vh);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, turfTexture);
     gl.activeTexture(gl.TEXTURE2);
@@ -6426,6 +6536,8 @@ void main(){
     drawPumps(0);
     bindBuffer(pipeBuffers[0]);
     gl.drawArrays(gl.TRIANGLES, 0, pipeBuffers[0].count);
+    renderSky(camera, viewTarget, now * .001, vw / vh);
+    gl.useProgram(program);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthMask(false);

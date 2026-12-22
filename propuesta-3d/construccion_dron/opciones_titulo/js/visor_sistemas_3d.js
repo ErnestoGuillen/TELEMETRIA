@@ -374,7 +374,7 @@ window.VisorSistemas3D = function (options) {
       else t.hidden=true;
     }
   }
-  function position(mat,w,h) {
+  function position(mat,w,h,arriba) {
     const compact = w <= 700 || h <= 474, scale = Math.min(1.95,Math.max(compact ? .76 : .82,Math.min(w/1540,h/856)));
     const top = $('mvHeader').getBoundingClientRect().bottom + 7, bottom = nav.getBoundingClientRect().top - 8;
     const occupied = [], bodies = [], visible = [], margin = (state.flowNames ? 4.9 : 6.7) * scale;
@@ -386,7 +386,7 @@ window.VisorSistemas3D = function (options) {
       const {anchor,tag,leader} = row;
       const pos = project(anchor,mat,w,h);
       leader.hidden = true;
-      tag.hidden = !row.enabled || !pos || pos[0]<0 || pos[0]>w || pos[1]<top-20 || pos[1]>bottom+20 || trasRelieve(anchor);
+      tag.hidden = !arriba || !row.enabled || !pos || pos[0]<0 || pos[0]>w || pos[1]<top-20 || pos[1]>bottom+20 || trasRelieve(anchor);
       if (tag.hidden) continue;
       const [x,y] = pos;
       const radius = Math.max(scale*4,Math.min(scale*46,(row.n[2] === 'well' ? 1.2 : 3.65)*h/pos[2]));
@@ -594,25 +594,102 @@ window.VisorSistemas3D = function (options) {
       leader.style.transform='translate('+x+'px,'+y+'px) rotate('+Math.atan2(ay-y,ax-x)+'rad)';
     }
   }
+  const mvPuntosGuia = [[-30, 0, -17], [30, 0, -17], [-30, 0, 17], [30, 0, 17], [0, 0, 0]];
+  const mvSeguimiento = { previa: null, instante: 0, movida: 0, quieta: false, presionado: false, colocada: null, medidas: null, vista: null, visible: null };
+  $('scene').addEventListener('pointerdown', () => {
+    mvSeguimiento.presionado = true;
+  });
+  for (const type of ['pointerup', 'pointercancel', 'blur']) window.addEventListener(type, () => {
+    mvSeguimiento.presionado = false;
+  }, true);
+  let mvAgarre = null;
+  tags.addEventListener('wheel', e => {
+    e.preventDefault();
+    $('scene').dispatchEvent(new WheelEvent('wheel', e));
+  }, { passive: false });
+  tags.addEventListener('pointerdown', e => {
+    mvAgarre = e;
+  });
+  tags.addEventListener('pointermove', e => {
+    if (!mvAgarre || !e.buttons || e.pointerId !== mvAgarre.pointerId || Math.hypot(e.clientX - mvAgarre.clientX, e.clientY - mvAgarre.clientY) < 6) return;
+    const inicio = mvAgarre;
+    mvAgarre = null;
+    $('scene').dispatchEvent(new PointerEvent('pointerdown', inicio));
+  });
+  for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, () => {
+    mvAgarre = null;
+  }, true);
+  function mvCorrimiento(a, b, w, h) {
+    let mayor = 0;
+    for (const [x, y, z] of mvPuntosGuia) {
+      const pa = a[3] * x + a[7] * y + a[11] * z + a[15], pb = b[3] * x + b[7] * y + b[11] * z + b[15];
+      if (pa < 1 && pb < 1) continue;
+      if (pa < 1 || pb < 1) return Infinity;
+      const dx = (a[0] * x + a[4] * y + a[8] * z + a[12]) / pa - (b[0] * x + b[4] * y + b[8] * z + b[12]) / pb;
+      const dy = (a[1] * x + a[5] * y + a[9] * z + a[13]) / pa - (b[1] * x + b[5] * y + b[9] * z + b[13]) / pb;
+      mayor = Math.max(mayor, Math.hypot(dx * w * .5, dy * h * .5));
+    }
+    return mayor;
+  }
+  function mvCamaraQuieta(matriz, w, h) {
+    const s = mvSeguimiento, ahora = performance.now();
+    const lapso = Math.max(1, ahora - s.instante) / 1e3;
+    if (!s.previa || mvCorrimiento(s.previa, matriz, w, h) / lapso > 1.5 || s.presionado && !s.quieta) s.movida = ahora;
+    s.previa = Float32Array.from(matriz);
+    s.instante = ahora;
+    s.quieta = ahora - s.movida > 170;
+    return s.quieta;
+  }
+  function mvAnotarMedidas(lista) {
+    mvSeguimiento.medidas = lista.map(([activa, nodo]) => [!!activa, nodo.offsetWidth, nodo.offsetHeight]);
+  }
+  function mvMismoAcomodo(lista) {
+    const antes = mvSeguimiento.medidas;
+    return !!antes && antes.length === lista.length && lista.every(([activa, nodo], i) => {
+      const [era, w, h] = antes[i];
+      return era === !!activa && (!activa || nodo.hidden || Math.abs(nodo.offsetWidth - w) <= Math.max(6, w * .14) && Math.abs(nodo.offsetHeight - h) <= 3);
+    });
+  }
+  function mvMostrarTarjetas(visible) {
+    if (mvSeguimiento.visible === visible) return;
+    mvSeguimiento.visible = visible;
+    tags.classList.toggle('mv-oculta', !visible);
+    tags.inert = !visible;
+  }
+  function mvCercaDe(yaw, pitch) {
+    const giro = Math.atan2(Math.sin(state.yaw - yaw), Math.cos(state.yaw - yaw));
+    return state.pitch <= pitch + .06 && Math.abs(giro) < .12;
+  }
+  function vistaArriba() {
+    return !!state.vista && mvCercaDe(state.vista.yaw, state.vista.pitch);
+  }
   function draw(mat,w,h,fade) {
-    const active = state.auto === 'presentation';
     const surface = !state.auto && !getFreeMode() && fade > 0 && (state.levels || state.names || state.flowNames);
+    const quieta = mvCamaraQuieta(mat,w,h);
     if (tags.hidden === surface) {
       tags.hidden = !surface;
       frameKey = '';
     }
     if (dirty) refreshCards();
-    if (!surface) return false;
-    if (String(fade) !== tags.style.opacity) tags.style.opacity = String(fade);
-    const key = w+'|'+h+'|'+Array.from(mat,n => n.toFixed(5)).join();
-    if (key !== frameKey) {
+    if (!surface || !quieta || fade < 1) {
+      mvMostrarTarjetas(false);
+      return surface;
+    }
+    if (tags.style.opacity) tags.style.opacity = '';
+    const arriba = vistaArriba(), key = w+'|'+h+'|'+arriba;
+    const lista = () => rows.map(row => [row.enabled,row.tag]);
+    if (key !== mvSeguimiento.vista || mvCorrimiento(mvSeguimiento.colocada,mat,w,h) > 3 || !frameKey && !mvMismoAcomodo(lista())) {
       for (const row of rows) if (row.width !== w || row.height !== h) {
         row.width=w; row.height=h; row.w=0; row.h=0;
       }
-      position(mat,w,h);
-      frameKey=key;
+      position(mat,w,h,arriba);
+      mvSeguimiento.colocada = Float32Array.from(mat);
+      mvSeguimiento.vista = key;
+      mvAnotarMedidas(lista());
     }
-    return !active;
+    frameKey = key;
+    mvMostrarTarjetas(true);
+    return true;
   }
   function drawChart(kind,series,u,show) {
     const card = $('mvLn'+kind+'Card');
@@ -882,6 +959,9 @@ window.VisorSistemas3D = function (options) {
   });
   for (const id of ['levelsToggle','flowLabelsToggle','labelsToggle']) $(id).addEventListener('click',()=>{
     layer='custom';sync();
+    setTimeout(()=>{
+      if ($(id).classList.contains('active') && !state.auto && !getFreeMode() && !vistaArriba()) resetCamera();
+    });
   });
   for (const id of ['spin','around','free','mvReplayBuild','full']) $(id).addEventListener('click',close);
   controls.addEventListener('click',e=>{
