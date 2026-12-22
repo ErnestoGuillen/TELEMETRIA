@@ -3518,7 +3518,7 @@ void main(){
   panoramaHeading.setAttribute('aria-hidden', 'true');
   panoramaHeading.setAttribute('role', 'button');
   panoramaHeading.setAttribute('tabindex', '0');
-  panoramaHeading.setAttribute('aria-controls', 'mvBar');
+  panoramaHeading.setAttribute('aria-controls', 'controlsPanel');
   panoramaHeading.setAttribute('aria-expanded', 'false');
   panoramaHeading.title = 'Mostrar opciones';
   const panoramaLogo = document.createElement('img');
@@ -4087,6 +4087,7 @@ void main(){
   }
   aroundOrbitButton.addEventListener('click', () => {
     if (aroundOrbit.active) stopAroundOrbit(true); else startAroundOrbit();
+    mvCloseMenu();
   });
   const giroSpeedButton = document.createElement('button');
   giroSpeedButton.id = 'mvGiroSpeed';
@@ -5664,6 +5665,7 @@ void main(){
   presEl('mvTour').addEventListener('click', () => {
     mvLoopCancel();
     mvIntroRelease();
+    mvCloseMenu();
     presEl('presentationToggle').click();
   });
   document.addEventListener('pointerdown', e => {
@@ -5741,18 +5743,22 @@ void main(){
     mvCloseMenu();
   });
   for (const id of ['labelsToggle', 'levelsToggle', 'flowLabelsToggle']) {
-    presEl(id).addEventListener('click', e => {
+    const boton = presEl(id);
+    boton.addEventListener('click', () => {
       mvLayer = 'custom';
-      e.currentTarget.setAttribute('aria-pressed', String(e.currentTarget.classList.contains('active')));
       mvTagRevision++;
-      const encendida = e.currentTarget.classList.contains('active');
-      if (encendida && !mvSceneBusy() && !freeNavigationActive && !mvVistaArriba()) mvRegresarArriba();
+      setTimeout(() => {
+        const encendida = boton.classList.contains('active');
+        boton.setAttribute('aria-pressed', String(encendida));
+        if (encendida && !mvSceneBusy() && !freeNavigationActive && !mvVistaArriba()) mvRegresarArriba();
+      });
     });
   }
   mvViews.forEach(button => button.addEventListener('click', () => {
     mvLoopCancel();
     mvIntroRelease();
     mvShowDirectory(false);
+    mvCloseMenu();
     presEl('reset').click();
     mvChooseLayer(button.dataset.map);
     mvCam.hold = performance.now() + 2100;
@@ -5763,7 +5769,7 @@ void main(){
       state.target = [...fitPose(state.yaw, state.pitch).target];
     }
   }));
-  presEl('spin').addEventListener('click', mvCloseMenu);
+  for (const id of ['spin','full','presentationToggle']) presEl(id).addEventListener('click', mvCloseMenu);
   mvChooseLayer('levels');
 
   const mvCardPool = [...tankSpecs, ...flowReadings, ...facilityLabels].map((item, index) => {
@@ -6949,68 +6955,37 @@ void main(){
 })();
 
 (function () {
-  const toggle = document.getElementById('controlsToggle');
+  const heading = document.getElementById('mvPanoramaHeading');
   const launcher = document.getElementById('mvMenu');
   const panel = document.getElementById('controlsPanel');
-  const dock = document.getElementById('controlsDock');
-  if (!launcher || !panel || !dock) return;
-  function placePanel() {
-    const top = document.getElementById('mvBar').getBoundingClientRect().top;
-    dock.style.setProperty('--mv-menu-bottom', Math.ceil(window.innerHeight - top + 10) + 'px');
-  }
+  if (!heading || !launcher || !panel) return;
+  const abierto = () => panel.classList.contains('is-open');
   function setOpen(open) {
-    placePanel();
     if (open) {
       document.getElementById('mvDirectoryClose').click();
       document.getElementById('mvAlertsClose').click();
-    }
+    } else if (panel.contains(document.activeElement)) document.activeElement.blur();
     panel.classList.toggle('is-open', open);
     panel.setAttribute('aria-hidden', String(!open));
-    launcher.setAttribute('aria-expanded', String(open));
-    launcher.title = open ? 'Ocultar controles' : 'Mostrar controles';
-    launcher.classList.toggle('is-open', open);
-    if (toggle) {
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Ocultar controles' : 'Mostrar controles');
-    }
-    if (!open) panel.querySelectorAll('button').forEach(b => {
-      if (b === document.activeElement) b.blur();
-    });
-  }
-  setOpen(false);
-  launcher.addEventListener('click', () => setOpen(launcher.getAttribute('aria-expanded') !== 'true'));
-  window.addEventListener('resize', placePanel);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && panel.classList.contains('is-open')) {
-      setOpen(false);
-      launcher.focus();
-    }
-  });
-})();
-
-(function () {
-  const root = document.documentElement;
-  const heading = document.getElementById('mvPanoramaHeading');
-  const panel = document.getElementById('controlsPanel');
-  if (!heading || !panel) return;
-  function setBar(open) {
-    root.classList.toggle('mv-bar-open', open);
     heading.setAttribute('aria-expanded', String(open));
     heading.title = open ? 'Ocultar opciones' : 'Mostrar opciones';
     heading.setAttribute('aria-label', heading.title + ' de Anillo TV');
-    if (!open) {
-      if (panel.classList.contains('is-open')) document.getElementById('mvMenu').click();
-      document.getElementById('mvDirectoryClose').click();
-    }
   }
-  heading.addEventListener('click', () => setBar(!root.classList.contains('mv-bar-open')));
+  setOpen(false);
+  launcher.addEventListener('click', () => setOpen(!abierto()));
+  heading.addEventListener('click', () => setOpen(!abierto()));
   heading.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      setBar(!root.classList.contains('mv-bar-open'));
+      setOpen(!abierto());
     }
   });
-  setBar(false);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && abierto()) {
+      setOpen(false);
+      heading.focus();
+    }
+  });
 })();
 
 (function () {

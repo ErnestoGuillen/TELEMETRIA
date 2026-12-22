@@ -5,7 +5,7 @@ window.VisorSistemas3D = function (options) {
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
   const panel = $('presentationPanel'), nav = $('mvBar'), tags = $('mvTags'), alerts = $('mvAlerts');
-  const directory = $('mvDirectory'), controls = $('controlsPanel'), mode = $('mvModeToggle');
+  const directory = $('mvDirectory'), controls = $('controlsPanel'), vistas = [...nav.querySelectorAll('[data-map]')], mode = $('mvModeToggle');
   const data = n => n[5] ? live.get(n[5]) : null;
   const valid = v => (typeof v === 'number' || typeof v === 'string' && v.trim() !== '') && Number.isFinite(Number(v));
   const flowNumber = new Intl.NumberFormat('es-MX',{maximumFractionDigits:2});
@@ -793,19 +793,10 @@ window.VisorSistemas3D = function (options) {
   function setMenu(open) {
     controls.classList.toggle('is-open',open);
     controls.setAttribute('aria-hidden',String(!open));
-    $('mvMenu').setAttribute('aria-expanded',String(open));
-    $('mvMenu').title = open ? 'Ocultar controles' : 'Mostrar controles';
-  }
-  function setBar(open) {
     const heading = $('mvPanoramaHeading');
-    root.classList.toggle('mv-bar-open',open);
-    heading.setAttribute('aria-controls','mvBar');
+    heading.setAttribute('aria-controls','controlsPanel');
     heading.setAttribute('aria-expanded',String(open));
     heading.title = open ? 'Ocultar opciones' : 'Mostrar opciones';
-    if (!open) {
-      setMenu(false);
-      setDirectory(false);
-    }
   }
   function setDirectory(open) {
     directory.hidden = !open;
@@ -899,7 +890,7 @@ window.VisorSistemas3D = function (options) {
     $('mvClockSlot').hidden=!state.date;
     $('mvDateTimeControlText').textContent='Fecha y hora: '+(state.date?'activadas':'desactivadas');
     document.querySelector('.mv-alerts-control-label').textContent='Alertas: '+(state.alerts?'activadas':'desactivadas');
-    for (const b of nav.querySelectorAll('[data-map]')) b.setAttribute('aria-pressed',String(!state.auto && !getFreeMode() && b.dataset.map===layer));
+    for (const b of vistas) b.setAttribute('aria-pressed',String(!state.auto && !getFreeMode() && b.dataset.map===layer));
     $('mvTour').setAttribute('aria-pressed',String(active));
     $('mvTour').querySelector('span').textContent=active?'Salir':'Recorrido';
     $('hideInfo').disabled=!active;
@@ -928,8 +919,7 @@ window.VisorSistemas3D = function (options) {
     close();
     setMenu(open);
   }
-  $('mvPanoramaHeading').onclick=()=>setBar(!root.classList.contains('mv-bar-open'));
-  $('mvMenu').onclick=$('controlsToggle').onclick=toggleMenu;
+  $('mvPanoramaHeading').onclick=$('mvMenu').onclick=$('controlsToggle').onclick=toggleMenu;
   $('mvMax').onclick=()=>$('full').click();
   $('mvBrowse').onclick=()=>{const open=directory.hidden;close();setDirectory(open);};
   $('mvDirectoryClose').onclick=()=>setDirectory(false);
@@ -948,7 +938,7 @@ window.VisorSistemas3D = function (options) {
     try {localStorage.setItem('mvCalidad',ultra?'std':'ultra');} catch {}
     location.replace(u.href);
   };
-  for (const b of nav.querySelectorAll('[data-map]')) b.onclick=()=>{
+  for (const b of vistas) b.onclick=()=>{
     clearLoop(); stopIntro(); close();
     $('reset').click();
     choose(b.dataset.map);
@@ -984,7 +974,7 @@ window.VisorSistemas3D = function (options) {
   const order=['reset','top','zoomIn','zoomOut','full','spin','spinSpeed','around','mvReplayBuild','free','presentationToggle','hideInfo','water','flowSpeed','flowLabelsToggle','levelsToggle','labelsToggle','alertsToggle','dateToggle','mvQuality','mvRegresarAnilloPanel'];
   for (const id of order) controls.append($(id));
   for (const id of ['spin','mvReplayBuild']) $(id).hidden=true;
-  setBar(false);
+  setMenu(false);
   state.alerts=false;
   updateAlerts();
   choose('levels');
